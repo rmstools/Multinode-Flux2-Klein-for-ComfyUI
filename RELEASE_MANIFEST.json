@@ -418,8 +418,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 23652,
-      "sha256": "901890465b3374dee4709a4acb4b7d5c0f8dadc149d72f734bdfc13e0a177102"
+      "bytes": 21688,
+      "sha256": "7d07aa7c29a2eeac5e996c98067daf8414ad53ef9b68c00599214a98e479e72c"
     },
     {
       "path": "registry.py",

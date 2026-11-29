@@ -1,10 +1,10 @@
 # Multinode — FLUX.2 Klein for ComfyUI
 
-**Create, edit and compose images with precise control — in one visual workspace.**
+**Generate, edit and compose images in one workspace.**
 
-Multinode brings ten image workflows into a single ComfyUI node, with a polished interface built around the way you work with images. Paint exactly where you want a change, arrange a composition, build a room in 3D, guide a pose and bring your results straight back into the next edit.
+Ten modes in one ComfyUI node: paint masks, arrange layers, build a room in 3D, guide a pose and use the result in your next edit.
 
-Thousands of hours of development and hands-on work went into the details: how tools behave, how settings carry between modes, how you compare results and how quickly you can find an answer. The core image workflows use **FLUX.2 Klein**, with dedicated models for tasks such as upscaling and background removal.
+A lot of time went into development and hands-on testing, from the main tools to small everyday details. Most modes use **FLUX.2 Klein**; upscaling and background removal use dedicated models.
 
 [README](#multinode--flux2-klein-for-comfyui) · [Release](https://github.com/rmstools/Multinode-Flux2-Klein-for-ComfyUI/releases) · [RU](#русский) · [Install](#installation) · [Установка](#установка)
 
@@ -12,18 +12,18 @@ https://github.com/user-attachments/assets/7016f421-b1e0-4110-8d31-aebafcb6977a
 
 [Installation](#installation) · [First launch](#first-launch) · [Requirements](#requirements) · [Community](https://t.me/rmstools_group)
 
-## Why Multinode
+## What's inside
 
-- **Precise work with masks.** Paint the area to change, adjust the mask edge and make local edits while preserving the surrounding image.
-- **Editors built into your workspace.** Compose combines images, layers and masks; Room 3D lets you build an interior, place objects and choose the camera before generation. Brush, pose and depth tools are close at hand.
-- **A polished, intuitive interface.** Consistent controls, keyboard shortcuts and fullscreen work keep common actions easy to reach. The interface supports **14 languages**.
-- **A gallery you can work from.** Browse and compare generations, revisit earlier results, then use **Use** or drag an image into an input to keep editing.
-- **Your prompts, your approach.** Start with ready-made cards for common tasks, write your own prompts or save your own cards for later.
-- **A quick start with real guidance.** **Install all** downloads the model set into the right folders. The illustrated **Info** guide explains modes, individual controls, editors and shortcuts right inside the node.
-- **Useful defaults and hardware guidance.** Models are selected automatically; you can change and keep your preferred choice. Resolution hints help you choose settings for your GPU.
-- **A built-in update manager.** Check for Multinode and ComfyUI updates, manage supported installations and choose whether an update uses the new bundled workflows or keeps your custom versions. Git installations remain managed through Git.
-- **Fully open source, with editable workflows.** **Open workflow** exposes the graph behind each mode so you can inspect it and adapt it to your work. The source code is available under GPL-3.0-only.
-- **A community and direct feedback.** Share results, discuss techniques, suggest improvements and talk to the author in the [RMS community](https://t.me/rmstools_group).
+- **Masks.** Edit selected areas and adjust the mask edges.
+- **Compose and Room 3D.** Arrange layers or build a room before generation.
+- **Interface.** Consistent controls, shortcuts, fullscreen and 14 languages.
+- **Gallery.** Compare results and bring them back with Use or drag and drop.
+- **Prompts.** Ready-made cards, custom prompts and your own saved cards.
+- **Info.** Illustrated guidance for modes, tools, settings and shortcuts.
+- **Models.** Install all downloads the model set; defaults are selected automatically.
+- **Update manager.** Check versions and update supported installations.
+- **Open source.** Inspect and edit each mode's workflow and the GPL-3.0-only code.
+- **Community.** Share your work and talk to the author in the [RMS group](https://t.me/rmstools_group).
 
 ## Ten modes
 
@@ -47,20 +47,40 @@ Compose includes two LoRAs we created for this mode. You can learn more about ea
 
 ## Installation
 
-Open a terminal in **`ComfyUI/custom_nodes`** and run:
+Start with a working ComfyUI installation. **Close ComfyUI before installing the Python libraries.**
 
-```sh
+On Windows, open **CMD in `ComfyUI/custom_nodes`**: open that folder in File Explorer, type `cmd` in the address bar and press Enter.
+
+**1. Download Multinode:**
+
+```bat
 git clone https://github.com/rmstools/Multinode-Flux2-Klein-for-ComfyUI.git RMS_Multinode
 ```
 
-Restart ComfyUI and add **Multinode** through node search.
+**2. Install its Python libraries in the same CMD window:**
+
+```bat
+call RMS_Multinode\Install_Dependencies.bat
+```
+
+Press a key when prompted and wait for **SUCCESS**. The script finds ComfyUI's Portable Python or its local `.venv` / `venv`, installs the libraries and checks their imports. It keeps working OpenCV and ONNX Runtime variants. Internet access is required for downloads.
+
+If you already downloaded Multinode, skip step 1. You can also double-click **`Install_Dependencies.bat`** inside `RMS_Multinode`.
+
+**3. Start ComfyUI and add Multinode through node search.** Then follow **First launch** below to download the models.
+
+**Python libraries and model weights are separate:** the command above installs libraries; **Install all** inside the node downloads models and LoRAs.
 
 <details>
-<summary>If the node does not appear or ComfyUI reports a missing Python library</summary>
+<summary>Other operating systems or a custom Python layout</summary>
 
-A fresh ComfyUI installation may not have Multinode's Python libraries yet. On Windows, close ComfyUI, run **`Install_Dependencies.bat`** in `ComfyUI/custom_nodes/RMS_Multinode`, wait for **SUCCESS**, then start ComfyUI again. **Install all** inside the node downloads models; it does not install Python libraries.
+Run `rms_update/packages.py --install` from the node folder with the Python executable used by that ComfyUI installation. For example, from the Windows Portable root:
 
-For a different Python layout, run `rms_update/packages.py --install` from the node folder using that ComfyUI installation's Python.
+```bat
+python_embeded\python.exe ComfyUI\custom_nodes\RMS_Multinode\rms_update\packages.py --install
+```
+
+For another layout, use the actual path to ComfyUI's Python. Installing into an unrelated system Python will not install the libraries for ComfyUI.
 
 </details>
 
@@ -78,20 +98,18 @@ For a different Python layout, run `rms_update/packages.py --install` from the n
 
 The release has been tested on **Windows with NVIDIA GPUs and ComfyUI Portable**. Use a current ComfyUI build: several modes depend on its native model support.
 
-Practical resolution guidance from the author, measured along the **longer edge**:
+Resolution is measured along the **longer edge**. RAM figures are recommendations:
 
-| GPU memory | Starting point |
-| :--- | :--- |
-| **4 GB** | 512 px, no reference images, Batch 1. |
-| **8 GB** | 1024 px with references, Batch 1. |
-| **16 GB** | Comfortable at 1536 px; approach 2048 px more carefully. |
-| **More than 16 GB** | More room for larger images, references and batches. |
+| GPU memory | RAM | Resolution | Starting settings |
+| :--- | :--- | :--- | :--- |
+| **4 GB** | About 22 GB* | 512 px | No references, Batch 1. |
+| **8 GB** | 32 GB or more | 1024 px | References, Batch 1. |
+| **16 GB** | 32 GB or more; 64 preferred | 1536 px | Approach 2048 px carefully. |
+| **More than 16 GB** | 64 GB preferred | Depends on the task | More room for references and batches. |
 
-These are starting points: the model, mode, image size and references all affect memory usage. Multinode shows a hardware-based resolution guide in Settings and uses colour hints in Generation settings.
+*22 GB is an estimate, not a tested minimum; RAM testing used 64 and 128 GB. Memory use depends on the model and settings. The interface provides resolution guidance for your GPU.
 
-- **RAM:** 32 GB or more for comfortable work; 64 GB preferred. Around 22 GB is an estimate for 1024 px and below, not a tested minimum. The author's RAM tests used 64 and 128 GB.
-- **Disk:** approximately **45–50 GB** for ComfyUI, Python, dependencies and the complete Multinode model set, including LoRAs and RMBG. Around 35 GB of this is model weights. Have roughly **70 GB free before installation** for downloads and extraction. Results, additional models and update backups need separate space.
-- Model weights are downloaded separately and are not included in the repository.
+**Disk:** about **45–50 GB** for ComfyUI, Python, dependencies and all listed models and LoRAs, including RMBG (about 35 GB of weights). Allow **70 GB free for installation**, plus space for results, backups and extra models. Weights are downloaded separately.
 
 ## Saving and updates
 
@@ -104,7 +122,7 @@ These are starting points: the model, mode, image size and references all affect
 
 ## Community and feedback
 
-[Telegram](https://t.me/rmstools_group) · [GitHub Issues](https://github.com/rmstools/Multinode-Flux2-Klein-for-ComfyUI/issues) · [YouTube](https://www.youtube.com/@rmstools_official) · [Civitai](https://civitai.com/user/RMS_Tools) · [Reddit](https://reddit.com/user/rmstools)
+[Telegram](https://t.me/rmstools_group) · [GitHub Issues](https://github.com/rmstools/Multinode-Flux2-Klein-for-ComfyUI/issues) · [YouTube](https://www.youtube.com/@rmstools_official) · [Civitai](https://civitai.com/user/RMS_Tools) · [Reddit](https://reddit.com/user/rmstools) · [Hugging Face](https://huggingface.co/rmstools)
 
 Share your work, ask questions and suggest what you would like to see next. For a bug report, include the mode, what you did, the error message and your ComfyUI/Multinode versions. For update problems, the **Logs** button prepares one `Logs.txt` file you can attach to your report.
 
@@ -120,26 +138,26 @@ Multinode is fully open source. Original code is **GPL-3.0-only**; see [LICENSE]
 
 ## Русский
 
-**Multinode — FLUX.2 Klein для ComfyUI. Генерация, точное редактирование и композиция в одном рабочем окне.**
+**Генерация, редактирование и композиция в одном рабочем окне.**
 
-Multinode объединяет десять режимов работы с изображениями в одном ноде ComfyUI. Нарисуй маску там, где нужно изменение, собери композицию, построй комнату в 3D, задай позу и сразу используй результат в следующем этапе работы.
+Десять режимов в одном ноде ComfyUI: рисуй маски, собирай композиции из слоёв, строй комнату в 3D, задавай позу и используй результат в следующем этапе работы.
 
-За Multinode — тысячи часов разработки и практической работы с изображениями. Это внимание к мелочам: поведению инструментов, переходам между режимами, сохранению настроек, сравнению результатов и подсказкам в нужный момент. Основные режимы работают с **FLUX.2 Klein**; для апскейла, удаления фона и других отдельных задач используются свои модели.
+На разработку и проверку в реальных задачах ушло много времени — от основных инструментов до повседневных мелочей. Большинство режимов работает с **FLUX.2 Klein**; для апскейла и удаления фона используются отдельные модели.
 
 [Установка](#установка) · [Первый запуск](#первый-запуск) · [Требования](#память-и-место-на-диске) · [Сообщество](https://t.me/rmstools_group) · [English](#multinode--flux2-klein-for-comfyui)
 
-### Сильные стороны Multinode
+### Что внутри
 
-- **Точная работа по маскам.** Выделяй нужную область, настраивай края маски и меняй детали локально, сохраняя окружение.
-- **Встроенные редакторы.** В Compose можно собрать композицию из изображений, слоёв и масок. В Room 3D — построить интерьер, расставить объекты и выбрать камеру перед генерацией. Рядом доступны кисти, редактирование позы и работа с глубиной.
-- **Стильный и интуитивно понятный интерфейс.** Единые элементы управления, горячие клавиши и полноэкранный режим помогают сосредоточиться на изображении. Интерфейс поддерживает **14 языков**.
-- **Удобная галерея генераций.** Просматривай и сравнивай результаты, возвращайся к предыдущим работам и сразу бери изображение в работу кнопкой **Use** или перетаскиванием в загрузчик.
-- **Готовые карточки и свои промпты.** Для распространённых задач уже есть карточки. Можно писать собственные промпты и сохранять свои карточки для повторного использования.
-- **Быстрый старт и подробный Info.** Кнопка **Install all** скачивает комплект моделей в нужные папки. Иллюстрированная справка внутри нода объясняет режимы, отдельные настройки, инструменты редакторов и горячие клавиши.
-- **Продуманные настройки по умолчанию.** Нужные модели выбираются автоматически, свой выбор можно сохранить. Подсказки по разрешению помогают подобрать настройки под видеокарту.
-- **Собственный менеджер обновлений.** Проверка версий Multinode и ComfyUI, обновление поддерживаемых установок и выбор между новыми workflow из пакета и своими графами. Установки через Git обслуживаются через Git.
-- **Полностью открытый исходный код и доступ к workflow.** **Open workflow** открывает граф каждого режима: его можно изучить и изменить под свою задачу. Исходники доступны под GPL-3.0-only.
-- **Тематическое сообщество и связь с автором.** Делись результатами, обсуждай приёмы, предлагай улучшения и задавай вопросы в [сообществе RMS](https://t.me/rmstools_group).
+- **Маски.** Редактирование выбранной области и настройка её краёв.
+- **Compose и Room 3D.** Сборка композиции из слоёв или комнаты перед генерацией.
+- **Интерфейс.** Единые инструменты, хоткеи, полный экран и 14 языков.
+- **Галерея.** Сравнение результатов и возврат в работу через Use или перетаскивание.
+- **Промпты.** Готовые карточки, свои тексты и сохранение собственных карточек.
+- **Info.** Иллюстрированные подсказки по режимам, инструментам и настройкам.
+- **Модели.** Install all скачивает комплект, нужные модели выбираются автоматически.
+- **Менеджер обновлений.** Проверка версий и обновление поддерживаемых установок.
+- **Открытый код.** Доступ к workflow каждого режима и исходникам под GPL-3.0-only.
+- **Сообщество.** Работы пользователей и общение с автором в [группе RMS](https://t.me/rmstools_group).
 
 ### Десять режимов
 
@@ -163,20 +181,40 @@ Multinode объединяет десять режимов работы с из�
 
 ### Установка
 
-Открой терминал **в папке `ComfyUI/custom_nodes`** и выполни:
+Нужна рабочая установка ComfyUI. **Перед установкой Python-библиотек закрой ComfyUI.**
 
-```sh
+В Windows открой **CMD в папке `ComfyUI/custom_nodes`**: открой эту папку в Проводнике, введи `cmd` в адресной строке и нажми Enter.
+
+**1. Скачай Multinode:**
+
+```bat
 git clone https://github.com/rmstools/Multinode-Flux2-Klein-for-ComfyUI.git RMS_Multinode
 ```
 
-Перезапусти ComfyUI и добавь **Multinode** через поиск нодов.
+**2. В том же окне CMD установи Python-библиотеки:**
+
+```bat
+call RMS_Multinode\Install_Dependencies.bat
+```
+
+Нажми любую клавишу, когда скрипт попросит, и дождись **SUCCESS**. Он найдёт Python ComfyUI Portable или локальное окружение `.venv` / `venv`, установит библиотеки и проверит их загрузку. Работающие варианты OpenCV и ONNX Runtime сохранятся. Для скачивания нужен интернет.
+
+Если Multinode уже скачан, пропусти первый шаг. Вместо команды можно дважды нажать **`Install_Dependencies.bat`** внутри папки `RMS_Multinode`.
+
+**3. Запусти ComfyUI и добавь Multinode через поиск нодов.** Затем перейди к разделу **Первый запуск** ниже, чтобы скачать модели.
+
+**Python-библиотеки и веса моделей устанавливаются отдельно:** команда выше ставит библиотеки, а **Install all / Установить всё** внутри нода скачивает модели и LoRA.
 
 <details>
-<summary>Если нод не появился или ComfyUI сообщает об отсутствующей Python-библиотеке</summary>
+<summary>Другие операционные системы или нестандартное расположение Python</summary>
 
-На чистой установке ComfyUI могут отсутствовать Python-библиотеки нода. В Windows закрой ComfyUI, запусти **`Install_Dependencies.bat`** из `ComfyUI/custom_nodes/RMS_Multinode`, дождись **SUCCESS** и снова запусти ComfyUI. Кнопка **Install all** внутри нода скачивает модели, а не Python-библиотеки.
+Запусти `rms_update/packages.py --install` из папки нода через Python именно этой установки ComfyUI. Например, из корня Windows Portable:
 
-Для другой структуры установки запусти `rms_update/packages.py --install` из папки нода через Python именно этой установки ComfyUI.
+```bat
+python_embeded\python.exe ComfyUI\custom_nodes\RMS_Multinode\rms_update\packages.py --install
+```
+
+Для другой структуры укажи фактический путь к Python ComfyUI. Установка в посторонний системный Python не добавит библиотеки в ComfyUI.
 
 </details>
 
@@ -194,20 +232,18 @@ git clone https://github.com/rmstools/Multinode-Flux2-Klein-for-ComfyUI.git RMS_
 
 Выпуск проверялся на **Windows, видеокартах NVIDIA и ComfyUI Portable**. Нужен актуальный ComfyUI: некоторые режимы используют встроенную в него поддержку моделей.
 
-Ориентиры автора по видеопамяти; разрешение указано по **длинной стороне**:
+Разрешение указано по **длинной стороне**. Объём ОЗУ — рекомендация:
 
-| Видеопамять | С чего начать |
-| :--- | :--- |
-| **4 ГБ** | 512 px, без референсов, Batch 1. |
-| **8 ГБ** | 1024 px с референсами, Batch 1. |
-| **16 ГБ** | Комфортно в 1536 px; с 2048 px осторожнее. |
-| **Больше 16 ГБ** | Больше свободы в разрешении, референсах и батчах. |
+| Видеопамять | ОЗУ | Разрешение | С чего начать |
+| :--- | :--- | :--- | :--- |
+| **4 ГБ** | Около 22 ГБ* | 512 px | Без референсов, Batch 1. |
+| **8 ГБ** | От 32 ГБ | 1024 px | С референсами, Batch 1. |
+| **16 ГБ** | От 32 ГБ, лучше 64 | 1536 px | С 2048 px — осторожнее. |
+| **Больше 16 ГБ** | Желательно 64 ГБ | По задаче | Больше свободы в референсах и батчах. |
 
-Это ориентиры: расход памяти зависит от модели, режима и настроек. Нод показывает подходящее разрешение в настройках и помогает цветными подсказками в Generation settings.
+*22 ГБ — оценка, а не проверенный минимум; тесты ОЗУ проводились на 64 и 128 ГБ. Расход памяти зависит от модели и настроек. Интерфейс подсказывает разрешение под твою видеокарту.
 
-- **ОЗУ:** для комфортной работы 32 ГБ и больше, желательно 64 ГБ. Около 22 ГБ — примерный ориентир для 1024 px и ниже, а не проверенный минимум. Автор тестировал с 64 и 128 ГБ ОЗУ.
-- **Диск:** полный комплект ComfyUI, Python, зависимостей, моделей и LoRA занимает примерно **45–50 ГБ**, включая RMBG. Около 35 ГБ из них — веса моделей. Перед установкой желательно иметь **около 70 ГБ свободно** для скачивания и распаковки. Результаты, дополнительные модели и резервные копии требуют отдельного места.
-- Веса моделей скачиваются отдельно и в репозиторий не входят.
+**Диск:** примерно **45–50 ГБ** для ComfyUI, Python, зависимостей и всех моделей и LoRA из списка, включая RMBG (около 35 ГБ весов). Для установки желательно **70 ГБ свободно**, плюс место под результаты, бекапы и дополнительные модели. Веса скачиваются отдельно.
 
 ### Сохранения и обновления
 
@@ -220,7 +256,7 @@ git clone https://github.com/rmstools/Multinode-Flux2-Klein-for-ComfyUI.git RMS_
 
 ### Сообщество и обратная связь
 
-[Telegram](https://t.me/rmstools_group) · [GitHub Issues](https://github.com/rmstools/Multinode-Flux2-Klein-for-ComfyUI/issues) · [YouTube](https://www.youtube.com/@rmstools_official) · [Civitai](https://civitai.com/user/RMS_Tools) · [Reddit](https://reddit.com/user/rmstools)
+[Telegram](https://t.me/rmstools_group) · [GitHub Issues](https://github.com/rmstools/Multinode-Flux2-Klein-for-ComfyUI/issues) · [YouTube](https://www.youtube.com/@rmstools_official) · [Civitai](https://civitai.com/user/RMS_Tools) · [Reddit](https://reddit.com/user/rmstools) · [Hugging Face](https://huggingface.co/rmstools)
 
 Показывай свои работы, задавай вопросы и предлагай, что хотелось бы видеть в следующих версиях. Если нашёл ошибку, укажи режим, последовательность действий, текст ошибки и версии ComfyUI/Multinode. Для проблем с обновлением кнопка **«Логи»** собирает один файл `Logs.txt`, который можно приложить к сообщению.
 

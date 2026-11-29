@@ -116,7 +116,8 @@ Resolution is measured along the **longer edge**. RAM figures are recommendation
 - Save the **ComfyUI workflow** to keep the node's settings. Keep the source images and other project assets when moving a project.
 - Graphs edited through **Open workflow → Save Workflow** are saved in the active ComfyUI profile under `RMS_Multinode/workflows`.
 - In the **update manager**, **Use workflows from the update** is on initially. On uses the new bundled graphs and backs up your copies; Off keeps your custom graphs.
-- To update a Git installation, close ComfyUI, run **`git pull --ff-only`** from the node folder, then restart ComfyUI.
+- In Windows Portable, use the built-in **Update** button for both release ZIPs and official Git clones on `main`. Git history is preserved; custom branches and local code changes are protected from replacement.
+- Developers can still close ComfyUI, run **`git pull --ff-only`** from the node folder and restart ComfyUI.
 - Back up your custom prompt cards through **Settings → Cards backup → Export** before clearing browser data or switching browsers.
 - Generated images are saved under `ComfyUI/output/Multinode/<mode>/`.
 
@@ -250,7 +251,8 @@ python_embeded\python.exe ComfyUI\custom_nodes\RMS_Multinode\rms_update\packages
 - Сохраняй **workflow ComfyUI**, чтобы сохранить настройки нода. При переносе проекта сохраняй также исходные изображения и остальные ресурсы.
 - Графы, изменённые через **Open workflow → Save Workflow**, сохраняются в активном профиле ComfyUI, в `RMS_Multinode/workflows`.
 - В **менеджере обновлений** параметр **«Использовать workflow из обновления»** изначально включён. Включён — берутся новые графы из пакета, а свои копии сохраняются в резерв; выключен — остаются твои графы.
-- Для обновления Git-установки закрой ComfyUI, выполни **`git pull --ff-only`** в папке нода и снова запусти ComfyUI.
+- В Windows Portable обновляй нод встроенной кнопкой **«Обновить»** — она работает и для ZIP, и для официальной Git-копии на ветке `main`. История Git сохраняется; собственные ветки и правки кода защищены от замены.
+- Разработчики по-прежнему могут закрыть ComfyUI, выполнить **`git pull --ff-only`** в папке нода и снова запустить ComfyUI.
 - Перед очисткой браузера или переходом в другой браузер экспортируй свои карточки через **Настройки → Резервная копия карточек**.
 - Результаты сохраняются в `ComfyUI/output/Multinode/<mode>/`.
 

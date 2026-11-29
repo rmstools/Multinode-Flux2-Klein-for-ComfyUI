@@ -125,7 +125,7 @@ class Service:
         core.plain(self.home).mkdir(parents=True, exist_ok=True)
         runtime = core.plain(self.home / 'runtime')
         runtime.mkdir(exist_ok=True)
-        for name in ('core.py', 'worker.py', 'packages.py', 'progress.py', 'credentials.py', 'launch.py', 'workflows.py'):
+        for name in ('core.py', 'worker.py', 'packages.py', 'progress.py', 'credentials.py', 'launch.py', 'workflows.py', 'git_install.py'):
             core.copy_atomic(Path(__file__).with_name(name), runtime / name)
         # Launch outside the replaced node; no dependency on RMS Helper or Setup EXE.
         script = '@echo off\r\n"%~dp0..\\..\\python_embeded\\python.exe" -s "%~dp0runtime\\worker.py" "%~dp0job.json" --recover\r\npause\r\n'

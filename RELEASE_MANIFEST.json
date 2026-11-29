@@ -418,8 +418,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 21688,
-      "sha256": "4ba1d6e92727dc0dc747e5aab93fc3123e738d9c96647d3fd411f9e5e3fc7b17"
+      "bytes": 22268,
+      "sha256": "70ed6caa92944c260c286adfb4ec4fb266708fc594f5456f819af97e4c5d2f8f"
     },
     {
       "path": "registry.py",
@@ -553,13 +553,18 @@
     },
     {
       "path": "rms_update/core.py",
-      "bytes": 22649,
-      "sha256": "ff91a1690b1ea302ef4978d7cd08791b382680303f93e2e41f62ebd4094b3342"
+      "bytes": 23356,
+      "sha256": "edf1f8d22fdefeb7337d0117128dc7aced60cfd7795d37cdf3aeb0fbeab86629"
     },
     {
       "path": "rms_update/credentials.py",
       "bytes": 5195,
       "sha256": "6c62fb88122df551a67c1732e392fda5f36c5af4c14bdc4000b41f3ee5a5d6eb"
+    },
+    {
+      "path": "rms_update/git_install.py",
+      "bytes": 9085,
+      "sha256": "51e4776bdc4d681dcaf124edd6f7fa2e7b35325954537a5e58b3e789e7cae57b"
     },
     {
       "path": "rms_update/launch.py",
@@ -578,13 +583,13 @@
     },
     {
       "path": "rms_update/service.py",
-      "bytes": 14965,
-      "sha256": "3d91f3f1e47f4a0b5d25d2982ce0ac7c82c2a30e2fa380ebb3dc3c86c14b1f65"
+      "bytes": 14983,
+      "sha256": "7119a77fc32353f4192054f3995b9e1e43c82c4b75254fe0833da4cb38155af6"
     },
     {
       "path": "rms_update/worker.py",
-      "bytes": 17287,
-      "sha256": "bc3b4e3b018bd43c567bd0d84c1a455f0c984276a2165d44e2c58bfcd327b58e"
+      "bytes": 17296,
+      "sha256": "541c1bf37a2ea257ed09a646e25ecb4132e00820ef25461158195ca97bfc2d6c"
     },
     {
       "path": "rms_update/workflows.py",
@@ -1758,8 +1763,8 @@
     },
     {
       "path": "web/multinode/update_client.js",
-      "bytes": 22175,
-      "sha256": "c1cd160c9ea8d3b0fcd715205b6cacdbf23941af1b072d4828d239527bf16173"
+      "bytes": 22206,
+      "sha256": "ab8f3db20544136b4912cec9763b14b5ad43b402dfa0bdedf788db409febf5d5"
     },
     {
       "path": "web/multinode/upscale_folder.js",

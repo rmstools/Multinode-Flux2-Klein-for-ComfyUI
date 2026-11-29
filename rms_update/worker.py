@@ -235,7 +235,7 @@ def execute(job, report):
             if point.parent != home / 'points':
                 raise ValueError('Invalid restore point.')
             tx = core.Transaction(node, point)
-            data = tx.load()
+            data = tx.check_restore()
             deps = core.read(point / 'packages.json', {'old': [], 'new': [], 'added': []})
             packages.verify(point / 'dependencies', deps, restore=True)
             workflows.load(point)

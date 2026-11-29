@@ -157,9 +157,9 @@ export function mountUpdateControl({root, button, api, saveWorkflow}) {
     const showStatus = names[phase] && (!successful || observedOperation);
     if (showStatus) content.append(make('p','ro-update-status',say(...names[phase])));
     if (message) content.append(make('p','ro-update-error',message));
-    if (!current?.supported) content.append(make('p','',comfy ? say('ComfyUI updates require Windows Portable.','Обновление ComfyUI доступно в Windows Portable.') : say(
-      'Internal updates are enabled in versioned RMS release packages for Windows Portable. This development copy is protected from replacement.',
-      'Обновления доступны в пакетах RMS с номером версии для Windows Portable. Эта копия разработки защищена от замены.')));
+    if (!current?.supported) content.append(make('p','',current?.reason || (comfy ? say('ComfyUI updates require Windows Portable.','Обновление ComfyUI доступно в Windows Portable.') : say(
+      'Internal updates support release packages and official Git clones in Windows Portable. Custom development copies are protected.',
+      'Обновление поддерживает пакеты выпусков и официальные Git-копии в Windows Portable. Собственные копии разработки защищены.'))));
     else if (available) {
       content.append(make('h4','',say('Available: ','Доступно: ')+current.release.version));
       if (!comfy) content.append(make('pre','ro-update-notes',current.release.notes || say('Maintenance release.','Исправления и улучшения.')));

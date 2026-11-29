@@ -20,9 +20,10 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler, HTTPSHand
 import zipfile
 
 if __package__:
-    from . import credentials
+    from . import credentials, git_install
 else:  # External updater snapshot, launched independently of the node package.
     import credentials
+    import git_install
 
 PROTOCOL = 1
 PRODUCT = 'RMS_Multinode'
@@ -147,14 +148,19 @@ def installation(node):
     node = plain(node)
     if (node / '.rms-local-deploy.json').exists():
         raise ValueError('This development runtime is managed by RMS Local Deploy. Apply local changes through that tool; test release updates on a separate installation.')
-    # Never mutate the private development checkout, a Git clone, or a Registry installation.
-    if any((node / name).exists() for name in ('.git', '.tracking', 'pyproject.toml')):
-        raise ValueError('This copy is managed by Git/Registry. Install an RMS release package separately to use internal updates.')
-    return manifest(read(node / MANIFEST))
+    if any((node / name).exists() for name in ('.tracking', 'pyproject.toml')):
+        raise ValueError('This copy is managed by Registry. Use its installation manager to update.')
+    data = manifest(read(node / MANIFEST))
+    if (node / '.git').exists():
+        git_install.inspect(node, data['repository'])
+    return data
 
 
 def verify_tree(root, data):
     manifest(data)
+    if (Path(root) / '.git').exists():
+        git_install.verify(root, data)
+        return
     for entry in data['files']:
         path = target(root, entry['path'])
         if not path.is_file() or path.stat().st_size != entry['bytes'] or digest(path) != entry['sha256']:
@@ -376,6 +382,8 @@ class Transaction:
         self.journal = self.point / 'transaction.json'
 
     def prepare(self, stage):
+        if (self.node / '.git').exists():
+            return git_install.prepare(self.node, self.point, plain(stage))
         old, new = installation(self.node), manifest(read(Path(stage) / MANIFEST))
         if old['repository'] != new['repository'] or version(new['version']) <= version(old['version']):
             raise ValueError('Wrong repository or non-increasing update version.')
@@ -417,6 +425,8 @@ class Transaction:
         stage = plain(data['stage'])
         if not stage.is_relative_to(self.point):
             raise ValueError('Invalid staged update path.')
+        if 'git' in data:
+            git_install.validate_saved(self.node, data)
         for record in data['files']:
             safe_name(record['path'])
             if record['before'] and digest(target(self.point / 'previous', record['path'])) != record['before']:
@@ -427,6 +437,9 @@ class Transaction:
         data = self.load()
         if data['phase'] != 'prepared':
             raise ValueError('Update transaction is not prepared.')
+        if 'git' in data:
+            git_install.apply(self.node, self.point, data, fault)
+            return
         verify_tree(self.node, data['old'])
         verify_tree(data['stage'], data['new'])
         data['phase'] = 'applying'; write(self.journal, data)
@@ -445,14 +458,24 @@ class Transaction:
             self.restore()
             raise
 
-    def restore(self):
+    def check_restore(self):
         data = self.load()
+        if 'git' in data:
+            git_install.check_restore(self.node, data)
+            return data
         # Reject edits made after installation; recovery never silently destroys user changes.
         for record in data['files']:
             path = target(self.node, record['path'])
             actual = digest(path) if path.is_file() else None
             if actual not in {record['before'], record['after']}:
                 raise ValueError('File changed after update: ' + record['path'])
+        return data
+
+    def restore(self):
+        data = self.check_restore()
+        if 'git' in data:
+            git_install.restore(self.node, self.point, data)
+            return
         data['phase'] = 'restoring'; write(self.journal, data)
         for record in reversed(data['files']):
             path = target(self.node, record['path'])

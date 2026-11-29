@@ -6,7 +6,7 @@ Ten modes in one ComfyUI node: paint masks, arrange layers, build a room in 3D, 
 
 A lot of time went into development and hands-on testing, from the main tools to small everyday details. Most modes use **FLUX.2 Klein**; upscaling and background removal use dedicated models.
 
-[README](#multinode--flux2-klein-for-comfyui) · [Release](https://github.com/rmstools/Multinode-Flux2-Klein-for-ComfyUI/releases) · [RU](#русский) · [Install](#installation) · [Установка](#установка)
+[README](#multinode--flux2-klein-for-comfyui) · [Release](https://github.com/rmstools/Multinode-Flux2-Klein-for-ComfyUI/releases) · [RU](#русский) · [Install](#installation) · [Установка](#установка) · [Tutorial](https://youtu.be/SMUIZzsc0MQ)
 
 https://github.com/user-attachments/assets/4ea40d96-3d65-479e-b111-f474eda6c89b
 
@@ -92,6 +92,8 @@ For another layout, use the actual path to ComfyUI's Python. Installing into an 
 
 ## First launch
 
+[**Watch the Multinode tutorial on YouTube**](https://youtu.be/SMUIZzsc0MQ) — a walkthrough of the interface and tools. The video is in Russian; translated subtitles are available in the player settings.
+
 1. Open **Settings → Dependencies** and click **Install all**. Multinode downloads the missing models and LoRAs from its list and puts them into the correct folders. **RMBG is the one exception** — add it manually as described below.
 2. Open **Info** and get familiar with the node. Its visual navigation covers the workspace, modes, editor tools, settings and keyboard shortcuts. The guide is complete in English and Russian; some guide content in other languages falls back to English.
 3. Choose a mode, write a prompt or use a ready-made card, then click **Generate image**.
@@ -151,7 +153,7 @@ Multinode is fully open source. Original code is **GPL-3.0-only**; see [LICENSE]
 
 На разработку и проверку в реальных задачах ушло много времени — от основных инструментов до повседневных мелочей. Большинство режимов работает с **FLUX.2 Klein**; для апскейла и удаления фона используются отдельные модели.
 
-[Установка](#установка) · [Первый запуск](#первый-запуск) · [Требования](#память-и-место-на-диске) · [Сообщество](https://t.me/rmstools_group) · [English](#multinode--flux2-klein-for-comfyui)
+[Установка](#установка) · [Видеоинструкция](https://youtu.be/SMUIZzsc0MQ) · [Первый запуск](#первый-запуск) · [Требования](#память-и-место-на-диске) · [Сообщество](https://t.me/rmstools_group) · [English](#multinode--flux2-klein-for-comfyui)
 
 ### Что внутри
 
@@ -232,6 +234,8 @@ python_embeded\python.exe ComfyUI\custom_nodes\RMS_Multinode\rms_update\packages
 </details>
 
 ### Первый запуск
+
+[**Видеоинструкция: «А если всё гораздо проще? Multinode for ComfyUI»**](https://youtu.be/SMUIZzsc0MQ) — знакомство с интерфейсом и инструментами нода.
 
 1. Открой **Настройки → Зависимости** и нажми **Install all / Установить всё**. Multinode скачает недостающие модели и LoRA из своего списка и разложит их по нужным папкам. **Исключение — RMBG:** его нужно добавить вручную, как описано ниже.
 2. Зайди в **Info / Информация** и познакомься с нодом. Визуальная навигация подробно объясняет рабочее окно, режимы, инструменты редакторов, настройки и горячие клавиши. Справка полностью доступна на русском и английском; на остальных языках часть материалов остаётся на английском.

@@ -8,7 +8,7 @@ A lot of time went into development and hands-on testing, from the main tools to
 
 [README](#multinode--flux2-klein-for-comfyui) · [Release](https://github.com/rmstools/Multinode-Flux2-Klein-for-ComfyUI/releases) · [RU](#русский) · [Install](#installation) · [Установка](#установка)
 
-https://github.com/user-attachments/assets/7016f421-b1e0-4110-8d31-aebafcb6977a
+https://github.com/user-attachments/assets/4ea40d96-3d65-479e-b111-f474eda6c89b
 
 [Installation](#installation) · [First launch](#first-launch) · [Requirements](#requirements) · [Community](https://t.me/rmstools_group)
 

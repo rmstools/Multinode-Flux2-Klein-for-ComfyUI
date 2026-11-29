@@ -47,6 +47,12 @@ Compose includes two LoRAs we created for this mode. You can learn more about ea
 
 ## Installation
 
+### Recommended — RMS Installer (Windows)
+
+[**RMS Installer**](https://github.com/rmstools/RMS-Installer) is the easiest way to get started, especially if you're new to ComfyUI.
+
+### Alternative — Manual installation via Git
+
 Start with a working ComfyUI installation. **Close ComfyUI before installing the Python libraries.**
 
 On Windows, open **CMD in `ComfyUI/custom_nodes`**: open that folder in File Explorer, type `cmd` in the address bar and press Enter.
@@ -181,6 +187,12 @@ Multinode is fully open source. Original code is **GPL-3.0-only**; see [LICENSE]
 - [**RMSharmonize**](https://huggingface.co/rmstools/RMSharmonize-FLUX.2-klein-9B-harmonization-lora)
 
 ### Установка
+
+#### Рекомендуемый способ — RMS Installer (Windows)
+
+[**RMS Installer**](https://github.com/rmstools/RMS-Installer#русский) — самый простой способ быстро начать работу, особенно если ты ещё не знаком с ComfyUI.
+
+#### Альтернативный способ — вручную через Git
 
 Нужна рабочая установка ComfyUI. **Перед установкой Python-библиотек закрой ComfyUI.**
 

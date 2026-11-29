@@ -1,0 +1,416 @@
+/* Layout 001: user's composition, with live controls and a compact preset strip. */
+.ro-001-mode-name,.ro-001-mode-description{display:none}
+.ro-001-setting-select,.ro-001-model-toggle{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]{
+ --studio-expanded-columns:80px minmax(0,1fr);--studio-expanded-areas:'modes viewport';
+ --studio-glyph-color:var(--acc)!important;--studio-ambient-strength:0;
+ --pulse-glow:var(--acc)!important;--neon:var(--acc)!important;--active-fill:#383838!important;--active-fill-txt:var(--acc)!important;
+ --studio-overlay-background:#383838!important;--studio-overlay-color:#b6b6b6!important;--studio-overlay-text:#dedede!important;
+ border:0!important;box-shadow:none!important;border-radius:0!important;
+}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-studio-atmosphere,.ro-studio-bloom,.ro-studio-glass-object){display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]::before,.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]::after{display:none!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-head{height:104px;min-height:104px;padding:16px 24px 8px 96px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-name{font-size:22px!important;font-weight:400!important;color:#262626!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-brand-mark{filter:none;opacity:1}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-appearance{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-001-mode-name{display:block;position:absolute;left:348px;top:44px;font:300 37px/1.2 Georgia,serif;letter-spacing:8.1px;color:#fff;opacity:.05;pointer-events:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-shell{grid-template-columns:80px minmax(0,1fr) var(--001-inspector-width,312px);grid-template-rows:112px minmax(0,1fr) var(--001-prompt-height,184px);grid-template-areas:'modes viewport assets' 'modes viewport settings' 'modes prompt prompt';gap:8px;padding:0 32px 26px 0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-rail{position:absolute;left:0;top:-88px;bottom:-4px;width:80px;padding:0;gap:4px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-rail .ro-rail-btn{border:0;border-radius:10px;background:none!important;box-shadow:none!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-rail .ro-rail-btn.is-active{background:none!important;color:var(--acc)!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-rail-btn .ro-studio-glyph{color:#555555!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-rail-btn.is-active .ro-studio-glyph{color:var(--acc)!important;background:none!important;box-shadow:none!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-work{border-radius:0;overflow:hidden}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-view{background:transparent!important;background-image:none!important;border-radius:0!important;box-shadow:none!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-stage-wrap{gap:8px!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-stage,.ro-preview-col,.ro-preview-cell){border-radius:0!important;background-color:#161b1a}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-inputs{padding:0;border:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none;overflow:auto;border-radius:22px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-inputs:before{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-inputs .ro-uploads{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;height:auto;align-items:start;margin:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-inputs .ro-slot-wrap{position:relative;width:100%;height:112px;flex:none;min-width:0;gap:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-inputs .ro-slot{width:100%!important;height:112px!important;min-height:0!important;max-height:none!important;flex:none!important;aspect-ratio:auto!important;border-radius:22px!important;background:#191919!important;color:var(--acc)!important;backdrop-filter:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-inputs .ro-slot-cap{position:absolute;left:8px;right:8px;width:auto;bottom:4px;z-index:1;font-size:9px;line-height:14px;text-align:center;color:var(--acc);pointer-events:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-inputs .ro-slot-size-cap{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-inputs .ro-slot .ph>span:not(.ro-studio-glyph){display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-inputs .ro-slot .ph{translate:0 -8px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-slot-wrap:has(.ro-slot img[style*="block"])>.ro-slot-cap{left:8px;right:8px;bottom:6px;border-radius:13px;background:#2c2c2cb3}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-inputs .ro-slot-paste{bottom:6px;min-height:26px;padding:5px 10px;border-radius:13px;pointer-events:auto;background:#2c2c2cb3}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-inputs .ro-slot-paste:is(:hover,:focus-visible){background:#383838;color:var(--acc)}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-inputs .ro-upscale-folder{grid-column:2;grid-row:1;height:112px;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;overflow:auto}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings{
+ grid-area:settings;position:relative;z-index:1;inset:auto!important;width:auto!important;max-width:none;max-height:none;min-height:0;padding:20px 20px 8px;border-radius:22px;
+ display:flex!important;flex-direction:column;gap:12px;overflow:hidden;transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:none;
+ --settings-text:#dedede;--settings-value:#bcbcbc;--txt:var(--settings-text);--txt-hi:var(--settings-text);--txt-2:#bcbcbc;--muted:#a4a4a4;--muted2:#858585;--col:#2c2c2c;
+ --forge-prompt-text:#b6b6b6;--studio-prompt-background:#2c2c2c;--studio-prompt-color:#b6b6b6;--studio-prompt-image:none;
+ --surf:#383838;--surf-hi:#464646;--border:#ffffff12;--studio-button-image:linear-gradient(#383838,#383838);--studio-button-shadow:none;--studio-button-color:#b6b6b6;
+ background:#191919!important;color:#b6b6b6!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-studio-inspector-head{margin:0;flex:none;font:500 10px/1.3 'Segoe UI',sans-serif}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-studio-inspector-head strong{font-weight:500}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-studio-settings-toggle{display:none!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-side-scroll{flex:1;min-height:0;height:auto;overflow-y:auto!important;padding:0 2px 2px 0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-mode-settings-content{gap:12px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-settings-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-settings-run-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-models-inline{padding-top:12px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-models-inline .ro-model-field{grid-template-columns:minmax(0,1fr);gap:5px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings :is(.ro-input,.ro-select){color:var(--settings-text);background:#383838;border-color:transparent;font-size:11px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-gen-wrap{flex:none;display:flex;gap:6px;width:100%;padding:0;margin:0;min-height:48px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-generate,.ro-stop-generate){height:48px;min-height:48px;border-radius:var(--studio-control-radius);background:#313131!important;background-image:none!important;color:var(--acc)!important;box-shadow:none!important;border:0!important;font-size:12px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-generate,.ro-stop-generate)>.ro-studio-glyph{background:none;box-shadow:none;color:var(--acc)!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-side{
+ display:grid;grid-template-columns:var(--001-prompt-column, .4091fr) minmax(0,1fr);grid-template-rows:32px minmax(0,1fr);padding:8px 16px 20px 20px;gap:12px 8px;margin:0 -8px;
+ background:#d2d2ce!important;color:#232323;border:0!important;box-shadow:none!important;border-radius:22px;
+ --txt:#232323;--txt-hi:#232323;--muted:#666;--studio-button-color:#666;--studio-glyph-color:#666;--studio-button-image:linear-gradient(#dddddd,#dddddd);--studio-button-shadow:none;
+}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-studio-direction{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-side-prompt{display:contents}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-side-prompt-head{grid-column:1;grid-row:1;min-width:0;gap:8px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-target-row{border:0;min-width:0;gap:10px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-target-input{color:#232323!important;min-width:30px;background:transparent!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-prompt-lbl{color:#555!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-side-prompt textarea{grid-column:1/-1;grid-row:2;resize:none;min-width:0;min-height:0;width:100%;height:100%;box-sizing:border-box;padding:0;background:transparent!important;color:#232323!important;font:11px/1.75 'Segoe UI',sans-serif}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-cards{grid-area:auto;grid-column:2;grid-row:1;display:flex;flex-direction:row;align-items:center;min-width:0;min-height:0;height:32px;padding:0!important;gap:8px;background:none!important;background-image:none!important;box-shadow:none!important;border:0!important;border-radius:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-card-head{order:-1;flex:none;width:auto;display:flex!important;gap:4px;flex-wrap:nowrap;margin:0!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-forge-caption,.ro-card-size-toggle){display:none!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-studio-card-arrows{position:static;transform:none;display:flex;margin:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-cards .ro-dock{height:32px!important;min-width:0;flex:1;padding:0;overflow:hidden}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-cards .ro-action-chips{display:flex!important;flex-flow:row nowrap!important;align-items:stretch;gap:0!important;height:32px;width:100%;overflow-x:auto!important;overflow-y:hidden!important;padding:0!important;border-radius:14px;background:#c3c3c36e}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-cards :is(.ro-action-chip,.ro-forge-custom-prompt){flex:0 0 auto!important;min-width:0!important;width:max-content!important;max-width:none!important;box-sizing:border-box;height:32px!important;min-height:32px!important;max-height:32px!important;aspect-ratio:auto!important;padding:0 13.3px!important;align-items:center!important;justify-content:center!important;border-radius:14px!important;background:transparent!important;color:#8c8c8c!important;clip-path:none!important;box-shadow:none!important;transform:none!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-cards :is(.ro-action-chip,.ro-forge-custom-prompt).is-active{background:#383838!important;color:var(--acc)!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-cards .ro-action-chip:not(.ro-action-empty)>.ro-action-custom-label{position:static!important;flex:0 0 auto;width:auto;max-width:none;padding:0;background:none!important;backdrop-filter:none;color:inherit!important;text-shadow:none;white-space:nowrap;font:500 10px/1.2 Arial,sans-serif;letter-spacing:1.3px;text-align:center;overflow:visible;text-overflow:clip}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-cards .ro-action-chip::before,.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-cards .ro-action-chip::after,.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-cards .ro-action-chip img{display:none!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-cards .ro-action-delete{top:0;right:0;font-size:10px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-cards .ro-action-empty{flex:0 0 88px!important;width:88px!important;font-size:18px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-cards .ro-action-chip:focus-visible{outline:2px solid #383838!important;outline-offset:-2px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-cards :is(.ro-action-chip,.ro-forge-custom-prompt):hover{background:#cecece!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-cards :is(.ro-action-chip,.ro-forge-custom-prompt).is-active:hover{background:#454545!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:is(.ro-mask-editor-open,.ro-compose-studio-open,.ro-control-studio-open,.ro-room-studio-open,.ro-editor-fullscreen,.ro-main-viewport-fullscreen,.ro-technical-viewport-fullscreen) .ro-forge-settings{display:none!important}
+@container (max-width:1200px){
+ .rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-001-mode-name{display:none}
+ .rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-shell{grid-template-columns:64px minmax(0,1fr) var(--001-inspector-width,240px);--studio-expanded-columns:64px minmax(0,1fr)}
+ .rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-rail{width:64px}
+ .rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-head{padding-left:80px}
+ .rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-side{padding:12px 16px}
+ .rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-side-prompt-head{grid-column:1;grid-row:1}
+}
+
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-cards .ro-action-chip.is-active:not(.ro-action-empty)>.ro-action-custom-label{background:none!important;color:var(--acc)!important}
+
+.ro-001-custom-label{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-custom-prompt .ro-001-custom-label{display:inline}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-custom-prompt .ro-prompt-mode-label{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"].ro-inputs-hidden .ro-shell .ro-forge-settings{grid-row:1 / 3}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-outpaint-size-wrap,.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-outpaint-anchor-slot{display:contents!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-outpaint-size-wrap>.ro-slot-cap,.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-outpaint-anchor-slot .ro-op-cap{display:none!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-outpaint-anchor-slot .ro-op-anchorbox{display:block;grid-column:2;grid-row:1;align-self:stretch;width:100%;height:112px;padding:0!important;border:0;background:transparent;box-sizing:border-box}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-outpaint-anchor-slot .ro-op-anchor{display:grid;width:100%;height:100%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:2px;padding:4px;border:0;border-radius:22px;background:#191919;box-sizing:border-box}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-outpaint-anchor-slot .ro-op-anchor-cell{width:100%;height:100%;min-width:0;min-height:0;border:0;border-radius:8px;background:#222222!important;box-shadow:none;color:#505050}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-outpaint-anchor-slot .ro-op-anchor-cell.is-active{background:#383838!important;color:var(--acc)!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-inputs .ro-upscale-folder{padding:8px;background:#191919;border-radius:22px;color:#b6b6b6}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-room-project-button,.ro-room-project-value,.ro-upscale-folder .ro-btn){background:#222222!important;background-image:none!important;box-shadow:none!important;color:#505050!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-room-project-controls,.ro-upscale-folder){--studio-glyph-color:#505050;--studio-button-color:#505050}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-room-project-button,.ro-upscale-folder .ro-btn) :is(span,i,svg){color:#505050!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-upscale-folder :is(.ro-upscale-folder-status:not(.is-error),.ro-upscale-folder-timing){color:#505050;opacity:1}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-room-project-button,.ro-room-project-value,.ro-upscale-folder .ro-btn):hover:not(:disabled){background:#383838!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-chip.is-active{color:var(--acc)!important;background:#444!important;box-shadow:none!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-side-prompt-head.has-two-targets{flex-wrap:nowrap}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-side-prompt-head.has-two-targets>.ro-target-out-row{order:0;flex-basis:auto}
+
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-logo-light{display:block}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-logo-dark{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-view.ro-paired-visible,.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-stage.ro-paired-visible{background:transparent!important;background-image:none!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-control-split{gap:8px;background:transparent}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-control-cell{border-radius:0!important;background:#161b1a;overflow:hidden}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-cards .ro-action-chip.is-drop-target{outline:2px solid var(--acc)!important;outline-offset:-2px}
+
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"],
+.ro-fullscreen-backdrop:has(+.rms-one[data-studio-layout="001"]){background:linear-gradient(103deg,#383838,#505050)!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]::before{content:'';display:block!important;position:absolute;inset:24px 24px 26px 80px;z-index:-1;pointer-events:none;border-radius:22px;background:linear-gradient(224deg,#282828,#010101);box-shadow:-22.33px 34.39px 72px #000000a6}
+@container(max-width:1200px){.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]::before{left:64px}}
+
+/* Original builder materials: one inner surface, flat mark, broad arcs at 10%. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]::after{content:'';display:block!important;position:absolute;inset:24px 24px 26px 80px;z-index:-1;border-radius:22px;pointer-events:none;opacity:.1;background:radial-gradient(ellipse at 0% 0%,#fff4 0 calc(35.1% - .5px),transparent calc(35.1% + .5px) calc(55.1% - .5px),#fff2 calc(55.1% + .5px) calc(70.1% - .5px),transparent calc(70.1% + .5px))}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-brand{gap:12px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-brand .ro-brand-mark{width:33px;height:33px;flex:0 0 33px;background:#262626;mask:url('./studio_001_logo.svg?v=20261006-a1') center/contain no-repeat;-webkit-mask:url('./studio_001_logo.svg?v=20261006-a1') center/contain no-repeat}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-brand-mark>span{display:none!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-brand .ro-name{margin-left:0;letter-spacing:0;opacity:1}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-name b{font:inherit;color:inherit}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-rail-modes{justify-content:space-between;height:var(--001-mode-rail-height,680px);max-height:calc(100% - 88px);flex:none;gap:8px!important;padding:0!important;overflow-y:auto}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-rail-modes .ro-studio-glyph{width:20px;height:20px;padding:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-rail-modes .ro-studio-glyph :is(i,svg){width:20px!important;height:20px!important;font-size:20px!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-rail-modes .ro-rail-btn.is-active .ro-studio-glyph :is(i,svg){color:var(--acc)!important}
+
+/* Compact rows keep the original controls and values, with selects for segments. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-studio-inspector-head{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#b6b6b6}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings :is(.ro-mode-settings-content,.ro-settings-grid,.ro-settings-run-grid){gap:0;grid-template-columns:minmax(0,1fr)}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-settings-section{border:0;padding:0;margin:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-settings-section-title{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings :is(.ro-001-setting-row,.ro-settings-picker,.ro-settings-picker-extra){display:grid;grid-template-columns:minmax(66px,.8fr) minmax(0,1fr);align-items:center;gap:8px;min-height:36px;padding:3px 0;margin:0;border:0;border-bottom:1px solid #b6b6b619;border-radius:0;background:transparent!important;box-shadow:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings :is(.ro-label,.ro-format-trigger-label,.ro-room-project-caption,.ro-settings-picker-extra>span){margin:0;min-width:0;font-size:12px;font-weight:400;color:var(--settings-text)!important;opacity:1}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-001-segment-source{display:none!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings :is(.ro-001-setting-select,.ro-settings-select,.ro-settings-picker-extra>.ro-input){display:block;width:100%;height:28px;min-height:0;padding:0 18px 0 3px;border:0!important;border-radius:var(--studio-control-radius);background-color:transparent!important;box-shadow:none!important;color:#b6b6b6!important;font:500 12px 'Segoe UI',sans-serif;text-align:right;text-align-last:right;outline-offset:-1px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings select option{background:#2c2c2c;color:var(--settings-text)}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-models-inline .ro-001-model-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;height:36px;box-sizing:border-box;padding:0 10px;border:0;border-radius:16px;background:none;color:#b6b6b6;font:400 12px 'Segoe UI',sans-serif;cursor:pointer;box-shadow:none!important;filter:none!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-001-model-toggle:focus:not(:focus-visible){outline:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-001-model-toggle:after{content:'⌄';position:absolute;right:3px;top:9px;font:400 12px/18px 'Segoe UI',sans-serif;opacity:1}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-001-model-toggle[aria-expanded=true]:after{content:'⌃'}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-models-inline>.ro-models-label,
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-models-inline:not(.ro-001-models-open)>.ro-models-body{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-models-inline{padding-top:8px;border-top:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-gen-wrap{width:calc(100% + 24px);margin-left:-12px}
+@container(max-width:1200px){
+ .rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]::after{left:64px}
+}
+
+/* JSON (9) uses the whole workspace as its coordinate system. */
+.rms-one.ro-forge.ro-studio.ro-fs[data-studio-layout="001"]{inset:var(--rms-multinode-fs-top,0px) 0 0!important;width:100vw!important;height:calc(100dvh - var(--rms-multinode-fs-top,0px))!important}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-brand{position:absolute;left:96px;top:32px;height:50px}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-head-buttons{position:absolute;right:72px;top:calc(var(--001-generations-center,56px) - 15px);gap:0}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-stats-toolbar{position:absolute;right:72px;top:48px;width:480px;max-width:100%;color:#969696}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-stat{flex:1 1 auto;width:auto}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] :is(.ro-stat-label,.ro-stat-value){color:#969696;text-shadow:none}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-head-buttons>.ro-recent-toggle{position:absolute;right:-32px;top:0}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-001-mode-description{display:block;position:absolute;left:var(--001-description-left,836px);top:var(--001-description-top,50px);width:var(--001-description-width,544px);margin:0;color:#585858;font:600 12px/1.2 'Segoe UI',sans-serif;white-space:pre-line;pointer-events:none}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-studio-workflow-slot>.ro-mode-workflow-open{width:36px;height:36px;background:none;box-shadow:none!important;color:#656565}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-rail-gear .ro-studio-glyph{color:#606060!important}
+@container(max-width:1700px){
+ .rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-001-mode-name{font-size:28px;letter-spacing:4px;left:348px;top:32px}
+ .rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-stats-toolbar{width:auto;top:28px}
+}
+@container(max-width:1200px){
+ .rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-brand{left:80px;top:28px}
+}
+
+/* Fullscreen brand: one aligned logo and mode title. */
+.rms-one.ro-forge.ro-studio.ro-fs[data-studio-layout="001"] .ro-brand{top:44px;height:44.4px}
+.rms-one.ro-forge.ro-studio.ro-fs[data-studio-layout="001"] .ro-brand .ro-name{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material.ro-fs[data-studio-layout="001"] .ro-001-mode-name{display:block;left:141px;top:44px;line-height:44.4px}
+@container(max-width:1200px){
+ .rms-one.ro-forge.ro-studio.ro-study-material.ro-fs[data-studio-layout="001"] .ro-001-mode-name{left:125px}
+}
+
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-head>.ro-run-timer{width:36px;min-width:0}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-rail .ro-rail-gear{width:36px;height:36px;flex:0 0 36px}
+
+/* The editor inspector shares the docked settings surface, not the prompt sheet. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-mask-editor-tools,.pe-studio .pe-control-side,.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-toolbar-2){
+ --studio-prompt-background:#191919;--studio-prompt-image:none;--studio-prompt-color:#b6b6b6;
+ --forge-compose-panel:#191919;--forge-compose-text:#b6b6b6;--forge-compose-muted:#a4a4a4;
+ --cs-panel:var(--forge-compose-panel);--cs-text:var(--forge-compose-text);--cs-muted:var(--forge-compose-muted);
+ background:#191919!important;background-image:none!important;color:#b6b6b6!important;backdrop-filter:none!important;
+}
+
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-inputs .ro-upscale-folder .ro-btn{min-height:28px;padding:5px 6px;font-size:10px;gap:6px}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-upscale-folder-status,.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-upscale-folder-timing{font-size:10px;line-height:1.3;margin:0}
+
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-studio-inspector-head strong{opacity:1}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-studio-inspector-head .ro-open-edit-center:not([hidden]){display:inline-flex;align-items:center;justify-content:center;margin:-9px 0;min-height:30px!important;padding:0 11px!important;font:500 10px/1.3 'Segoe UI',sans-serif;letter-spacing:normal;text-transform:none;background:#383838!important;color:var(--acc)!important;box-shadow:none!important}
+
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:not(.ro-fs){border-radius:0 0 8px 8px!important}
+
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-head>.ro-fullscreen-btn{left:var(--001-fullscreen-center,50%);top:var(--001-fullscreen-top,50px);translate:-50% 0!important}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-head>.ro-run-timer{left:calc(var(--001-fullscreen-center,50%) + 23px)!important;right:auto;top:calc(var(--001-fullscreen-top,50px) + 15px);bottom:auto;translate:0 -50%;font-size:11px;opacity:.7}
+@container(max-width:1700px){.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-001-mode-description{font-size:11px}}
+
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-card-folder{background:#c3c3c36e!important;color:#8c8c8c!important;box-shadow:none!important;border:0!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-card-folder .ro-studio-glyph{color:inherit!important}
+
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-card-folder .ro-studio-glyph{width:16px;height:16px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-card-folder .ro-studio-glyph :is(i,svg){width:16px!important;height:16px!important;font-size:16px!important}
+
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-empty-inner>.ro-empty-upload{width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important;padding:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-empty-inner>.ro-empty-upload[hidden]{display:none!important}
+
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-empty-inner>:is(.ro-empty-image,.ro-empty-label){opacity:.2}
+
+
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-cards .ro-forge-custom-prompt{margin:0;border:0!important;font:500 10px/1.2 Arial,sans-serif;letter-spacing:1.3px;text-align:center;white-space:nowrap}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-cards .ro-forge-custom-prompt .ro-studio-glyph{display:none}
+
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-mask-editor-tools,.pe-studio .pe-control-side,.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-toolbar-2){flex:0 0 var(--001-inspector-width)!important;width:var(--001-inspector-width)!important;min-width:var(--001-inspector-width)!important;max-width:var(--001-inspector-width)!important;box-sizing:border-box}
+
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-outpaint-anchor-slot .ro-op-anchor-cell:nth-child(1){border-top-left-radius:18px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-outpaint-anchor-slot .ro-op-anchor-cell:nth-child(3){border-top-right-radius:18px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-outpaint-anchor-slot .ro-op-anchor-cell:nth-child(7){border-bottom-left-radius:18px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-outpaint-anchor-slot .ro-op-anchor-cell:nth-child(9){border-bottom-right-radius:18px}
+
+/* Keep the same input slots above the inspector while editing. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:is(.ro-mask-editor-open,.ro-compose-studio-open,.ro-control-studio-open).ro-has-editor-inputs .ro-forge-inputs:not([hidden]){display:block!important;position:absolute;top:0;right:32px;width:var(--001-inspector-width);height:112px;z-index:2}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:is(.ro-mask-editor-open,.ro-compose-studio-open,.ro-control-studio-open).ro-has-editor-inputs :is(.ro-mask-editor-tools,.pe-studio .pe-control-side,.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-toolbar-2){margin-top:120px!important;height:calc(100% - 120px)!important;padding:20px!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:is(.ro-mask-editor-open,.ro-compose-studio-open,.ro-control-studio-open).ro-has-editor-inputs :is(.ro-editor-uploads,.pe-control-side .ro-editor-inputs){display:none!important}
+
+
+/* Match the 8px inner inset at the bottom of every expanded editor. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:is(.ro-mask-editor-open,.ro-compose-studio-open,.ro-control-studio-open,.ro-room-studio-open) .ro-work{margin-bottom:8px}
+
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"].ro-room-studio-open .ro-view>.ro-stage-badge.ro-viewport-image-size{display:none!important}
+
+/* Settings sliders use the same label/value and full-width track as Inpaint. */
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings :is(.ro-op-slider-grid,.ro-op-slider-pair){grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:6px;height:auto;min-height:0;padding:6px 0;border:0;background:transparent}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings .ro-op-slider-pair{padding:0}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings :is(.ro-op-slider,.ro-forge-feather-slider,.ro-block:has(>.ro-range)){display:grid;grid-template-columns:minmax(0,1fr) 48px;grid-template-rows:minmax(18px,auto) 12px;gap:6px 8px;align-items:center;height:auto;min-height:30px;max-height:none;margin:6px 0;padding:0;grid-column:1/-1}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings :is(.ro-op-slider,.ro-forge-feather-slider,.ro-block:has(>.ro-range))>:is(label,.ro-label){grid-column:1;grid-row:1;height:auto;min-height:18px;margin:0!important;font:400 12px/18px 'Segoe UI',sans-serif;text-transform:none;letter-spacing:normal;color:var(--muted)!important;opacity:1}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings .ro-block:has(>.ro-range):not(.ro-forge-feather-slider)>.ro-label{grid-column:1/-1;display:flex;justify-content:space-between}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings :is(.ro-op-slider>span,.ro-forge-feather-slider>.v,.ro-block:has(>.ro-range) .v){grid-column:2;grid-row:1;font:500 12px/18px 'Segoe UI',sans-serif;color:var(--txt);text-align:right}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings input[type=range]{grid-column:1/-1;grid-row:2;appearance:none!important;width:100%;min-width:0;min-height:12px;height:12px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings input[type=range]::-webkit-slider-runnable-track{height:2px;border:0;border-radius:0;background:linear-gradient(90deg,var(--acc) var(--cs-fill,0%),transparent var(--cs-fill,0%)) center/100% 2px no-repeat,linear-gradient(#b6b6b619,#b6b6b619) center/100% 1px no-repeat}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings input[type=range]::-webkit-slider-thumb{appearance:none;width:8px;height:8px;background:var(--acc);border:0;border-radius:50%;margin-top:-3px;box-shadow:0 2px 5px #0002}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings input[type=range]::-moz-range-track{height:2px;border:0;border-radius:0;background:linear-gradient(90deg,var(--acc) var(--cs-fill,0%),transparent var(--cs-fill,0%)) center/100% 2px no-repeat,linear-gradient(#b6b6b619,#b6b6b619) center/100% 1px no-repeat}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings input[type=range]::-moz-range-thumb{width:8px;height:8px;background:var(--acc);border:0;border-radius:50%;box-shadow:0 2px 5px #0002}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings .ro-op-slider{margin:0}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings .ro-forge-controls>.ro-outpaint-dimensions{height:auto;min-height:0;max-height:none;align-self:stretch}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings .ro-forge-feather-slider>input[type=range]{width:calc(100% - 24px)}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings .ro-feather-lock{display:grid;place-items:center;grid-column:2;grid-row:2;justify-self:end;width:18px;min-width:18px;height:18px;min-height:0;padding:0;border:0;border-radius:3px;background:transparent!important;box-shadow:none!important;color:var(--muted)!important;cursor:pointer}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings .ro-feather-lock[aria-pressed=true]{color:var(--acc)!important}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-feather-lock .ro-studio-glyph,.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-feather-lock .ph-fill{width:12px;height:12px;font-size:12px;line-height:1}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings .ro-forge-feather-slider>input:disabled{opacity:.45;cursor:not-allowed}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings select.ro-select.ro-setting-on{color:var(--studio-generate-color,var(--forge-active-button-fg))!important}
+
+/* Mask labels have the same top inset as the neighbouring settings rows. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-face-mask-control{margin:0;padding:9px 0 6px}
+
+/* Seed label, editable value, and mode share one settings row. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings [data-generation-setting="seed"]{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings [data-generation-setting="seed"]>.ro-format-trigger-label{grid-column:1;grid-row:1}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings [data-generation-setting="seed"]>.ro-settings-select{grid-column:3;grid-row:1;width:auto;max-width:110px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings [data-generation-setting="seed"]>.ro-format-seed-edit{display:block;grid-column:2;grid-row:1;min-width:0;min-height:0;margin:0;padding:0;border:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-format-seed-edit>span{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-format-seed-edit>.ro-input{text-align:left;text-align-last:left}
+
+/* Model slots share the neutral Outpaint anchor button surface. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-models-inline :is(.ro-select,.ro-lora-strength){background-color:#222222}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-models-inline :is(.ro-lora-remove,.ro-add-lora){background:#222222!important}
+
+/* Confirmed mode reset beside Open Edit in the inspector header. */
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings .ro-studio-inspector-head{position:relative;gap:6px}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-studio-inspector-head>strong{margin-right:auto}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings .ro-studio-inspector-head>.ro-viewport-clear-room:not([hidden]){display:inline-flex!important;width:max-content!important;min-width:46px!important;flex:0 0 auto!important;white-space:nowrap!important;border-radius:999px!important;position:static!important;transform:none!important;margin:-9px 0;padding:0 10px!important;height:30px!important;min-height:30px!important;background:#383838!important;color:var(--acc)!important;border:0;font:500 10px/1.3 'Segoe UI',sans-serif;letter-spacing:normal;text-transform:none;box-shadow:none!important}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-studio-inspector-head>.ro-viewport-clear-room[hidden]{display:none!important}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-studio-inspector-head>.ro-room-clear-confirm{width:144px;padding:8px;right:50%;transform:translateX(50%);font:11px/1.4 'Segoe UI',sans-serif;letter-spacing:normal;text-transform:none}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings .ro-room-clear-confirm>.ro-label{display:block;text-align:center}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings .ro-room-clear-confirm>.ro-seg{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%;height:auto;gap:4px}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-forge-settings .ro-room-clear-confirm .ro-chip{display:flex;align-items:center;justify-content:center;min-width:0;width:100%;box-sizing:border-box}
+
+/* Working canvas bounds share the Paint outline and a subtle fill. */
+.rms-one.ro-forge.ro-studio .ro-paint-canvas-outline:is([data-mode=t2i],[data-mode=paint],[data-mode=outpaint]){border:1px dashed color-mix(in srgb,var(--acc) 55%,transparent);border-radius:0;background:color-mix(in srgb,var(--txt) 3%,transparent);box-shadow:none;z-index:1;transition:none}
+.rms-one.ro-forge.ro-studio .ro-paint-canvas-outline{z-index:3!important}
+.rms-one.ro-forge.ro-studio[data-forge-mode]:is([data-forge-mode=t2i],[data-forge-mode=paint],[data-forge-mode=outpaint]) :is(.ro-stage-empty,.ro-control-cell,.ro-single-result-view){border-radius:0!important}
+.rms-one .ro-canvas-resize-handle{position:absolute;display:grid;place-items:center;width:24px;height:24px;padding:3px;border:0;border-radius:5px;background:#191919;color:var(--acc);opacity:0;pointer-events:none;touch-action:none;transform:scale(var(--canvas-handle-scale,1));transform-origin:center;box-shadow:none;transition:opacity .12s}
+.rms-one .ro-canvas-resize-handle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rms-one .ro-canvas-resize-handle[data-edge=l]{left:0;top:calc(50% - 12px);transform-origin:left center;cursor:ew-resize}
+.rms-one .ro-canvas-resize-handle[data-edge=r]{right:0;top:calc(50% - 12px);transform-origin:right center;cursor:ew-resize}
+.rms-one .ro-canvas-resize-handle[data-edge=t]{top:0;left:calc(50% - 12px);transform-origin:center top;cursor:ns-resize}
+.rms-one .ro-canvas-resize-handle[data-edge=b]{bottom:0;left:calc(50% - 12px);transform-origin:center bottom;cursor:ns-resize}
+.rms-one .ro-canvas-resize-handle:is([data-edge=t],[data-edge=b]) svg{rotate:90deg}
+.rms-one .ro-stage:hover>.ro-paint-canvas-outline .ro-canvas-resize-handle,
+.rms-one :is(.ro-control-cell,.ro-single-result-view):hover>.ro-paint-canvas-outline .ro-canvas-resize-handle,
+.rms-one .ro-paint-canvas-outline:is(.is-resizing,:focus-within) .ro-canvas-resize-handle{opacity:1;pointer-events:auto}
+.rms-one .ro-canvas-resize-handle:hover{background:#383838}
+.rms-one .ro-canvas-resize-size{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--canvas-handle-scale,1));padding:5px 9px;background:#191919;color:var(--acc);border-radius:5px;font:11px/1.4 'Segoe UI',sans-serif;white-space:nowrap}
+.rms-one .ro-canvas-resize-size[hidden]{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"][data-forge-mode=outpaint] .ro-single-result-view{background:#161b1a;border-radius:0}
+
+/* Transparent viewports keep the images and canvas geometry mounted. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-view,.ro-stage-wrap,.ro-stage,.ro-preview-col,.ro-preview-cell,.ro-control-cell,.ro-single-result-view,.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-viewport,.pe-studio .pe-workspace>.pe-stage,#rp-root.rp-studio .rp-vp>.rp-pn){background:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-view>.ro-studio-bloom{display:none!important}
+
+/* Compose edit reuses the same Clear action and confirmation as Settings. */
+.rms-one.ro-forge.ro-studio .ro-compositor-actions{position:relative}
+.rms-one.ro-forge.ro-studio .ro-compositor-actions>.ro-compositor-add-btn[hidden]{display:none!important}
+.rms-one.ro-forge.ro-studio .ro-compositor-actions>.ro-viewport-clear-room:not([hidden]){display:inline-flex!important;position:static!important;transform:none!important;background:#383838!important;color:var(--acc)!important;border:0;font:500 10px/1.3 'Segoe UI',sans-serif;box-shadow:none!important}
+.rms-one.ro-forge.ro-studio .ro-compositor-actions>.ro-room-clear-confirm{width:144px;padding:8px;right:50%;transform:translateX(50%);font:11px/1.4 'Segoe UI',sans-serif;letter-spacing:normal;text-transform:none}
+.rms-one.ro-forge.ro-studio .ro-compositor-actions>.ro-room-clear-confirm>.ro-label{text-align:center}
+.rms-one.ro-forge.ro-studio .ro-compositor-actions>.ro-room-clear-confirm>.ro-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px;width:100%;height:auto}
+.rms-one.ro-forge.ro-studio .ro-compositor-actions>.ro-room-clear-confirm .ro-chip{display:flex;align-items:center;justify-content:center;min-width:0;width:100%;box-sizing:border-box}
+
+/* Keep the primary editor action last, with a consistent Clear pill. */
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-studio-inspector-head>.ro-viewport-clear-room{order:1}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-studio-inspector-head>.ro-open-edit-center{order:2}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-compositor-actions>.ro-viewport-clear-room{order:0}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-compositor-actions>.ro-compositor-save-btn{order:2}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] :is(.ro-studio-inspector-head,.ro-compositor-actions)>.ro-viewport-clear-room:not([hidden]){width:46px!important;min-width:46px!important;max-width:46px!important;height:30px!important;min-height:30px!important;padding:0 10px!important;flex:0 0 46px!important;white-space:nowrap!important;letter-spacing:normal;text-transform:none}
+
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-compositor-actions>.ro-viewport-clear-room:not([hidden]){border-radius:999px!important}
+.ro-compose-drop-zones{position:absolute;inset:2px;z-index:90;display:grid;grid-template-rows:1fr 1fr;pointer-events:none;border-radius:inherit;overflow:visible}
+.ro-compose-drop-zones[hidden]{display:none}
+.ro-compose-drop-zones>div{display:flex;align-items:center;justify-content:center;background:transparent;color:var(--acc,var(--one-acc,#b8dd80));font:600 15px/1.4 'Segoe UI',sans-serif;border:1px dashed transparent;border-radius:inherit;box-sizing:border-box}
+.ro-compose-drop-zones>.is-active{border-color:currentColor;background:color-mix(in srgb,var(--acc,var(--one-acc,#b8dd80)) 10%,transparent)}
+.ro-compose-drop-active::after{display:none!important}
+
+/* Anchor Clear confirmation to the editor action row, not the full inspector. */
+.rms-one.ro-forge.ro-studio[data-studio-layout] .rms-ic-root.rms-ic-embedded.rms-ic-studio .ro-compositor-actions{position:relative!important}
+.rms-one.ro-forge.ro-studio[data-studio-layout] .ro-compositor-actions>.ro-room-clear-confirm{top:calc(100% + 8px);left:23px;right:auto;transform:translateX(-50%);z-index:200}
+/* Shared inspector rhythm across modes and control types. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings{--settings-row-height:50px;--settings-label-font:500 12px/18px 'Segoe UI',sans-serif;--settings-value-font:400 12px/18px 'Segoe UI',sans-serif;container-name:rms-generation}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings :is(.ro-001-setting-row,.ro-settings-picker,.ro-op-slider,.ro-forge-feather-slider,.ro-block:has(>.ro-range)){box-sizing:border-box;min-height:var(--settings-row-height);height:auto;max-height:none;margin:0;padding:14px 0 0;grid-template-rows:18px;row-gap:0;align-items:center;align-content:start;border:0;border-bottom:1px solid #b6b6b619;border-radius:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings :is(.ro-op-slider,.ro-forge-feather-slider,.ro-block:has(>.ro-range)){grid-template-rows:18px 12px;border-bottom-color:transparent}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings :is(.ro-label,.ro-format-trigger-label,.ro-op-slider>label,.ro-room-project-caption,.ro-model-field>label,.ro-rmsedit-field>label){font:var(--settings-label-font);min-height:18px;height:auto;letter-spacing:normal;text-transform:none;color:var(--settings-text)!important;opacity:1}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings :is(.ro-op-slider>span,.ro-forge-feather-slider>.v,.ro-block:has(>.ro-range) .v,select.ro-select,input.ro-input,.ro-lora-strength,.ro-room-project-value){font:var(--settings-value-font);letter-spacing:normal}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings :is(.ro-op-slider-grid,.ro-op-slider-pair,.ro-op-size-card,.ro-outpaint-dimensions,.ro-paint-dimensions,.ro-forge-paint-canvas,.ro-forge-t2i-sliders,.ro-forge-detector-panel,.ro-control-detectors){margin:0;padding:0;row-gap:0;height:auto;min-height:0;max-height:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-forge-detector-panel>.ro-control-detectors{grid-template-columns:minmax(0,1fr);gap:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-models-inline{padding-top:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-models-inline .ro-001-model-toggle{height:var(--settings-row-height);font:var(--settings-label-font);position:relative;justify-content:flex-start;align-items:flex-start;padding:9px 18px 0 0;color:var(--settings-text)}
+/* Long detector labels retain a full text column in the compact inspector. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings :is(.ro-001-setting-row,.ro-settings-picker):not([data-generation-setting="seed"]){grid-template-columns:minmax(98px,1fr) minmax(0,1fr);grid-template-rows:18px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings :is(.ro-add-lora,.ro-room-project-primary button){font:var(--settings-label-font)}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-room-project-compact-row{padding-top:9px}
+/* Slider track replaces the row divider; retain the full thumb/hit target. */
+
+/* The last W/H thumb straddles the divider and must extend beyond its group. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-op-size-card{overflow:visible}
+
+/* Native selects use the same small disclosure glyph as Models / LoRA. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings select.ro-select{appearance:none;padding-right:18px;background-image:var(--settings-chevron)!important;background-repeat:no-repeat;background-size:12px 18px;background-position:right 1px center}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings :is(.ro-op-slider>span,.ro-forge-feather-slider>.v,.ro-block:has(>.ro-range) .v,.ro-model-group-title,.ro-lora-strength){color:var(--settings-value);opacity:1}
+
+/* Installer-style captions: a quiet glyph, a clear label, and a softer value. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-setting-caption{display:flex;align-items:center;gap:9px;min-width:0;text-align:left;white-space:normal;overflow:visible;font:var(--settings-label-font);color:var(--settings-text)!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-setting-caption>.ro-setting-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 14px;width:14px;height:18px;line-height:1;color:#969696}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings :is(.ro-001-setting-row,.ro-settings-picker):not([data-generation-setting="seed"]){grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(18px,auto);padding-bottom:7px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings :is(.ro-001-setting-row,.ro-settings-picker)>select.ro-select{width:auto;max-width:112px;min-width:48px;height:22px;color:var(--settings-value)!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-studio-inspector-head{color:#a4a4a4}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-studio-inspector-head>strong{white-space:normal;overflow:visible;line-height:1.5;letter-spacing:.08em;min-width:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-model-group-title{font-size:10px;font-weight:500;color:var(--muted)}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-generate{font-weight:500}
+/* Keep LoRA enabled state outside the disclosure, on the same baseline as Metadata. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-models-loras .ro-001-model-toggle{padding-right:88px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-models-loras>select.ro-lora-enabled{position:absolute;right:10px;top:7px;width:auto;height:22px;padding:0 8px;text-align:center;text-align-last:center;background-image:none!important;color:var(--settings-value)!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings select.ro-select.ro-setting-on{color:var(--acc)!important}
+@container rms-generation (max-width:230px){
+ .rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings [data-generation-setting="seed"]{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:18px 24px;row-gap:4px;padding-bottom:6px}
+ .rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings [data-generation-setting="seed"]>.ro-settings-select{grid-column:2;max-width:108px}
+ .rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings [data-generation-setting="seed"]>.ro-format-seed-edit{grid-column:1/-1;grid-row:2;padding-left:23px}
+}
+
+/* Embedded header keeps one vertical baseline at every node width. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:not(.ro-fs) .ro-brand{left:80px;top:24px;width:33px;height:50px;overflow:hidden}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:not(.ro-fs) .ro-brand .ro-name{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:not(.ro-fs) .ro-001-mode-name{display:block;left:125px;top:34px;width:var(--001-compact-title-width,160px);height:30px;font-size:28px;line-height:30px;letter-spacing:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:not(.ro-fs) .ro-001-mode-description{font-size:11px;line-height:15px;height:30px;overflow:hidden;pointer-events:auto}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-001-mode-description>span{display:block}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"]:not(.ro-fs) .ro-001-mode-description>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:not(.ro-fs) .ro-stats-toolbar{top:34px;width:var(--001-compact-stats-width,0px);gap:20px;overflow:hidden}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:not(.ro-fs) .ro-stats-toolbar.is-visible{display:flex}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:not(.ro-fs) .ro-stat{display:flex;box-sizing:border-box;flex:0 0 auto;min-width:0;width:auto}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:not(.ro-fs):is([data-compact-stats="0"],[data-compact-stats="1"],[data-compact-stats="2"],[data-compact-stats="3"],[data-compact-stats="4"]) .ro-stat[data-stat=temp],
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:not(.ro-fs):is([data-compact-stats="0"],[data-compact-stats="1"],[data-compact-stats="2"],[data-compact-stats="3"]) .ro-stat[data-stat=ram],
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:not(.ro-fs):is([data-compact-stats="0"],[data-compact-stats="1"],[data-compact-stats="2"]) .ro-stat[data-stat=cpu],
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:not(.ro-fs):is([data-compact-stats="0"],[data-compact-stats="1"]) .ro-stat[data-stat=gpu],
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:not(.ro-fs)[data-compact-stats="0"] .ro-stat[data-stat=vram]{display:none}
+
+/* Header metrics use the same size and tone as the mode hint. */
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-head{--001-header-copy-size:12px;--001-header-copy-color:#585858}
+@container(max-width:1700px){.rms-one.ro-forge.ro-studio[data-studio-layout="001"] .ro-head{--001-header-copy-size:11px}}
+.rms-one.ro-forge.ro-studio[data-studio-layout="001"]:not(.ro-fs) .ro-head{--001-header-copy-size:11px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-001-mode-description,.ro-stat-label,.ro-stat-value){font-size:var(--001-header-copy-size);color:var(--001-header-copy-color)!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-stat{justify-content:flex-end;gap:6px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-stat-label{letter-spacing:normal}
+
+/* Keep each load bar anchored to its caption/value pair, not the padded cell. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-stat-content{position:relative;display:flex;align-items:center;gap:6px;height:100%;flex:0 0 auto;max-width:100%}
+
+/* Size metric groups to their text so every inter-group gap is identical. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-stats-toolbar{justify-content:flex-end;gap:20px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-stat{flex:0 0 auto;width:auto;min-width:0;padding:0}

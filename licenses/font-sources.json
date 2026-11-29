@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Michroma",
+    "file": "internal_nodes/assets/fonts/Michroma-Regular.ttf",
+    "license_file": "internal_nodes/assets/fonts/Michroma-OFL.txt",
+    "license": "OFL-1.1",
+    "revision": "8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5",
+    "source": "https://raw.githubusercontent.com/google/fonts/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/michroma/Michroma-Regular.ttf",
+    "license_source": "https://raw.githubusercontent.com/google/fonts/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/michroma/OFL.txt",
+    "sha256": "b62301163788bc5b7f8fcac0b74b184e34e1827e577b499ecb724da065098f87",
+    "license_sha256": "33c39ce59a45bfb0dae3280e98bdb46be59d6d68efc62d4dc5fae90a26d2f393",
+    "modified": false
+  },
+  {
+    "name": "Allura",
+    "file": "internal_nodes/assets/fonts/Allura-Regular.ttf",
+    "license_file": "internal_nodes/assets/fonts/Allura-OFL.txt",
+    "license": "OFL-1.1",
+    "revision": "fffdadf0f0c9cc1ec8b407063424a8bfbee05611",
+    "source": "https://raw.githubusercontent.com/google/fonts/fffdadf0f0c9cc1ec8b407063424a8bfbee05611/ofl/allura/Allura-Regular.ttf",
+    "license_source": "https://raw.githubusercontent.com/google/fonts/fffdadf0f0c9cc1ec8b407063424a8bfbee05611/ofl/allura/OFL.txt",
+    "sha256": "9c142b2e515832c0dfc4ff8b8ea18f40314943bf937b72e2b23c4661bac14cc6",
+    "license_sha256": "c8cb4c94a558b6cb82ac5dc981a73a0b8aee35a5c52c8a7832fc0280c289ad49",
+    "modified": false
+  },
+  {
+    "name": "Audiowide",
+    "file": "internal_nodes/assets/fonts/Audiowide-Regular.ttf",
+    "license_file": "internal_nodes/assets/fonts/Audiowide-OFL.txt",
+    "license": "OFL-1.1",
+    "revision": "531939b3ed365d0ee9d985c842062d25830c0ceb",
+    "source": "https://raw.githubusercontent.com/google/fonts/531939b3ed365d0ee9d985c842062d25830c0ceb/ofl/audiowide/Audiowide-Regular.ttf",
+    "license_source": "https://raw.githubusercontent.com/google/fonts/531939b3ed365d0ee9d985c842062d25830c0ceb/ofl/audiowide/OFL.txt",
+    "sha256": "c7c0f2b0f6fad8c623e31772ce79f94a4edb9321ffce9fce978ea892d20ae730",
+    "license_sha256": "4fe01b13ffb41faa8f030d84843a95dab32792dfeeca7c072abbfd3f4d6896ad",
+    "modified": false
+  }
+]

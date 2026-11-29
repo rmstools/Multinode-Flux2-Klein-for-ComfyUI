@@ -1,0 +1,249 @@
+{
+  "T2I:bridge_in": {
+    "inputs": {
+      "params_json": "{\"text\": \"\", \"steps\": 3, \"seed\": 0, \"save_metadata\": true, \"mask_blend\": 64, \"context_area\": 1.5, \"image_file\": \"\", \"mask_file\": \"\", \"reference_file\": \"\", \"compositor_json\": \"{}\", \"scene_json\": \"{}\", \"diffusion_model\": \"flux-2-klein-9b-int8-convrot.safetensors\", \"clip\": \"qwen_3_8b_int8_convrot.safetensors\", \"vae\": \"flux2-vae.safetensors\", \"lora_1\": \"\", \"lora_1_strength\": 1.0, \"lora_2\": \"\", \"lora_2_strength\": 1.0, \"lora_3\": \"\", \"lora_3_strength\": 1.0, \"control_pose_json\": \"{\\\"canvas_width\\\":512,\\\"canvas_height\\\":512,\\\"people\\\":[]}\", \"control_layers_json\": \"{\\\"image\\\":{\\\"v\\\":false,\\\"a\\\":0.25},\\\"skeleton\\\":{\\\"v\\\":false,\\\"a\\\":1},\\\"depth\\\":{\\\"v\\\":true,\\\"a\\\":1}}\", \"control_depth_cache\": \"\", \"control_skeleton_only\": false, \"resize_to\": 1024, \"width\": 1024, \"height\": 1024, \"final_resolution\": 4096, \"_bridge_version\": 9, \"mode\": \"t2i\"}"
+    },
+    "class_type": "RMSBridgeInput",
+    "_meta": {
+      "title": "Bridge Input"
+    }
+  },
+  "T2I:unet_base": {
+    "inputs": {
+      "unet_name": [
+        "T2I:bridge_in",
+        0
+      ],
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model Base 9B"
+    }
+  },
+  "T2I:clip": {
+    "inputs": {
+      "clip_name": [
+        "T2I:bridge_in",
+        1
+      ],
+      "type": "flux2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP Base 9B"
+    }
+  },
+  "T2I:vae": {
+    "inputs": {
+      "vae_name": [
+        "T2I:bridge_in",
+        2
+      ]
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "T2I:bridge_in:image_size": {
+    "inputs": {
+      "image": [
+        "T2I:bridge_in",
+        9
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Get Image Size"
+    }
+  },
+  "T2I:bridge_lora_1": {
+    "inputs": {
+      "strength_model": [
+        "T2I:bridge_in",
+        4
+      ],
+      "model": [
+        "T2I:unet_base",
+        0
+      ],
+      "lora_name": [
+        "T2I:bridge_in",
+        3
+      ]
+    },
+    "class_type": "RMSOptionalLoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA 1"
+    }
+  },
+  "T2I:pos": {
+    "inputs": {
+      "text": [
+        "T2I:bridge_in",
+        16
+      ],
+      "clip": [
+        "T2I:clip",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive)"
+    }
+  },
+  "T2I:latent": {
+    "inputs": {
+      "width": [
+        "T2I:bridge_in:image_size",
+        0
+      ],
+      "height": [
+        "T2I:bridge_in:image_size",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyFlux2LatentImage",
+    "_meta": {
+      "title": "Empty Flux 2 Latent"
+    }
+  },
+  "T2I:bridge_lora_2": {
+    "inputs": {
+      "strength_model": [
+        "T2I:bridge_in",
+        6
+      ],
+      "model": [
+        "T2I:bridge_lora_1",
+        0
+      ],
+      "lora_name": [
+        "T2I:bridge_in",
+        5
+      ]
+    },
+    "class_type": "RMSOptionalLoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA 2"
+    }
+  },
+  "T2I:neg": {
+    "inputs": {
+      "conditioning": [
+        "T2I:pos",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "ConditioningZeroOut (Negative)"
+    }
+  },
+  "T2I:bridge_lora_3": {
+    "inputs": {
+      "strength_model": [
+        "T2I:bridge_in",
+        8
+      ],
+      "model": [
+        "T2I:bridge_lora_2",
+        0
+      ],
+      "lora_name": [
+        "T2I:bridge_in",
+        7
+      ]
+    },
+    "class_type": "RMSOptionalLoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA 3"
+    }
+  },
+  "T2I:modelsampling": {
+    "inputs": {
+      "shift": 3,
+      "model": [
+        "T2I:bridge_lora_3",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingAuraFlow",
+    "_meta": {
+      "title": "ModelSamplingAuraFlow"
+    }
+  },
+  "T2I:ksampler": {
+    "inputs": {
+      "seed": [
+        "T2I:bridge_in",
+        17
+      ],
+      "steps": [
+        "T2I:bridge_in",
+        18
+      ],
+      "cfg": 1,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "T2I:modelsampling",
+        0
+      ],
+      "positive": [
+        "T2I:pos",
+        0
+      ],
+      "negative": [
+        "T2I:neg",
+        0
+      ],
+      "latent_image": [
+        "T2I:latent",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "T2I:decode": {
+    "inputs": {
+      "samples": [
+        "T2I:ksampler",
+        0
+      ],
+      "vae": [
+        "T2I:vae",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "T2I:bridge_out": {
+    "inputs": {
+      "filename_prefix": "Multinode/t2i/t2i",
+      "images": [
+        "T2I:decode",
+        0
+      ],
+      "save_metadata": [
+        "T2I:bridge_in",
+        19
+      ]
+    },
+    "class_type": "RMSBridgeOutput",
+    "_meta": {
+      "title": "Bridge Output"
+    }
+  }
+}

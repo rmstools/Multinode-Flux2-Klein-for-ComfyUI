@@ -1,0 +1,514 @@
+{
+  "CMP:bridge_in": {
+    "inputs": {
+      "params_json": "{\"text\": \"\", \"steps\": 2, \"seed\": 0, \"save_metadata\": true, \"mask_blend\": 12, \"context_area\": 1.5, \"image_file\": \"\", \"mask_file\": \"\", \"reference_file\": \"\", \"compositor_json\": \"{}\", \"scene_json\": \"{}\", \"diffusion_model\": \"flux-2-klein-9b-int8-convrot.safetensors\", \"clip\": \"qwen_3_8b_int8_convrot.safetensors\", \"vae\": \"flux2-vae.safetensors\", \"lora_1\": \"\", \"lora_1_strength\": 1, \"lora_2\": \"\", \"lora_2_strength\": 1, \"lora_3\": \"\", \"lora_3_strength\": 1, \"control_pose_json\": \"{\\\"canvas_width\\\":512,\\\"canvas_height\\\":512,\\\"people\\\":[]}\", \"control_layers_json\": \"{\\\"image\\\":{\\\"v\\\":false,\\\"a\\\":0.25},\\\"skeleton\\\":{\\\"v\\\":false,\\\"a\\\":1},\\\"depth\\\":{\\\"v\\\":true,\\\"a\\\":1}}\", \"control_depth_cache\": \"\", \"control_skeleton_only\": false, \"resize_to\": 1024, \"width\": 1024, \"height\": 1024, \"final_resolution\": 4096, \"_bridge_version\": 9, \"mode\": \"compose\"}"
+    },
+    "class_type": "RMSBridgeInput",
+    "_meta": {
+      "title": "Bridge Input"
+    }
+  },
+  "CMP:unet_base": {
+    "inputs": {
+      "unet_name": [
+        "CMP:bridge_in",
+        0
+      ],
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model Base 9B"
+    }
+  },
+  "CMP:clip": {
+    "inputs": {
+      "clip_name": [
+        "CMP:bridge_in",
+        1
+      ],
+      "type": "flux2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP Base 9B"
+    }
+  },
+  "CMP:vae": {
+    "inputs": {
+      "vae_name": [
+        "CMP:bridge_in",
+        2
+      ]
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "CMP:object_size": {
+    "inputs": {
+      "image": [
+        "CMP:reference_resize",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Get Cropped Object Size"
+    }
+  },
+  "COMPOSE:bridge_lora_1": {
+    "inputs": {
+      "strength_model": [
+        "CMP:bridge_in",
+        4
+      ],
+      "model": [
+        "CMP:unet_base",
+        0
+      ],
+      "lora_name": [
+        "CMP:bridge_in",
+        3
+      ]
+    },
+    "class_type": "RMSOptionalLoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA 1"
+    }
+  },
+  "CMP:pos": {
+    "inputs": {
+      "text": [
+        "CMP:bridge_in",
+        16
+      ],
+      "clip": [
+        "CMP:clip",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive)"
+    }
+  },
+  "CMP:reference_resize": {
+    "inputs": {
+      "image": [
+        "CMP:bridge_in",
+        12
+      ],
+      "resize_to": [
+        "CMP:bridge_in",
+        21
+      ]
+    },
+    "class_type": "RMSMultinodeResizeImage",
+    "_meta": {
+      "title": "Resize Reference by Longer Edge"
+    }
+  },
+  "CMP:veobj": {
+    "inputs": {
+      "pixels": [
+        "CMP:reference_resize",
+        0
+      ],
+      "vae": [
+        "CMP:vae",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode (object reference)"
+    }
+  },
+  "CMP:crop": {
+    "inputs": {
+      "downscale_algorithm": "bilinear",
+      "upscale_algorithm": "bicubic",
+      "preresize": false,
+      "preresize_mode": "ensure minimum resolution",
+      "preresize_min_width": 1024,
+      "preresize_min_height": 1024,
+      "preresize_max_width": 16384,
+      "preresize_max_height": 16384,
+      "mask_fill_holes": true,
+      "mask_expand_pixels": 0,
+      "mask_invert": false,
+      "mask_blend_pixels": 0,
+      "mask_hipass_filter": 0.1,
+      "extend_for_outpainting": false,
+      "extend_up_factor": 1,
+      "extend_down_factor": 1,
+      "extend_left_factor": 1,
+      "extend_right_factor": 1,
+      "context_from_mask_extend_factor": [
+        "CMP:bridge_in",
+        20
+      ],
+      "output_resize_to_target_size": true,
+      "output_target_width": [
+        "CMP:object_size",
+        0
+      ],
+      "output_target_height": [
+        "CMP:object_size",
+        1
+      ],
+      "output_padding": "0",
+      "device_mode": "gpu (much faster)",
+      "image": [
+        "CMP:bridge_in",
+        9
+      ],
+      "mask": [
+        "CMP:bridge_in",
+        10
+      ]
+    },
+    "class_type": "RMSMultinodeInpaintCrop",
+    "_meta": {
+      "title": "Inpaint Crop (clean base)"
+    }
+  },
+  "CMP:guide_crop": {
+    "inputs": {
+      "downscale_algorithm": "bilinear",
+      "upscale_algorithm": "bicubic",
+      "preresize": false,
+      "preresize_mode": "ensure minimum resolution",
+      "preresize_min_width": 1024,
+      "preresize_min_height": 1024,
+      "preresize_max_width": 16384,
+      "preresize_max_height": 16384,
+      "mask_fill_holes": true,
+      "mask_expand_pixels": 0,
+      "mask_invert": false,
+      "mask_blend_pixels": 0,
+      "mask_hipass_filter": 0.1,
+      "extend_for_outpainting": false,
+      "extend_up_factor": 1,
+      "extend_down_factor": 1,
+      "extend_left_factor": 1,
+      "extend_right_factor": 1,
+      "context_from_mask_extend_factor": [
+        "CMP:bridge_in",
+        20
+      ],
+      "output_resize_to_target_size": true,
+      "output_target_width": [
+        "CMP:object_size",
+        0
+      ],
+      "output_target_height": [
+        "CMP:object_size",
+        1
+      ],
+      "output_padding": "0",
+      "device_mode": "gpu (much faster)",
+      "image": [
+        "CMP:bridge_in",
+        9
+      ],
+      "mask": [
+        "CMP:bridge_in",
+        10
+      ]
+    },
+    "class_type": "RMSMultinodeInpaintCrop",
+    "_meta": {
+      "title": "Guide Crop (brush reference only)"
+    }
+  },
+  "COMPOSE:bridge_lora_2": {
+    "inputs": {
+      "strength_model": [
+        "CMP:bridge_in",
+        6
+      ],
+      "model": [
+        "COMPOSE:bridge_lora_1",
+        0
+      ],
+      "lora_name": [
+        "CMP:bridge_in",
+        5
+      ]
+    },
+    "class_type": "RMSOptionalLoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA 2"
+    }
+  },
+  "CMP:neg": {
+    "inputs": {
+      "conditioning": [
+        "CMP:pos",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "ConditioningZeroOut (Negative)"
+    }
+  },
+  "CMP:rlp2": {
+    "inputs": {
+      "conditioning": [
+        "CMP:pos",
+        0
+      ],
+      "latent": [
+        "CMP:veobj",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "ReferenceLatent Positive (object)"
+    }
+  },
+  "CMP:vecrop": {
+    "inputs": {
+      "pixels": [
+        "CMP:guide_crop",
+        1
+      ],
+      "vae": [
+        "CMP:vae",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode (brush guide crop)"
+    }
+  },
+  "COMPOSE:bridge_lora_3": {
+    "inputs": {
+      "strength_model": [
+        "CMP:bridge_in",
+        8
+      ],
+      "model": [
+        "COMPOSE:bridge_lora_2",
+        0
+      ],
+      "lora_name": [
+        "CMP:bridge_in",
+        7
+      ]
+    },
+    "class_type": "RMSOptionalLoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA 3"
+    }
+  },
+  "CMP:rln2": {
+    "inputs": {
+      "conditioning": [
+        "CMP:neg",
+        0
+      ],
+      "latent": [
+        "CMP:veobj",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "ReferenceLatent Negative (object)"
+    }
+  },
+  "CMP:rlp1": {
+    "inputs": {
+      "conditioning": [
+        "CMP:pos",
+        0
+      ],
+      "latent": [
+        "CMP:vecrop",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "ReferenceLatent Positive (crop)"
+    }
+  },
+  "CMP:rln1": {
+    "inputs": {
+      "conditioning": [
+        "CMP:neg",
+        0
+      ],
+      "latent": [
+        "CMP:vecrop",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "ReferenceLatent Negative (crop)"
+    }
+  },
+  "CMP:paint_pos": {
+    "inputs": {
+      "switch": [
+        "CMP:bridge_in",
+        14
+      ],
+      "on_false": [
+        "CMP:rlp2",
+        0
+      ],
+      "on_true": [
+        "CMP:rlp1",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Paint Mode Positive"
+    }
+  },
+  "CMP:paint_neg": {
+    "inputs": {
+      "switch": [
+        "CMP:bridge_in",
+        14
+      ],
+      "on_false": [
+        "CMP:rln2",
+        0
+      ],
+      "on_true": [
+        "CMP:rln1",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Paint Mode Negative"
+    }
+  },
+  "CMP:imc": {
+    "inputs": {
+      "noise_mask": true,
+      "positive": [
+        "CMP:paint_pos",
+        0
+      ],
+      "negative": [
+        "CMP:paint_neg",
+        0
+      ],
+      "vae": [
+        "CMP:vae",
+        0
+      ],
+      "pixels": [
+        "CMP:crop",
+        1
+      ],
+      "mask": [
+        "CMP:crop",
+        2
+      ]
+    },
+    "class_type": "InpaintModelConditioning",
+    "_meta": {
+      "title": "Inpaint Model Conditioning"
+    }
+  },
+  "CMP:ks": {
+    "inputs": {
+      "seed": [
+        "CMP:bridge_in",
+        17
+      ],
+      "steps": [
+        "CMP:bridge_in",
+        18
+      ],
+      "cfg": 1,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "COMPOSE:bridge_lora_3",
+        0
+      ],
+      "positive": [
+        "CMP:imc",
+        0
+      ],
+      "negative": [
+        "CMP:imc",
+        1
+      ],
+      "latent_image": [
+        "CMP:imc",
+        2
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "CMP:dec": {
+    "inputs": {
+      "samples": [
+        "CMP:ks",
+        0
+      ],
+      "vae": [
+        "CMP:vae",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "CMP:stitch": {
+    "inputs": {
+      "stitcher": [
+        "CMP:crop",
+        0
+      ],
+      "inpainted_image": [
+        "CMP:dec",
+        0
+      ]
+    },
+    "class_type": "RMSMultinodeInpaintStitch",
+    "_meta": {
+      "title": "Inpaint Stitch"
+    }
+  },
+  "CMP:bridge_out": {
+    "inputs": {
+      "filename_prefix": "Multinode/compose/compose",
+      "images": [
+        "CMP:stitch",
+        0
+      ],
+      "save_metadata": [
+        "CMP:bridge_in",
+        19
+      ]
+    },
+    "class_type": "RMSBridgeOutput",
+    "_meta": {
+      "title": "Bridge Output"
+    }
+  }
+}

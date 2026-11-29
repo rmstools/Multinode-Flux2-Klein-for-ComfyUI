@@ -1,0 +1,20 @@
+Multinode — Copyright © 2026 RMS
+
+SPDX-License-Identifier: GPL-3.0-only
+
+Original RMS code, workflow definitions and documentation in this distribution
+are licensed under the GNU General Public License, version 3 only. See LICENSE.
+This distribution does not offer an "or any later version" election.
+
+Third-party source, adapted code, icons and fonts retain their own copyright
+notices and licenses. See THIRD_PARTY_NOTICES.md, licenses/, font license files,
+and notices within vendor directories. This statement does not relicense them
+or claim their authorship. The separately distributed RMS Node Pack has its own
+license; it is not relicensed by this file.
+
+Bundled RMS example images are authorized for redistribution with Multinode;
+their inventory is licenses/image-provenance.json. User-loaded files and model
+weights are not covered by this grant. No model weights are distributed here.
+
+License change date: 2026-09-21. Rights previously granted under MIT for earlier
+copies are not revoked by this change.

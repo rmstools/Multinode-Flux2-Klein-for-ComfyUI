@@ -1,0 +1,88 @@
+.rms-one.ro-forge.ro-studio[data-studio-layout]>.ro-recent.ro-unified-generations {
+  box-sizing:border-box; width:min(410px,calc(100% - 2 * var(--ro-overlay-inset,20px))); top:var(--ro-overlay-inset,20px); right:var(--ro-overlay-inset,20px); bottom:var(--ro-overlay-bottom-inset,var(--ro-overlay-inset,20px));
+  padding:20px; gap:14px; border-radius:24px; overflow:hidden;
+  background:linear-gradient(135deg,#ffffff22,#ffffff0a),#353b38b0!important;
+  color:#f5f6ef!important; backdrop-filter:blur(30px) saturate(1.15)!important;
+  transition:transform .22s ease,opacity .22s ease,visibility .22s;
+}
+.rms-one.ro-forge.ro-studio[data-studio-layout]>.ro-recent.ro-unified-generations.is-gallery{width:calc(100% - 2 * var(--ro-overlay-inset,20px))}
+.rms-one .ro-unified-generations .ro-recent-head{display:flex;align-items:center;gap:8px;padding:0;border:0;flex-shrink:0}
+.rms-one .ro-unified-generations h2{font:600 15px 'Segoe UI',sans-serif;margin:0 auto 0 0;min-width:0}
+.rms-one .ro-unified-generations h2 small{display:block;font:9px 'Segoe UI',sans-serif;color:#d3d9cb;margin-top:4px}
+.rms-one .ro-unified-generations .ro-recent-tools{display:flex;gap:6px;padding:0;flex-shrink:0}
+.rms-one .ro-unified-generations .ro-iconbtn,.rms-one .ro-unified-generations .ro-ug-card-actions button,.rms-one .ro-unified-generations .ro-ug-viewer-head button{
+  display:grid;place-items:center;box-sizing:border-box;width:26px;min-width:26px;height:26px;flex:0 0 26px;padding:0;border:1px solid #ffffff25;border-radius:50%;
+  background:#ffffff16!important;color:#f5f6ef!important;box-shadow:none!important;cursor:pointer;
+}
+.rms-one .ro-unified-generations button:hover{background:#ffffff2b!important}
+.rms-one .ro-unified-generations button:focus:not(:focus-visible){outline:none}
+.rms-one .ro-unified-generations button:focus-visible{outline:2px solid #eff8de;outline-offset:2px}
+.rms-one.ro-forge.ro-studio .ro-unified-generations :is(.ro-studio-glyph,button svg,button i){width:16px;height:16px;font-size:16px;line-height:1}
+.rms-one .ro-unified-generations .ro-ug-filters{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.rms-one .ro-unified-generations .ro-ug-filters select{min-width:0;flex:1;height:34px;padding:6px 8px;border-radius:12px;background:#ffffff16;color:#f5f6ef;border:1px solid #ffffff25;font:12px 'Segoe UI',sans-serif}
+.rms-one .ro-unified-generations option{background:#454c40}
+.rms-one .ro-unified-generations .ro-ug-filters label{display:flex;align-items:center;gap:5px;white-space:nowrap;font:11px 'Segoe UI',sans-serif}
+.rms-one .ro-unified-generations .ro-ug-filters input{accent-color:#d7e0c9;margin:0}
+.rms-one .ro-unified-generations .ro-ug-status{display:flex;justify-content:space-between;gap:8px;font:11px 'Segoe UI',sans-serif;color:#d7dece;flex-shrink:0}
+.rms-one .ro-unified-generations .ro-recent-scroll{flex:1;min-height:0;overflow:auto;padding:0;scrollbar-width:none}
+.rms-one .ro-unified-generations .ro-recent-scroll::-webkit-scrollbar{display:none}
+.rms-one .ro-unified-generations .ro-recent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.rms-one .ro-unified-generations.is-gallery .ro-recent-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}
+.rms-one .ro-unified-generations .ro-recent-grid.is-large{grid-template-grid-template-columns:1frfr}
+.rms-one .ro-unified-generations.is-gallery .ro-recent-grid.is-large{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.rms-one .ro-unified-generations .ro-recent-card{display:block;min-width:0;border:1px solid #ffffff25;border-radius:14px;overflow:hidden;background:#ffffff16;isolation:isolate;box-shadow:none}
+.rms-one .ro-unified-generations .ro-recent-card.is-selected{border-color:#d7e0c9}
+.rms-one .ro-unified-generations .ro-gal-thumb{width:100%;height:120px;min-height:0;aspect-ratio:auto;padding:0;border:0;border-radius:0;display:block;background:transparent}
+.rms-one .ro-unified-generations .is-large .ro-gal-thumb{height:190px}
+.rms-one .ro-unified-generations .ro-gal-thumb img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+.rms-one .ro-unified-generations .ro-gal-foot{height:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:8px;background:#ffffff0b;backdrop-filter:blur(8px);border:0}
+.rms-one .ro-unified-generations .ro-gal-name{font:10px 'Segoe UI',sans-serif;color:#f5f6ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rms-one .ro-unified-generations .ro-ug-meta{display:block;margin-top:4px;font:9px 'Segoe UI',sans-serif;color:#d3d9cb}
+.rms-one .ro-unified-generations .ro-ug-card-actions{display:flex;gap:5px}
+.rms-one .ro-unified-generations .ro-ug-card-actions button{width:26px;min-width:26px;height:26px;font:10px 'Segoe UI',sans-serif;flex-shrink:0}
+.rms-one .ro-unified-generations .ro-ug-use{margin-right:auto}
+.rms-one .ro-unified-generations .ro-ug-viewer{position:absolute;inset:0;z-index:2;border-radius:inherit;padding:18px;display:flex;flex-direction:column;gap:12px;background:transparent}
+.rms-one .ro-unified-generations .ro-ug-viewer[hidden]{display:none}
+.rms-one .ro-unified-generations.is-viewing>:not(.ro-ug-viewer){visibility:hidden}
+.rms-one .ro-unified-generations .ro-ug-viewer-head{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.rms-one .ro-unified-generations .ro-ug-filename{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:12px 'Segoe UI',sans-serif}
+.rms-one .ro-unified-generations .ro-ug-image-area{flex:1;min-height:0;position:relative}
+.rms-one .ro-unified-generations .ro-ug-image-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.rms-one .ro-unified-generations .ro-ug-image-inner img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:14px}
+@media(prefers-reduced-motion:reduce){.rms-one.ro-forge.ro-studio>.ro-recent.ro-unified-generations{transition:none}}
+
+.rms-one .ro-unified-generations .ro-ug-more{width:100%;margin-top:12px;padding:8px;border:1px solid #ffffff25;border-radius:12px;background:#ffffff16;color:#f5f6ef}.rms-one .ro-unified-generations .ro-ug-more[hidden]{display:none}
+
+.rms-one.ro-forge.ro-studio .ro-unified-generations .ro-recent-card{clip-path:inset(0 round 14px);background:#ffffff16!important}.rms-one.ro-forge.ro-studio .ro-unified-generations .ro-gal-foot{background:#ffffff0b!important;background-image:none!important}.rms-one .ro-unified-generations .ro-ug-caption{line-height:normal}
+
+/* Gallery arrangement selector; the compact panel always uses masonry. */
+.rms-one .ro-unified-generations .ro-ug-arrangements{display:none}
+.rms-one .ro-unified-generations.is-gallery .ro-recent-head h2{margin-right:0}
+.rms-one .ro-unified-generations.is-gallery .ro-ug-arrangements{display:flex;gap:6px;flex-shrink:0;margin-left:18px;margin-right:auto}
+.rms-one .ro-unified-generations .ro-ug-arrangements button{padding:6px 14px;font:11px 'Segoe UI',sans-serif;border:1px solid #ffffff25;border-radius:18px;background:#ffffff16;color:#f5f6ef;cursor:pointer}
+.rms-one .ro-unified-generations .ro-ug-arrangements button[aria-pressed=true]{background:#d7e0c9!important;color:#283323}
+.rms-one .ro-unified-generations.is-gallery[data-arrangement=masonry] .ro-recent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));grid-auto-rows:1px;grid-auto-flow:row;gap:0 12px}
+.rms-one .ro-unified-generations.is-gallery[data-arrangement=masonry] .ro-recent-grid.is-large{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.rms-one .ro-unified-generations.is-gallery[data-arrangement=masonry] .ro-recent-card{align-self:start;width:100%;margin:0;box-sizing:border-box}
+.rms-one .ro-unified-generations.is-gallery[data-arrangement=masonry] .ro-gal-thumb{height:auto;aspect-ratio:auto}
+.rms-one .ro-unified-generations.is-gallery[data-arrangement=masonry] .ro-gal-thumb img{position:static;height:auto;width:100%;object-fit:contain}
+@media(max-width:600px){.rms-one .ro-unified-generations.is-gallery .ro-recent-head{flex-wrap:wrap}.rms-one .ro-unified-generations.is-gallery .ro-ug-arrangements{margin-left:4px}}
+
+.rms-one .ro-unified-generations:not(.is-gallery) .ro-recent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1px;grid-auto-flow:row;gap:0 12px}
+.rms-one .ro-unified-generations:not(.is-gallery) .ro-recent-grid.is-large{grid-template-columns:1fr}
+.rms-one .ro-unified-generations:not(.is-gallery) .ro-recent-card{display:block;align-self:start;width:100%;margin:0;box-sizing:border-box}
+.rms-one .ro-unified-generations:not(.is-gallery) .ro-gal-thumb{height:auto;aspect-ratio:auto}
+.rms-one .ro-unified-generations:not(.is-gallery) .ro-gal-thumb img{position:static;width:100%;height:auto;object-fit:contain}
+
+.rms-one .ro-unified-generations .ro-recent-card{position:relative}
+.rms-one .ro-unified-generations .ro-ug-card-use{position:absolute;top:8px;right:8px;z-index:3;display:grid;place-items:center;box-sizing:border-box;width:30px;height:30px;min-width:30px;padding:0;margin:0;border:1px solid #ffffff40;border-radius:50%;background:#59605266;color:#f5f6ef;font:10px 'Segoe UI',sans-serif;backdrop-filter:blur(12px);cursor:pointer}
+.rms-one .ro-unified-generations .ro-gal-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 6px}
+.rms-one .ro-unified-generations .ro-ug-caption{display:contents}
+.rms-one .ro-unified-generations .ro-gal-name{grid-column:1/-1;grid-row:1;display:block;height:auto;line-height:14px}
+.rms-one .ro-unified-generations .ro-ug-meta{grid-column:1;grid-row:2;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rms-one .ro-unified-generations .ro-ug-card-actions{grid-column:2;grid-row:2;justify-self:end;gap:4px}
+.rms-one.ro-forge.ro-studio[data-studio-layout] :is(.ro-viewport-use,.ro-result-use,.ro-compose-use){width:30px;min-width:30px;height:30px;padding:0;border-radius:50%;font:10px/30px 'Segoe UI',sans-serif;text-align:center;text-transform:none;background:#59605266!important;color:#f5f6ef!important;border:1px solid #ffffff40;backdrop-filter:blur(12px)}
+
+/* Native selects may retain focus-visible after a mouse selection. */
+.rms-one .ro-unified-generations .ro-ug-filters select:focus{outline:none!important}
+.rms-one .ro-unified-generations .ro-ug-filters select:focus-visible:not(.is-pointer-focus){outline:2px solid var(--acc,#b6c69b)!important;outline-offset:2px}

@@ -1,0 +1,422 @@
+{
+  "CN:sampler_select": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "Sampler Select"
+    }
+  },
+  "CN:bridge_in": {
+    "inputs": {
+      "params_json": "{\"text\": \"\", \"steps\": 3, \"seed\": 0, \"save_metadata\": true, \"mask_blend\": 64, \"context_area\": 1.5, \"image_file\": \"\", \"mask_file\": \"\", \"reference_file\": \"\", \"compositor_json\": \"{}\", \"scene_json\": \"{}\", \"diffusion_model\": \"flux-2-klein-9b-int8-convrot.safetensors\", \"clip\": \"qwen_3_8b_int8_convrot.safetensors\", \"vae\": \"flux2-vae.safetensors\", \"lora_1\": \"flux2_klein_9b_refcontrol_depth.safetensors\", \"lora_1_strength\": 1.0, \"lora_2\": \"flux2_klein_9b_refcontrol_v2_poses.safetensors\", \"lora_2_strength\": 1.0, \"lora_3\": \"\", \"lora_3_strength\": 1.0, \"control_pose_json\": \"{\\\"canvas_width\\\":512,\\\"canvas_height\\\":512,\\\"people\\\":[]}\", \"control_layers_json\": \"{\\\"image\\\":{\\\"v\\\":false,\\\"a\\\":1},\\\"skeleton\\\":{\\\"v\\\":true,\\\"a\\\":1},\\\"depth\\\":{\\\"v\\\":false,\\\"a\\\":0.8,\\\"blur\\\":0}}\", \"control_depth_cache\": \"\", \"control_skeleton_only\": false, \"resize_to\": 1024, \"width\": 1024, \"height\": 1024, \"final_resolution\": 4096, \"_bridge_version\": 9, \"mode\": \"controlnet\"}"
+    },
+    "class_type": "RMSBridgeInput",
+    "_meta": {
+      "title": "Bridge Input"
+    }
+  },
+  "CN:load_unet": {
+    "inputs": {
+      "unet_name": [
+        "CN:bridge_in",
+        0
+      ],
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "CN:load_clip": {
+    "inputs": {
+      "clip_name": [
+        "CN:bridge_in",
+        1
+      ],
+      "type": "flux2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "CN:load_vae": {
+    "inputs": {
+      "vae_name": [
+        "CN:bridge_in",
+        2
+      ]
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "CN:size": {
+    "inputs": {
+      "image": [
+        "CN:bridge_in",
+        9
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Get Control Size"
+    }
+  },
+  "CN:noise": {
+    "inputs": {
+      "noise_seed": [
+        "CN:bridge_in",
+        17
+      ]
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "Random Noise"
+    }
+  },
+  "CN:refcontrol_depth": {
+    "inputs": {
+      "lora_name": [
+        "CN:bridge_in",
+        3
+      ],
+      "strength_model": [
+        "CN:bridge_in",
+        4
+      ],
+      "model": [
+        "CN:load_unet",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "RefControl Depth LoRA"
+    }
+  },
+  "CN:refcontrol_pose": {
+    "inputs": {
+      "lora_name": [
+        "CN:bridge_in",
+        5
+      ],
+      "strength_model": [
+        "CN:bridge_in",
+        6
+      ],
+      "model": [
+        "CN:load_unet",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "RefControl Pose LoRA"
+    }
+  },
+  "CN:prompt": {
+    "inputs": {
+      "text": [
+        "CN:bridge_in",
+        16
+      ],
+      "clip": [
+        "CN:load_clip",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode"
+    }
+  },
+  "CN:encode_control": {
+    "inputs": {
+      "pixels": [
+        "CN:bridge_in",
+        9
+      ],
+      "vae": [
+        "CN:load_vae",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode Control"
+    }
+  },
+  "CN:reference_resize": {
+    "inputs": {
+      "image": [
+        "CN:bridge_in",
+        12
+      ],
+      "resize_to": [
+        "CN:bridge_in",
+        21
+      ]
+    },
+    "class_type": "RMSMultinodeResizeImage",
+    "_meta": {
+      "title": "Resize Reference by Longer Edge"
+    }
+  },
+  "CN:encode_reference": {
+    "inputs": {
+      "pixels": [
+        "CN:reference_resize",
+        0
+      ],
+      "vae": [
+        "CN:load_vae",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode Reference"
+    }
+  },
+  "CN:scheduler": {
+    "inputs": {
+      "steps": [
+        "CN:bridge_in",
+        18
+      ],
+      "width": [
+        "CN:size",
+        0
+      ],
+      "height": [
+        "CN:size",
+        1
+      ]
+    },
+    "class_type": "Flux2Scheduler",
+    "_meta": {
+      "title": "Flux2 Scheduler"
+    }
+  },
+  "CN:empty_latent": {
+    "inputs": {
+      "width": [
+        "CN:size",
+        0
+      ],
+      "height": [
+        "CN:size",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyFlux2LatentImage",
+    "_meta": {
+      "title": "Empty Flux 2 Latent"
+    }
+  },
+  "CN:refcontrol_switch": {
+    "inputs": {
+      "switch": [
+        "CN:bridge_in",
+        15
+      ],
+      "on_false": [
+        "CN:refcontrol_pose",
+        0
+      ],
+      "on_true": [
+        "CN:refcontrol_depth",
+        0
+      ]
+    },
+    "class_type": "ComfySwitchNode",
+    "_meta": {
+      "title": "Depth or Pose RefControl"
+    }
+  },
+  "CN:zero": {
+    "inputs": {
+      "conditioning": [
+        "CN:prompt",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Negative Conditioning"
+    }
+  },
+  "CN:positive_control": {
+    "inputs": {
+      "conditioning": [
+        "CN:prompt",
+        0
+      ],
+      "latent": [
+        "CN:encode_control",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "Positive Control Reference"
+    }
+  },
+  "CN:lora_3": {
+    "inputs": {
+      "strength_model": [
+        "CN:bridge_in",
+        8
+      ],
+      "model": [
+        "CN:refcontrol_switch",
+        0
+      ],
+      "lora_name": [
+        "CN:bridge_in",
+        7
+      ]
+    },
+    "class_type": "RMSOptionalLoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA 3"
+    }
+  },
+  "CN:negative_control": {
+    "inputs": {
+      "conditioning": [
+        "CN:zero",
+        0
+      ],
+      "latent": [
+        "CN:encode_control",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "Negative Control Reference"
+    }
+  },
+  "CN:positive_reference": {
+    "inputs": {
+      "conditioning": [
+        "CN:positive_control",
+        0
+      ],
+      "latent": [
+        "CN:encode_reference",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "Positive Appearance Reference"
+    }
+  },
+  "CN:negative_reference": {
+    "inputs": {
+      "conditioning": [
+        "CN:negative_control",
+        0
+      ],
+      "latent": [
+        "CN:encode_reference",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "Negative Appearance Reference"
+    }
+  },
+  "CN:guider": {
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "CN:lora_3",
+        0
+      ],
+      "positive": [
+        "CN:positive_reference",
+        0
+      ],
+      "negative": [
+        "CN:negative_reference",
+        0
+      ]
+    },
+    "class_type": "CFGGuider",
+    "_meta": {
+      "title": "CFG Guider"
+    }
+  },
+  "CN:sampler": {
+    "inputs": {
+      "noise": [
+        "CN:noise",
+        0
+      ],
+      "guider": [
+        "CN:guider",
+        0
+      ],
+      "sampler": [
+        "CN:sampler_select",
+        0
+      ],
+      "sigmas": [
+        "CN:scheduler",
+        0
+      ],
+      "latent_image": [
+        "CN:empty_latent",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "Sampler Custom Advanced"
+    }
+  },
+  "CN:decode": {
+    "inputs": {
+      "samples": [
+        "CN:sampler",
+        0
+      ],
+      "vae": [
+        "CN:load_vae",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "CN:bridge_out": {
+    "inputs": {
+      "filename_prefix": "Multinode/controlnet/controlnet",
+      "images": [
+        "CN:decode",
+        0
+      ],
+      "save_metadata": [
+        "CN:bridge_in",
+        19
+      ]
+    },
+    "class_type": "RMSBridgeOutput",
+    "_meta": {
+      "title": "Bridge Output"
+    }
+  }
+}

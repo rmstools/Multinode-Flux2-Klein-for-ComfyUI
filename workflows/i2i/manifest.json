@@ -1,0 +1,103 @@
+{
+  "mode": "i2i",
+  "label": "I2I",
+  "order": 2,
+  "workflow": "i2i_bridge_workflow.json",
+  "needs": {
+    "image": true,
+    "mask": false,
+    "reference": true
+  },
+  "prompt": {
+    "field": "text"
+  },
+  "seed": {
+    "field": "seed"
+  },
+  "image": {
+    "field": "image_file"
+  },
+  "reference": {
+    "field": "reference_file"
+  },
+  "inputs": {
+    "resize_to": {
+      "field": "resize_to"
+    },
+    "steps": {
+      "field": "steps"
+    },
+    "save_metadata": {
+      "field": "save_metadata"
+    },
+    "diffusion_model": {
+      "field": "diffusion_model"
+    },
+    "clip": {
+      "field": "clip"
+    },
+    "vae": {
+      "field": "vae"
+    },
+    "lora_1": {
+      "field": "lora_1"
+    },
+    "lora_1_strength": {
+      "field": "lora_1_strength"
+    },
+    "lora_2": {
+      "field": "lora_2"
+    },
+    "lora_2_strength": {
+      "field": "lora_2_strength"
+    },
+    "lora_3": {
+      "field": "lora_3"
+    },
+    "lora_3_strength": {
+      "field": "lora_3_strength"
+    }
+  },
+  "output": {
+    "kind": "bridge"
+  },
+  "defaults": {
+    "resize_to": 1024,
+    "steps": 3,
+    "save_metadata": true,
+    "diffusion_model": "flux-2-klein-9b-int8-convrot.safetensors",
+    "clip": "qwen_3_8b_int8_convrot.safetensors",
+    "vae": "flux2-vae.safetensors",
+    "lora_1": "",
+    "lora_1_strength": 1.0,
+    "lora_2": "",
+    "lora_2_strength": 1.0,
+    "lora_3": "",
+    "lora_3_strength": 1.0
+  },
+  "models": {
+    "base": [
+      {
+        "key": "diffusion_model",
+        "label": "Diffusion model",
+        "source": "diffusion_models",
+        "bridge": "diffusion_model"
+      },
+      {
+        "key": "clip",
+        "label": "CLIP",
+        "source": "text_encoders",
+        "bridge": "clip"
+      },
+      {
+        "key": "vae",
+        "label": "VAE",
+        "source": "vae",
+        "bridge": "vae"
+      }
+    ],
+    "external": [],
+    "loras": true,
+    "max_loras": 3
+  }
+}

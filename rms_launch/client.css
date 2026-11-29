@@ -1,0 +1,27 @@
+.ro-settings-launch.rms-launch-tools{--launch-accent:var(--acc,#b8ed73);color:inherit;font:inherit;min-width:0}
+.rms-launch-tools *{box-sizing:border-box}
+.rms-launch-tools [hidden]{display:none!important}
+.rms-launch-tools .rms-launch-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rms-launch-tools .rms-launch-shortcut{min-width:0;padding:6px 7px;border-radius:9px;background:var(--surf,#ffffff18);border:1px solid var(--border,#ffffff26);color:inherit}
+.rms-launch-tools .rms-launch-shortcut-header{display:flex;align-items:center;gap:5px;min-height:21px}
+.rms-launch-tools .rms-launch-shortcut img{width:19px;height:19px;object-fit:contain;flex:none}
+.rms-launch-tools .rms-launch-shortcut b{font-size:9px;line-height:12px;font-weight:500;min-width:0}
+.rms-launch-tools .rms-launch-shortcut-footer{display:flex;align-items:center;justify-content:space-between;gap:2px;min-height:21px;margin-top:2px}
+.rms-launch-tools .rms-launch-shortcut small{font-size:9px;line-height:13px;color:inherit;opacity:.65}
+.rms-launch-tools .rms-launch-actions{display:flex;align-items:center;gap:2px;flex:none}
+.rms-launch-tools .rms-launch-actions button{display:inline-flex;align-items:center;justify-content:center;width:19px;height:20px;min-width:0;padding:0;border:0;border-radius:6px;background:#80877715;box-shadow:none;color:var(--launch-accent);font:14px/1 "Segoe UI",sans-serif;cursor:pointer}
+.rms-launch-tools .rms-launch-actions [data-remove]{color:inherit;opacity:.7}
+.rms-launch-tools button:disabled{opacity:.4;cursor:default}
+.rms-launch-tools button:focus-visible,.rms-launch-tools select:focus-visible{outline:2px solid var(--launch-accent);outline-offset:2px}
+.rms-launch-tools .rms-launch-actions button:hover:not(:disabled){background:#80877735;opacity:1}
+.rms-launch-tools .rms-launch-options{margin-top:6px;font-size:9px;color:inherit}
+.rms-launch-tools .rms-launch-options:first-child{margin-top:0;margin-bottom:6px}
+.rms-launch-tools .rms-launch-options summary{display:flex;align-items:center;gap:5px;min-height:18px;cursor:pointer;list-style:none;opacity:.65}
+.rms-launch-tools .rms-launch-options summary::before{content:'›';font-size:12px}
+.rms-launch-tools .rms-launch-options[open] summary::before{transform:rotate(90deg)}
+.rms-launch-tools .rms-launch-options summary span{margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+.rms-launch-tools .rms-launch-options select{display:block;width:100%;height:28px;margin:4px 0;padding:0 7px;border:0;border-radius:7px;background:#80877715;color:inherit;font:inherit;color-scheme:dark}
+.rms-launch-tools .rms-launch-options select option{background:#353b38;color:#f5f6f3}
+.rms-launch-tools .rms-launch-note{font-size:9px;line-height:14px;margin:4px 0 0;color:inherit;opacity:.7;overflow-wrap:anywhere}
+.rms-launch-tools .rms-launch-note:empty{display:none}
+.rms-launch-tools .rms-launch-refresh{padding:2px 0;margin-top:4px;border:0;background:transparent;color:inherit;font:9px "Segoe UI",sans-serif;cursor:pointer}

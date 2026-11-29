@@ -1,0 +1,154 @@
+{
+  "mode": "controlnet",
+  "label": "ControlNet",
+  "order": 8,
+  "workflow": "controlnet_bridge_workflow.json",
+  "needs": {
+    "image": true,
+    "reference": true,
+    "mask": false
+  },
+  "prompt": {
+    "field": "text"
+  },
+  "seed": {
+    "field": "seed"
+  },
+  "image": {
+    "field": "image_file"
+  },
+  "reference": {
+    "field": "reference_file"
+  },
+  "inputs": {
+    "steps": {
+      "field": "steps"
+    },
+    "save_metadata": {
+      "field": "save_metadata"
+    },
+    "resize_to": {
+      "field": "resize_to"
+    },
+    "diffusion_model": {
+      "field": "diffusion_model"
+    },
+    "clip": {
+      "field": "clip"
+    },
+    "vae": {
+      "field": "vae"
+    },
+    "control_pose_json": {
+      "field": "control_pose_json"
+    },
+    "control_layers_json": {
+      "field": "control_layers_json"
+    },
+    "control_depth_cache": {
+      "field": "control_depth_cache"
+    },
+    "control_skeleton_only": {
+      "field": "control_skeleton_only"
+    },
+    "lora_1": {
+      "field": "lora_1"
+    },
+    "lora_1_strength": {
+      "field": "lora_1_strength"
+    },
+    "lora_2": {
+      "field": "lora_2"
+    },
+    "lora_2_strength": {
+      "field": "lora_2_strength"
+    },
+    "lora_3": {
+      "field": "lora_3"
+    },
+    "lora_3_strength": {
+      "field": "lora_3_strength"
+    }
+  },
+  "output": {
+    "kind": "bridge"
+  },
+  "defaults": {
+    "steps": 3,
+    "save_metadata": true,
+    "resize_to": 1024,
+    "diffusion_model": "flux-2-klein-9b-int8-convrot.safetensors",
+    "clip": "qwen_3_8b_int8_convrot.safetensors",
+    "vae": "flux2-vae.safetensors",
+    "control_pose_model": "dw-ll_ucoco_384_bs5.torchscript.pt",
+    "control_depth_model": "depth_anything_3",
+    "control_depth_ckpt": "depth_anything_3_mono_large.safetensors",
+    "control_rmbg_model": "RMBG-2.0",
+    "control_pose_json": "{\"canvas_width\":512,\"canvas_height\":512,\"people\":[]}",
+    "control_layers_json": "{\"image\":{\"v\":false,\"a\":1},\"skeleton\":{\"v\":true,\"a\":1},\"depth\":{\"v\":false,\"a\":0.8,\"blur\":0}}",
+    "control_depth_cache": "",
+    "control_skeleton_only": false,
+    "lora_1": "flux2_klein_9b_refcontrol_depth.safetensors",
+    "lora_1_strength": 1.0,
+    "lora_2": "flux2_klein_9b_refcontrol_v2_poses.safetensors",
+    "lora_2_strength": 1.0,
+    "lora_3": "",
+    "lora_3_strength": 1.0
+  },
+  "models": {
+    "base": [
+      {
+        "key": "diffusion_model",
+        "label": "Diffusion model",
+        "source": "diffusion_models",
+        "bridge": "diffusion_model"
+      },
+      {
+        "key": "clip",
+        "label": "CLIP",
+        "source": "text_encoders",
+        "bridge": "clip"
+      },
+      {
+        "key": "vae",
+        "label": "VAE",
+        "source": "vae",
+        "bridge": "vae"
+      }
+    ],
+    "external": [
+      {
+        "key": "control_pose_model",
+        "label": "Pose estimator",
+        "availability": "pose"
+      },
+      {
+        "key": "control_depth_model",
+        "label": "Depth engine",
+        "availability": "depth"
+      },
+      {
+        "key": "control_depth_ckpt",
+        "label": "Depth model",
+        "availability": "depth_ckpt"
+      },
+      {
+        "key": "control_rmbg_model",
+        "label": "RMBG model",
+        "availability": "rmbg"
+      }
+    ],
+    "loras": true,
+    "max_loras": 3,
+    "fixed_loras": [
+      {
+        "slot": 1,
+        "label": "RefControl Depth"
+      },
+      {
+        "slot": 2,
+        "label": "RefControl Pose"
+      }
+    ]
+  }
+}

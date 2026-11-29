@@ -1,0 +1,2085 @@
+{
+  "id": "00000000-0000-0000-0000-000000000000",
+  "revision": 0,
+  "last_node_id": 0,
+  "last_link_id": 126,
+  "nodes": [
+    {
+      "id": "CMP:bridge_in",
+      "type": "RMSBridgeInput",
+      "pos": [
+        100,
+        130
+      ],
+      "size": [
+        220,
+        486
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "diffusion_model",
+          "type": "*",
+          "links": [
+            63
+          ]
+        },
+        {
+          "name": "clip",
+          "type": "*",
+          "links": [
+            64
+          ]
+        },
+        {
+          "name": "vae",
+          "type": "*",
+          "links": [
+            65
+          ]
+        },
+        {
+          "name": "lora_1",
+          "type": "*",
+          "links": [
+            79
+          ]
+        },
+        {
+          "name": "lora_1_strength",
+          "type": "FLOAT",
+          "links": [
+            77
+          ]
+        },
+        {
+          "name": "lora_2",
+          "type": "*",
+          "links": [
+            88
+          ]
+        },
+        {
+          "name": "lora_2_strength",
+          "type": "FLOAT",
+          "links": [
+            86
+          ]
+        },
+        {
+          "name": "lora_3",
+          "type": "*",
+          "links": [
+            94
+          ]
+        },
+        {
+          "name": "lora_3_strength",
+          "type": "FLOAT",
+          "links": [
+            92
+          ]
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            69,
+            74
+          ]
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": [
+            70,
+            75
+          ]
+        },
+        {
+          "name": "mask_blend",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "reference_image",
+          "type": "IMAGE",
+          "links": [
+            82
+          ]
+        },
+        {
+          "name": "has_reference",
+          "type": "BOOLEAN",
+          "links": [],
+          "label": "Use reference? (i2i/inpaint)"
+        },
+        {
+          "name": "compositor_has_brush",
+          "type": "BOOLEAN",
+          "links": [
+            108,
+            111
+          ],
+          "label": "Use painted mode? (compose)"
+        },
+        {
+          "name": "use_depth_control",
+          "type": "BOOLEAN",
+          "links": [],
+          "label": "Use depth mode? (controlnet)"
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": [
+            80
+          ],
+          "label": "prompt"
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "links": [
+            112
+          ]
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "links": [
+            113
+          ]
+        },
+        {
+          "name": "save_metadata",
+          "type": "BOOLEAN",
+          "links": [
+            124
+          ]
+        },
+        {
+          "name": "context_area",
+          "type": "FLOAT",
+          "links": [
+            66,
+            71
+          ]
+        },
+        {
+          "name": "resize_to",
+          "type": "INT",
+          "links": [
+            125
+          ]
+        },
+        {
+          "name": "final_resolution",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "Bridge Input",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "RMSBridgeInput",
+        "rms_bridge_version": 9
+      },
+      "widgets_values": [
+        "{\"text\": \"\", \"steps\": 2, \"seed\": 0, \"save_metadata\": true, \"mask_blend\": 12, \"context_area\": 1.5, \"image_file\": \"\", \"mask_file\": \"\", \"reference_file\": \"\", \"compositor_json\": \"{}\", \"scene_json\": \"{}\", \"diffusion_model\": \"flux-2-klein-9b-int8-convrot.safetensors\", \"clip\": \"qwen_3_8b_int8_convrot.safetensors\", \"vae\": \"flux2-vae.safetensors\", \"lora_1\": \"\", \"lora_1_strength\": 1, \"lora_2\": \"\", \"lora_2_strength\": 1, \"lora_3\": \"\", \"lora_3_strength\": 1, \"control_pose_json\": \"{\\\"canvas_width\\\":512,\\\"canvas_height\\\":512,\\\"people\\\":[]}\", \"control_layers_json\": \"{\\\"image\\\":{\\\"v\\\":false,\\\"a\\\":0.25},\\\"skeleton\\\":{\\\"v\\\":false,\\\"a\\\":1},\\\"depth\\\":{\\\"v\\\":true,\\\"a\\\":1}}\", \"control_depth_cache\": \"\", \"control_skeleton_only\": false, \"resize_to\": 1024, \"width\": 1024, \"height\": 1024, \"final_resolution\": 4096, \"_bridge_version\": 9, \"mode\": \"compose\"}"
+      ]
+    },
+    {
+      "id": "CMP:unet_base",
+      "type": "UNETLoader",
+      "pos": [
+        420,
+        130
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": 63
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            78
+          ]
+        }
+      ],
+      "title": "Load Diffusion Model Base 9B",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "MelBandRoformer_fp16.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": "CMP:clip",
+      "type": "CLIPLoader",
+      "pos": [
+        420,
+        342
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": 64
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            81
+          ]
+        }
+      ],
+      "title": "Load CLIP Base 9B",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "PixelDiT\\gemma_2_2b_it_elm_fp8_scaled.safetensors",
+        "flux2",
+        "default"
+      ]
+    },
+    {
+      "id": "CMP:vae",
+      "type": "VAELoader",
+      "pos": [
+        420,
+        578
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": 65
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            83,
+            85,
+            103,
+            119
+          ]
+        }
+      ],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "UltraFlux-v1_model.safetensors"
+      ]
+    },
+    {
+      "id": "CMP:crop",
+      "type": "RMSMultinodeInpaintCrop",
+      "pos": [
+        790,
+        844
+      ],
+      "size": [
+        357.44140625,
+        650
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 69
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 70
+        },
+        {
+          "name": "optional_context_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "context_from_mask_extend_factor",
+          "type": "FLOAT",
+          "widget": {
+            "name": "context_from_mask_extend_factor"
+          },
+          "link": 66
+        },
+        {
+          "name": "output_target_width",
+          "type": "INT",
+          "widget": {
+            "name": "output_target_width"
+          },
+          "link": 67
+        },
+        {
+          "name": "output_target_height",
+          "type": "INT",
+          "widget": {
+            "name": "output_target_height"
+          },
+          "link": 68
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stitcher",
+          "type": "STITCHER",
+          "links": [
+            120
+          ]
+        },
+        {
+          "name": "cropped_image",
+          "type": "IMAGE",
+          "links": [
+            104
+          ]
+        },
+        {
+          "name": "cropped_mask",
+          "type": "MASK",
+          "links": [
+            105
+          ]
+        }
+      ],
+      "title": "Inpaint Crop (clean base)",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "RMSMultinodeInpaintCrop"
+      },
+      "widgets_values": [
+        "bilinear",
+        "bicubic",
+        true,
+        0,
+        false,
+        0,
+        0.1,
+        1.2,
+        true,
+        512,
+        512,
+        "0",
+        "gpu (much faster)"
+      ]
+    },
+    {
+      "id": "CMP:guide_crop",
+      "type": "RMSMultinodeInpaintCrop",
+      "pos": [
+        790,
+        1624
+      ],
+      "size": [
+        357.44140625,
+        650
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 74
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 75
+        },
+        {
+          "name": "optional_context_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "context_from_mask_extend_factor",
+          "type": "FLOAT",
+          "widget": {
+            "name": "context_from_mask_extend_factor"
+          },
+          "link": 71
+        },
+        {
+          "name": "output_target_width",
+          "type": "INT",
+          "widget": {
+            "name": "output_target_width"
+          },
+          "link": 72
+        },
+        {
+          "name": "output_target_height",
+          "type": "INT",
+          "widget": {
+            "name": "output_target_height"
+          },
+          "link": 73
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stitcher",
+          "type": "STITCHER",
+          "links": []
+        },
+        {
+          "name": "cropped_image",
+          "type": "IMAGE",
+          "links": [
+            84
+          ]
+        },
+        {
+          "name": "cropped_mask",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "Guide Crop (brush reference only)",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "RMSMultinodeInpaintCrop"
+      },
+      "widgets_values": [
+        "bilinear",
+        "bicubic",
+        true,
+        0,
+        false,
+        0,
+        0.1,
+        1.2,
+        true,
+        512,
+        512,
+        "0",
+        "gpu (much faster)"
+      ]
+    },
+    {
+      "id": "CMP:object_size",
+      "type": "GetImageSize",
+      "pos": [
+        420,
+        766
+      ],
+      "size": [
+        140,
+        66
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 76
+        }
+      ],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            67,
+            72
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            68,
+            73
+          ]
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "Get Cropped Object Size",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "GetImageSize"
+      }
+    },
+    {
+      "id": "COMPOSE:bridge_lora_1",
+      "type": "RMSOptionalLoraLoaderModelOnly",
+      "pos": [
+        790,
+        130
+      ],
+      "size": [
+        273.8677734375,
+        78
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 78
+        },
+        {
+          "name": "lora_name",
+          "type": "*",
+          "link": 79
+        },
+        {
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": 77
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            87
+          ]
+        }
+      ],
+      "title": "LoRA 1",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "RMSOptionalLoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        1
+      ]
+    },
+    {
+      "id": "CMP:pos",
+      "type": "CLIPTextEncode",
+      "pos": [
+        790,
+        338
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 81
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 80
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            89,
+            90,
+            97
+          ]
+        }
+      ],
+      "title": "CLIP Text Encode (Positive)",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": "CMP:reference_resize",
+      "type": "RMSMultinodeResizeImage",
+      "pos": [
+        490,
+        868
+      ],
+      "size": [
+        260,
+        80
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 82
+        },
+        {
+          "name": "resize_to",
+          "type": "INT",
+          "link": 125,
+          "widget": {
+            "name": "resize_to"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            126,
+            76
+          ]
+        }
+      ],
+      "title": "Resize Reference by Longer Edge",
+      "properties": {
+        "Node name for S&R": "RMSMultinodeResizeImage"
+      },
+      "widgets_values": [
+        1024
+      ]
+    },
+    {
+      "id": "CMP:veobj",
+      "type": "VAEEncode",
+      "pos": [
+        790,
+        668
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 126
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 83
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            98,
+            100
+          ]
+        }
+      ],
+      "title": "VAE Encode (object reference)",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "VAEEncode"
+      }
+    },
+    {
+      "id": "CMP:vecrop",
+      "type": "VAEEncode",
+      "pos": [
+        1290,
+        670
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 84
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 85
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            91,
+            96
+          ]
+        }
+      ],
+      "title": "VAE Encode (brush guide crop)",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "VAEEncode"
+      }
+    },
+    {
+      "id": "COMPOSE:bridge_lora_2",
+      "type": "RMSOptionalLoraLoaderModelOnly",
+      "pos": [
+        1290,
+        130
+      ],
+      "size": [
+        273.8677734375,
+        78
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 87
+        },
+        {
+          "name": "lora_name",
+          "type": "*",
+          "link": 88
+        },
+        {
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": 86
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            93
+          ]
+        }
+      ],
+      "title": "LoRA 2",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "RMSOptionalLoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        1
+      ]
+    },
+    {
+      "id": "CMP:neg",
+      "type": "ConditioningZeroOut",
+      "pos": [
+        1290,
+        338
+      ],
+      "size": [
+        204.134765625,
+        26
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 89
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            95,
+            99
+          ]
+        }
+      ],
+      "title": "ConditioningZeroOut (Negative)",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "ConditioningZeroOut"
+      }
+    },
+    {
+      "id": "CMP:rlp1",
+      "type": "ReferenceLatent",
+      "pos": [
+        1663.8677734375,
+        514
+      ],
+      "size": [
+        204.134765625,
+        46
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 90
+        },
+        {
+          "name": "latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 91
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            107
+          ]
+        }
+      ],
+      "title": "ReferenceLatent Positive (crop)",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "ReferenceLatent"
+      }
+    },
+    {
+      "id": "COMPOSE:bridge_lora_3",
+      "type": "RMSOptionalLoraLoaderModelOnly",
+      "pos": [
+        1663.8677734375,
+        130
+      ],
+      "size": [
+        273.8677734375,
+        78
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 93
+        },
+        {
+          "name": "lora_name",
+          "type": "*",
+          "link": 94
+        },
+        {
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": 92
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            114
+          ]
+        }
+      ],
+      "title": "LoRA 3",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "RMSOptionalLoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        1
+      ]
+    },
+    {
+      "id": "CMP:rln1",
+      "type": "ReferenceLatent",
+      "pos": [
+        1663.8677734375,
+        690
+      ],
+      "size": [
+        204.134765625,
+        46
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 95
+        },
+        {
+          "name": "latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 96
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            110
+          ]
+        }
+      ],
+      "title": "ReferenceLatent Negative (crop)",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "ReferenceLatent"
+      }
+    },
+    {
+      "id": "CMP:rlp2",
+      "type": "ReferenceLatent",
+      "pos": [
+        1290,
+        494
+      ],
+      "size": [
+        204.134765625,
+        46
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 97
+        },
+        {
+          "name": "latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 98
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            106
+          ]
+        }
+      ],
+      "title": "ReferenceLatent Positive (object)",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "ReferenceLatent"
+      }
+    },
+    {
+      "id": "CMP:rln2",
+      "type": "ReferenceLatent",
+      "pos": [
+        1663.8677734375,
+        338
+      ],
+      "size": [
+        204.134765625,
+        46
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 99
+        },
+        {
+          "name": "latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 100
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            109
+          ]
+        }
+      ],
+      "title": "ReferenceLatent Negative (object)",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "ReferenceLatent"
+      }
+    },
+    {
+      "id": "CMP:imc",
+      "type": "InpaintModelConditioning",
+      "pos": [
+        2407.735546875,
+        130
+      ],
+      "size": [
+        270,
+        138
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 101
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 102
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 103
+        },
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 104
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 105
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            115
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            116
+          ]
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            117
+          ]
+        }
+      ],
+      "title": "Inpaint Model Conditioning",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "InpaintModelConditioning"
+      },
+      "widgets_values": [
+        true
+      ]
+    },
+    {
+      "id": "CMP:paint_pos",
+      "type": "ComfySwitchNode",
+      "pos": [
+        2037.7355468750002,
+        130
+      ],
+      "size": [
+        270,
+        78
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "CONDITIONING",
+          "link": 106
+        },
+        {
+          "name": "on_true",
+          "type": "CONDITIONING",
+          "link": 107
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 108
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "CONDITIONING",
+          "links": [
+            101
+          ]
+        }
+      ],
+      "title": "Paint Mode Positive",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ]
+    },
+    {
+      "id": "CMP:paint_neg",
+      "type": "ComfySwitchNode",
+      "pos": [
+        2037.7355468750002,
+        338
+      ],
+      "size": [
+        270,
+        78
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "CONDITIONING",
+          "link": 109
+        },
+        {
+          "name": "on_true",
+          "type": "CONDITIONING",
+          "link": 110
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": 111
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "CONDITIONING",
+          "links": [
+            102
+          ]
+        }
+      ],
+      "title": "Paint Mode Negative",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ]
+    },
+    {
+      "id": "CMP:ks",
+      "type": "KSampler",
+      "pos": [
+        2777.735546875,
+        130
+      ],
+      "size": [
+        270,
+        262
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 114
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 115
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 116
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 117
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 112
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": 113
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            118
+          ]
+        }
+      ],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        0,
+        "randomize",
+        20,
+        1,
+        "er_sde",
+        "simple",
+        1
+      ]
+    },
+    {
+      "id": "CMP:dec",
+      "type": "VAEDecode",
+      "pos": [
+        3147.735546875,
+        130
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 118
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 119
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            121
+          ]
+        }
+      ],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "VAEDecode"
+      }
+    },
+    {
+      "id": "CMP:stitch",
+      "type": "RMSMultinodeInpaintStitch",
+      "pos": [
+        3387.735546875,
+        130
+      ],
+      "size": [
+        172.248046875,
+        46
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "stitcher",
+          "type": "STITCHER",
+          "link": 120
+        },
+        {
+          "name": "inpainted_image",
+          "type": "IMAGE",
+          "link": 121
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            123
+          ]
+        }
+      ],
+      "title": "Inpaint Stitch",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "RMSMultinodeInpaintStitch"
+      }
+    },
+    {
+      "id": "CMP:bridge_out",
+      "type": "RMSBridgeOutput",
+      "pos": [
+        3659.98359375,
+        286
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 123
+        },
+        {
+          "name": "save_metadata",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": 124
+        }
+      ],
+      "outputs": [],
+      "title": "Bridge Output",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        },
+        "Node name for S&R": "RMSBridgeOutput"
+      },
+      "widgets_values": [
+        "Multinode/compose/compose"
+      ]
+    }
+  ],
+  "links": [
+    [
+      63,
+      "CMP:bridge_in",
+      0,
+      "CMP:unet_base",
+      0,
+      "COMBO"
+    ],
+    [
+      64,
+      "CMP:bridge_in",
+      1,
+      "CMP:clip",
+      0,
+      "COMBO"
+    ],
+    [
+      65,
+      "CMP:bridge_in",
+      2,
+      "CMP:vae",
+      0,
+      "COMBO"
+    ],
+    [
+      66,
+      "CMP:bridge_in",
+      20,
+      "CMP:crop",
+      3,
+      "FLOAT"
+    ],
+    [
+      67,
+      "CMP:object_size",
+      0,
+      "CMP:crop",
+      4,
+      "INT"
+    ],
+    [
+      68,
+      "CMP:object_size",
+      1,
+      "CMP:crop",
+      5,
+      "INT"
+    ],
+    [
+      69,
+      "CMP:bridge_in",
+      9,
+      "CMP:crop",
+      0,
+      "IMAGE"
+    ],
+    [
+      70,
+      "CMP:bridge_in",
+      10,
+      "CMP:crop",
+      1,
+      "MASK"
+    ],
+    [
+      71,
+      "CMP:bridge_in",
+      20,
+      "CMP:guide_crop",
+      3,
+      "FLOAT"
+    ],
+    [
+      72,
+      "CMP:object_size",
+      0,
+      "CMP:guide_crop",
+      4,
+      "INT"
+    ],
+    [
+      73,
+      "CMP:object_size",
+      1,
+      "CMP:guide_crop",
+      5,
+      "INT"
+    ],
+    [
+      74,
+      "CMP:bridge_in",
+      9,
+      "CMP:guide_crop",
+      0,
+      "IMAGE"
+    ],
+    [
+      75,
+      "CMP:bridge_in",
+      10,
+      "CMP:guide_crop",
+      1,
+      "MASK"
+    ],
+    [
+      76,
+      "CMP:reference_resize",
+      0,
+      "CMP:object_size",
+      0,
+      "IMAGE"
+    ],
+    [
+      77,
+      "CMP:bridge_in",
+      4,
+      "COMPOSE:bridge_lora_1",
+      2,
+      "FLOAT"
+    ],
+    [
+      78,
+      "CMP:unet_base",
+      0,
+      "COMPOSE:bridge_lora_1",
+      0,
+      "MODEL"
+    ],
+    [
+      79,
+      "CMP:bridge_in",
+      3,
+      "COMPOSE:bridge_lora_1",
+      1,
+      "*"
+    ],
+    [
+      80,
+      "CMP:bridge_in",
+      16,
+      "CMP:pos",
+      1,
+      "STRING"
+    ],
+    [
+      81,
+      "CMP:clip",
+      0,
+      "CMP:pos",
+      0,
+      "CLIP"
+    ],
+    [
+      82,
+      "CMP:bridge_in",
+      12,
+      "CMP:reference_resize",
+      0,
+      "IMAGE"
+    ],
+    [
+      83,
+      "CMP:vae",
+      0,
+      "CMP:veobj",
+      1,
+      "VAE"
+    ],
+    [
+      84,
+      "CMP:guide_crop",
+      1,
+      "CMP:vecrop",
+      0,
+      "IMAGE"
+    ],
+    [
+      85,
+      "CMP:vae",
+      0,
+      "CMP:vecrop",
+      1,
+      "VAE"
+    ],
+    [
+      86,
+      "CMP:bridge_in",
+      6,
+      "COMPOSE:bridge_lora_2",
+      2,
+      "FLOAT"
+    ],
+    [
+      87,
+      "COMPOSE:bridge_lora_1",
+      0,
+      "COMPOSE:bridge_lora_2",
+      0,
+      "MODEL"
+    ],
+    [
+      88,
+      "CMP:bridge_in",
+      5,
+      "COMPOSE:bridge_lora_2",
+      1,
+      "*"
+    ],
+    [
+      89,
+      "CMP:pos",
+      0,
+      "CMP:neg",
+      0,
+      "CONDITIONING"
+    ],
+    [
+      90,
+      "CMP:pos",
+      0,
+      "CMP:rlp1",
+      0,
+      "CONDITIONING"
+    ],
+    [
+      91,
+      "CMP:vecrop",
+      0,
+      "CMP:rlp1",
+      1,
+      "LATENT"
+    ],
+    [
+      92,
+      "CMP:bridge_in",
+      8,
+      "COMPOSE:bridge_lora_3",
+      2,
+      "FLOAT"
+    ],
+    [
+      93,
+      "COMPOSE:bridge_lora_2",
+      0,
+      "COMPOSE:bridge_lora_3",
+      0,
+      "MODEL"
+    ],
+    [
+      94,
+      "CMP:bridge_in",
+      7,
+      "COMPOSE:bridge_lora_3",
+      1,
+      "*"
+    ],
+    [
+      95,
+      "CMP:neg",
+      0,
+      "CMP:rln1",
+      0,
+      "CONDITIONING"
+    ],
+    [
+      96,
+      "CMP:vecrop",
+      0,
+      "CMP:rln1",
+      1,
+      "LATENT"
+    ],
+    [
+      97,
+      "CMP:pos",
+      0,
+      "CMP:rlp2",
+      0,
+      "CONDITIONING"
+    ],
+    [
+      98,
+      "CMP:veobj",
+      0,
+      "CMP:rlp2",
+      1,
+      "LATENT"
+    ],
+    [
+      99,
+      "CMP:neg",
+      0,
+      "CMP:rln2",
+      0,
+      "CONDITIONING"
+    ],
+    [
+      100,
+      "CMP:veobj",
+      0,
+      "CMP:rln2",
+      1,
+      "LATENT"
+    ],
+    [
+      101,
+      "CMP:paint_pos",
+      0,
+      "CMP:imc",
+      0,
+      "CONDITIONING"
+    ],
+    [
+      102,
+      "CMP:paint_neg",
+      0,
+      "CMP:imc",
+      1,
+      "CONDITIONING"
+    ],
+    [
+      103,
+      "CMP:vae",
+      0,
+      "CMP:imc",
+      2,
+      "VAE"
+    ],
+    [
+      104,
+      "CMP:crop",
+      1,
+      "CMP:imc",
+      3,
+      "IMAGE"
+    ],
+    [
+      105,
+      "CMP:crop",
+      2,
+      "CMP:imc",
+      4,
+      "MASK"
+    ],
+    [
+      106,
+      "CMP:rlp2",
+      0,
+      "CMP:paint_pos",
+      0,
+      "CONDITIONING"
+    ],
+    [
+      107,
+      "CMP:rlp1",
+      0,
+      "CMP:paint_pos",
+      1,
+      "CONDITIONING"
+    ],
+    [
+      108,
+      "CMP:bridge_in",
+      14,
+      "CMP:paint_pos",
+      2,
+      "BOOLEAN"
+    ],
+    [
+      109,
+      "CMP:rln2",
+      0,
+      "CMP:paint_neg",
+      0,
+      "CONDITIONING"
+    ],
+    [
+      110,
+      "CMP:rln1",
+      0,
+      "CMP:paint_neg",
+      1,
+      "CONDITIONING"
+    ],
+    [
+      111,
+      "CMP:bridge_in",
+      14,
+      "CMP:paint_neg",
+      2,
+      "BOOLEAN"
+    ],
+    [
+      112,
+      "CMP:bridge_in",
+      17,
+      "CMP:ks",
+      4,
+      "INT"
+    ],
+    [
+      113,
+      "CMP:bridge_in",
+      18,
+      "CMP:ks",
+      5,
+      "INT"
+    ],
+    [
+      114,
+      "COMPOSE:bridge_lora_3",
+      0,
+      "CMP:ks",
+      0,
+      "MODEL"
+    ],
+    [
+      115,
+      "CMP:imc",
+      0,
+      "CMP:ks",
+      1,
+      "CONDITIONING"
+    ],
+    [
+      116,
+      "CMP:imc",
+      1,
+      "CMP:ks",
+      2,
+      "CONDITIONING"
+    ],
+    [
+      117,
+      "CMP:imc",
+      2,
+      "CMP:ks",
+      3,
+      "LATENT"
+    ],
+    [
+      118,
+      "CMP:ks",
+      0,
+      "CMP:dec",
+      0,
+      "LATENT"
+    ],
+    [
+      119,
+      "CMP:vae",
+      0,
+      "CMP:dec",
+      1,
+      "VAE"
+    ],
+    [
+      120,
+      "CMP:crop",
+      0,
+      "CMP:stitch",
+      0,
+      "STITCHER"
+    ],
+    [
+      121,
+      "CMP:dec",
+      0,
+      "CMP:stitch",
+      1,
+      "IMAGE"
+    ],
+    [
+      123,
+      "CMP:stitch",
+      0,
+      "CMP:bridge_out",
+      0,
+      "IMAGE"
+    ],
+    [
+      124,
+      "CMP:bridge_in",
+      19,
+      "CMP:bridge_out",
+      1,
+      "BOOLEAN"
+    ],
+    [
+      125,
+      "CMP:bridge_in",
+      21,
+      "CMP:reference_resize",
+      1,
+      "INT"
+    ],
+    [
+      126,
+      "CMP:reference_resize",
+      0,
+      "CMP:veobj",
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ue_links": [],
+    "ds": {
+      "scale": 0.7050652384681854,
+      "offset": [
+        -445.409822375847,
+        223.38199598880527
+      ]
+    },
+    "frontendVersion": "1.44.19",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}

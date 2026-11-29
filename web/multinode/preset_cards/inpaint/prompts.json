@@ -1,0 +1,46 @@
+[
+  {
+    "id": "replace",
+    "label": "Replace",
+    "image": "replace.jpg",
+    "text": "Replace [TARGET_IN] with [TARGET_OUT] inside the masked area. Preserve every unmasked part exactly: composition, camera angle, perspective, geometry, lighting direction, exposure, shadows, reflections, focus, grain and overall photographic style. Match the new content to the surrounding scene with correct scale, depth and contact shadows. No visible seams, halos or warping.",
+    "referenceText": "Replace [TARGET_IN] inside the masked area of the source image with the corresponding object from the reference image. Use the reference to match the replacement object's design, materials, colors and details. Preserve every unmasked part exactly: composition, camera angle, perspective, geometry, lighting direction, exposure, shadows, reflections, focus, grain and overall photographic style. Match the new content to the surrounding scene with correct scale, depth and contact shadows. No visible seams, halos or warping."
+  },
+  {
+    "id": "remove",
+    "label": "Remove",
+    "image": "remove.jpg",
+    "text": "Remove the \"[TARGET]\" completely."
+  },
+  {
+    "id": "stylization",
+    "label": "Stylization",
+    "text": "Completely restyle the main subject in Image A using the full design and visual appearance of the corresponding subject in Image B. Transfer the entire reference style, including shape, construction, design, colors, materials, textures, patterns, finishes, proportions, surface details, seams, decorative elements, and all other defining features.\n\nIf the subject is a person, replace the complete outfit with the clothing from Image B. No parts, layers, accessories, details, or remnants of the original clothing should remain visible. Preserve the person's identity, face, hairstyle, pose, body proportions, skin, and overall appearance.\n\nIf the subject is furniture, an interior object, or another item, fully replace its design, upholstery, materials, colors, textures, construction details, and stylistic features with those from Image B, while preserving its original position, orientation, perspective, scale, and natural interaction with the surrounding scene.\n\nRecreate the reference appearance as accurately as possible and integrate it naturally into Image A with realistic geometry, folds, draping, material behavior, reflections, shadows, and contact points where applicable. Preserve the original camera angle, composition, lighting, background, environment, and all unrelated elements. Change only the visual design and style of the selected subject."
+  },
+  {
+    "id": "add",
+    "label": "Add",
+    "text": "Add [TARGET] to the image. Use realistic materials, correct scale, perspective, lighting and contact shadows that match the scene. Integrate the new content seamlessly with the surrounding photographic style, focus and grain. Preserve the original camera angle, composition and all existing subjects and details."
+  },
+  {
+    "id": "fill",
+    "label": "Fill",
+    "image": "fill.jpg",
+    "text": "Fill the missing area with [TARGET], interpreting it as guidance for the content to reconstruct. Integrate it as a logical continuation of the visible surrounding scene, matching geometry, perspective, materials, texture, lighting, shadows, reflections, focus and grain. Preserve all unmasked content and unrelated objects. Leave no visible boundaries, repeated patterns, halos or distortions."
+  },
+  {
+    "id": "add_shadow",
+    "label": "Add shadow",
+    "text": "Add physically accurate shadows for [TARGET] inside the masked area. Match the existing light direction, softness, intensity, color temperature, perspective, depth, and surrounding surfaces. Include natural contact shadows, soft cast shadows, and subtle ambient occlusion where physically appropriate so [TARGET] feels correctly grounded in the scene. Preserve the appearance, position, geometry, materials, colors, and details of [TARGET], and leave every unmasked part of the image unchanged. Do not relight the scene or add unrelated elements."
+  },
+  {
+    "id": "add_lighting",
+    "label": "Add lighting",
+    "text": "Add realistic, physically plausible illumination to [TARGET] inside the masked area. Match the scene's existing light direction, color temperature, exposure, contrast, falloff, reflections, highlights, and shadow softness. Light [TARGET] naturally without changing its identity, design, geometry, position, materials, colors, or fine details. Blend the edited area seamlessly with the surrounding image and leave every unmasked part unchanged. Avoid blown highlights, crushed shadows, artificial glow, halos, and unrelated changes."
+  },
+  {
+    "id": "refine",
+    "label": "Refine",
+    "text": "Refine and perfect the existing interior image into a flawless, high-end professional interior photograph. Preserve the exact architecture, geometry, camera angle, perspective, composition, furniture placement, materials, colors, and especially the existing lighting exactly as in the original image. Carefully improve all small details: object edges, joints, seams, corners, material transitions, wall-to-floor and wall-to-ceiling connections, furniture contact points, panel junctions, trim, glazing, cabinetry, and all minor architectural intersections. Add and refine realistic contact shadows, soft cast shadows, ambient occlusion, reflections, and subtle depth where physically necessary, so every object feels naturally grounded and correctly integrated into the scene. Remove all visual imperfections, rough edges, masking artifacts, inconsistent textures, unnatural intersections, broken lines, halos, distorted details, and small compositing errors. Make all surfaces, materials, textures, and connections clean, precise, realistic, and harmonious. Very important: DO NOT change, redesign, enhance, relight, rebalance, recolor, brighten, darken, or reinterpret the existing lighting. Preserve the original light direction, intensity, color temperature, exposure, highlights, shadows, and overall lighting atmosphere exactly as they are. The final image must look seamless, highly realistic, polished, harmonious, and photographically perfect, as if captured as a finished luxury interior by a top architectural photographer."
+  }
+]

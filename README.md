@@ -6,7 +6,7 @@ Multinode brings ten image workflows into a single ComfyUI node, with a polished
 
 Thousands of hours of development and hands-on work went into the details: how tools behave, how settings carry between modes, how you compare results and how quickly you can find an answer. The core image workflows use **FLUX.2 Klein**, with dedicated models for tasks such as upscaling and background removal.
 
-[README](#multinode--flux2-klein-for-comfyui) · [Release](https://github.com/rmstools/ComfyUI-Multinode-Flux2-Klein/releases) · [RU](#русский) · [Install](#installation) · [Установка](#установка)
+[README](#multinode--flux2-klein-for-comfyui) · [Release](https://github.com/rmstools/Multinode-Flux2-Klein-for-ComfyUI/releases) · [RU](#русский) · [Install](#installation) · [Установка](#установка)
 
 https://github.com/user-attachments/assets/7016f421-b1e0-4110-8d31-aebafcb6977a
 
@@ -50,7 +50,7 @@ Compose includes two LoRAs we created for this mode. You can learn more about ea
 Open a terminal in **`ComfyUI/custom_nodes`** and run:
 
 ```sh
-git clone https://github.com/rmstools/ComfyUI-Multinode-Flux2-Klein.git RMS_Multinode
+git clone https://github.com/rmstools/Multinode-Flux2-Klein-for-ComfyUI.git RMS_Multinode
 ```
 
 Restart ComfyUI and add **Multinode** through node search.
@@ -104,7 +104,7 @@ These are starting points: the model, mode, image size and references all affect
 
 ## Community and feedback
 
-[Telegram](https://t.me/rmstools_group) · [GitHub Issues](https://github.com/rmstools/ComfyUI-Multinode-Flux2-Klein/issues) · [YouTube](https://www.youtube.com/@rmstools_official) · [Civitai](https://civitai.com/user/RMS_Tools) · [Reddit](https://reddit.com/user/rmstools)
+[Telegram](https://t.me/rmstools_group) · [GitHub Issues](https://github.com/rmstools/Multinode-Flux2-Klein-for-ComfyUI/issues) · [YouTube](https://www.youtube.com/@rmstools_official) · [Civitai](https://civitai.com/user/RMS_Tools) · [Reddit](https://reddit.com/user/rmstools)
 
 Share your work, ask questions and suggest what you would like to see next. For a bug report, include the mode, what you did, the error message and your ComfyUI/Multinode versions. For update problems, the **Logs** button prepares one `Logs.txt` file you can attach to your report.
 
@@ -166,7 +166,7 @@ Multinode объединяет десять режимов работы с из�
 Открой терминал **в папке `ComfyUI/custom_nodes`** и выполни:
 
 ```sh
-git clone https://github.com/rmstools/ComfyUI-Multinode-Flux2-Klein.git RMS_Multinode
+git clone https://github.com/rmstools/Multinode-Flux2-Klein-for-ComfyUI.git RMS_Multinode
 ```
 
 Перезапусти ComfyUI и добавь **Multinode** через поиск нодов.
@@ -220,7 +220,7 @@ git clone https://github.com/rmstools/ComfyUI-Multinode-Flux2-Klein.git RMS_Mult
 
 ### Сообщество и обратная связь
 
-[Telegram](https://t.me/rmstools_group) · [GitHub Issues](https://github.com/rmstools/ComfyUI-Multinode-Flux2-Klein/issues) · [YouTube](https://www.youtube.com/@rmstools_official) · [Civitai](https://civitai.com/user/RMS_Tools) · [Reddit](https://reddit.com/user/rmstools)
+[Telegram](https://t.me/rmstools_group) · [GitHub Issues](https://github.com/rmstools/Multinode-Flux2-Klein-for-ComfyUI/issues) · [YouTube](https://www.youtube.com/@rmstools_official) · [Civitai](https://civitai.com/user/RMS_Tools) · [Reddit](https://reddit.com/user/rmstools)
 
 Показывай свои работы, задавай вопросы и предлагай, что хотелось бы видеть в следующих версиях. Если нашёл ошибку, укажи режим, последовательность действий, текст ошибки и версии ComfyUI/Multinode. Для проблем с обновлением кнопка **«Логи»** собирает один файл `Logs.txt`, который можно приложить к сообщению.
 

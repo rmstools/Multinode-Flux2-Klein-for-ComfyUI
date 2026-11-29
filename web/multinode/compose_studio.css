@@ -1,0 +1,378 @@
+
+.rms-ic-root.rms-ic-embedded.rms-ic-studio{--cs-text:var(--forge-compose-text,var(--txt,#eee9df));--cs-muted:var(--forge-compose-muted,var(--muted,#aaa99f));--cs-accent:var(--forge-compose-accent,var(--acc,#ebd0b1));--cs-panel:var(--forge-compose-panel,color-mix(in srgb,var(--col,#353735) 85%,transparent));--cs-button:color-mix(in srgb,var(--cs-text) 5%,transparent);--cs-selected:color-mix(in srgb,var(--cs-text) 13%,transparent);--cs-line:color-mix(in srgb,var(--cs-text) 13%,transparent);background:transparent!important;color:var(--cs-text);font-family:'Segoe UI',sans-serif!important;overflow:hidden!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-work-area{display:flex!important;align-items:stretch!important;gap:0!important;padding:0!important;background:transparent!important;min-width:0!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-viewport{position:relative!important;flex:1 1 auto!important;min-width:0!important;min-height:0!important;background:transparent!important;margin:0!important;border:0!important;border-radius:0!important;overflow:hidden!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-toolbar-2{position:relative!important;inset:auto!important;flex:0 0 320px!important;width:320px!important;min-width:320px!important;max-width:320px!important;margin:18px 18px 18px 0!important;max-height:none!important;padding:11px!important;background:var(--cs-panel)!important;border:1px solid var(--cs-line)!important;border-radius:25px!important;box-shadow:none!important;backdrop-filter:blur(24px)!important;overflow:auto!important;display:flex!important;flex-direction:column!important;gap:14px!important;box-sizing:border-box!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-settings,.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-layers{background:var(--cs-button);border:0;border-radius:17px;padding:11px;flex-shrink:0;min-width:0;box-sizing:border-box}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-layers{background:var(--cs-selected)}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-settings-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px;margin-bottom:14px;min-width:0}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-settings-title>.cs-settings-name{font-size:12px!important;font-weight:600;flex:1;min-width:0}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-actions-slot{display:flex;min-width:0}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .ro-compositor-actions{display:flex!important;gap:6px!important;width:auto!important;position:static!important;margin:0!important;padding:0!important;background:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .ro-compositor-actions>button{height:31px!important;min-height:31px!important;border:0!important;border-radius:20px!important;background:var(--forge-active-button-bg,var(--cs-accent))!important;color:var(--forge-active-button-fg,var(--acc-txt,#292d24))!important;font-size:10px!important;padding:0 10px!important;white-space:nowrap!important;box-shadow:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .ro-compositor-actions>button:not(.ro-viewport-clear-room) svg{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tools-label{font-size:9px;color:var(--cs-muted);margin-bottom:6px}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-toolbar-1{position:static!important;inset:auto!important;order:0!important;display:flex!important;flex-direction:column!important;gap:3px!important;width:34px!important;min-width:34px!important;min-height:0!important;max-width:34px!important;max-height:100%!important;flex:0 1 auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:8px!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;overflow:auto!important;scrollbar-width:none;pointer-events:auto}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-toolbar-1>.rms-ic-tool-button,.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-action-bar>.rms-ic-tool-button{width:100%!important;min-width:0!important;max-width:none!important;height:28px!important;min-height:28px!important;padding:0!important;border:0!important;border-radius:9px!important;background:var(--cs-button)!important;color:var(--cs-muted)!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-toolbar-1>.rms-ic-tool-button>span,.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-action-bar>.rms-ic-tool-button>span{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-tool-button .rms-ic-phosphor{width:16px!important;height:16px!important;font-size:16px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-tool-button:hover{background:var(--cs-selected)!important;color:var(--cs-text)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-tool-button.is-active{background:var(--forge-active-button-bg,var(--cs-accent))!important;color:var(--forge-active-button-fg,var(--acc-txt,#292d24))!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio button:disabled{opacity:.4!important;cursor:default!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-brush-card{display:block!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-brush-header{display:flex!important;justify-content:space-between;margin:0 0 9px!important;padding:0!important;min-height:0!important;background:none!important;border:0!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-brush-header>.rms-ic-label{font-size:10px!important;color:var(--cs-text)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-brush-header{justify-content:flex-end!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-brush-header.is-empty{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-brush-grid{display:grid;grid-template-columns:34% minmax(0,1fr);gap:13px;min-width:0}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-palette{display:flex;flex-direction:column;gap:8px;min-width:0;padding-top:2px}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-color-sv{width:100%!important;height:86px!important;min-height:86px!important;border:1px solid var(--cs-line)!important;border-radius:0!important;position:relative!important;flex:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-color-hue{width:100%!important;height:6px!important;min-height:6px!important;margin:0!important;padding:0!important;border-radius:7px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sliders{display:flex;flex-direction:column;gap:9px;min-width:0}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sliders .rms-ic-option-group{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto 12px!important;gap:4px 3px!important;width:100%!important;min-width:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sliders .rms-ic-label,.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-soft-label{font-size:9px!important;color:var(--cs-muted)!important;line-height:12px!important;display:flex;align-items:center;gap:3px}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sliders .rms-ic-tool-value{grid-column:2!important;grid-row:1!important;font:9px monospace!important;min-width:0!important;width:auto!important;color:var(--cs-text)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sliders .rms-ic-range{grid-column:1/-1!important;grid-row:2!important;width:100%!important;min-width:0!important;height:12px!important;margin:0!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-soft-lock{width:13px!important;height:13px!important;padding:0!important;border:0!important;min-width:0!important;background:none!important;color:var(--cs-muted)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-soft-lock .rms-ic-phosphor{width:10px!important;height:10px!important;font-size:10px!important;line-height:1!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-range:not(.rms-ic-color-hue){appearance:none!important;background:transparent!important;padding:0!important;border:0!important;height:12px!important;accent-color:var(--cs-accent)}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-range:not(.rms-ic-color-hue)::-webkit-slider-runnable-track{height:2px;border:0;border-radius:0;background:linear-gradient(90deg,var(--cs-accent) var(--cs-fill,0%),transparent var(--cs-fill,0%)) center/100% 2px no-repeat,linear-gradient(#b6b6b619,#b6b6b619) center/100% 1px no-repeat}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-range:not(.rms-ic-color-hue)::-webkit-slider-thumb{appearance:none;width:8px;height:8px;background:var(--cs-accent);border:0;border-radius:50%;margin-top:-3px;box-shadow:0 2px 5px #0002}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-range:not(.rms-ic-color-hue)::-moz-range-track{height:2px;border:0;border-radius:0;background:linear-gradient(90deg,var(--cs-accent) var(--cs-fill,0%),transparent var(--cs-fill,0%)) center/100% 2px no-repeat,linear-gradient(#b6b6b619,#b6b6b619) center/100% 1px no-repeat}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-range:not(.rms-ic-color-hue)::-moz-range-thumb{width:8px;height:8px;background:var(--cs-accent);border:0;border-radius:50%;box-shadow:0 2px 5px #0002}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row{display:flex;align-items:center;gap:6px;margin:12px 0 16px;min-width:0}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-hex{width:73px;flex:0 0 73px;min-width:0;box-sizing:border-box;height:27px;padding:5px 7px;background:var(--cs-button);border:1px solid var(--cs-line);border-radius:8px;color:var(--cs-text);font:10px monospace}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row>.rms-ic-tool-button{width:24px!important;min-width:24px!important;height:27px!important;min-height:27px!important;background:none!important;border:0!important;padding:0!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row>.rms-ic-tool-button>span{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-swatches{display:flex;flex:1;min-width:0;gap:4px;justify-content:space-between}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-swatch{width:17px;height:17px;min-width:17px;border:0;border-radius:50%;padding:0;cursor:pointer}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-swatch.is-active{outline:1px solid var(--cs-accent);outline-offset:2px}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-background{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:10px}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-background .rms-ic-bg-swatch{display:block!important;width:44px!important;height:25px!important;border:1px solid var(--cs-line)!important;border-radius:9px!important;padding:2px!important;background:var(--cs-button)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-options{margin-top:9px;font-size:9px;color:var(--cs-muted)}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-options summary{cursor:pointer;list-style:none;padding:6px 10px;border-radius:10px}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-options summary:after{content:'+';float:right}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-options[open] summary:after{content:'−'}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-options .rms-ic-shape-render-row{width:100%!important;margin:8px 0!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-options .rms-ic-shape-render-row.is-hidden{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-options .rms-ic-color-rgb-row{display:flex!important;gap:6px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-options input,.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-options select{width:100%;min-width:0;background:var(--cs-button);color:var(--cs-text);border:1px solid var(--cs-line);border-radius:7px}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-options label{display:flex;gap:8px;align-items:center;margin-top:7px;min-width:0}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-header{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0 0 10px!important;padding:0!important;border:0!important;font-size:12px!important;color:var(--cs-text)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-header:not(:has(.rms-ic-mask-status-badge.is-active)){display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-header>.rms-ic-tool-button{width:25px!important;min-width:25px!important;height:25px!important;min-height:25px!important;padding:0!important;background:none!important;border:0!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-header>.rms-ic-tool-button>span{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-action-bar{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:4px!important;margin:0 0 10px!important;padding:0!important;border:0!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-action-bar{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-stack{display:flex!important;flex-direction:column!important;gap:4px!important;max-height:none!important;padding:0!important;overflow:visible!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-row{display:grid!important;grid-template-columns:22px minmax(0,1fr) 35px!important;grid-template-rows:34px!important;align-items:center!important;gap:9px!important;height:44px!important;min-height:44px!important;max-height:44px!important;box-sizing:border-box!important;padding:5px!important;border:0!important;border-radius:10px!important;background:transparent!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-row.is-active,.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-row.is-multi-selected{background:var(--cs-selected)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-main{grid-template-columns:35px minmax(0,1fr)!important;grid-template-rows:34px!important;gap:9px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-thumb{width:35px!important;height:34px!important;border-radius:6px!important;object-fit:cover!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-name{font-size:10px!important;color:var(--cs-text)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-meta{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-mask-preview{display:block!important;width:35px!important;height:34px!important;border-radius:5px!important;background-color:white!important;background-size:100% 100%!important;border:1px solid var(--cs-line)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-stack .rms-ic-layer-row .rms-ic-layer-mask-preview.is-active{outline:2px solid var(--cs-accent)!important;outline-offset:1px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-stack.has-mask-selection .rms-ic-layer-row:not(.is-mask-editing){opacity:.38}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-actions{display:flex!important;align-items:center!important;justify-content:center!important;width:22px!important;height:34px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-vis{width:22px!important;height:28px!important;border:0!important;background:none!important;color:var(--cs-muted)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-controls{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-controls.is-open{display:flex!important;flex-direction:column!important;padding:10px!important;margin:0 0 10px!important;border:0!important;border-radius:11px!important;background:var(--cs-button)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-viewport-nav,.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-canvas-actions,.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sam-actions{position:absolute!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;display:flex!important;align-items:center!important;gap:5px!important;padding:4px 6px!important;background:var(--cs-panel)!important;border:1px solid var(--cs-line)!important;border-radius:24px!important;z-index:8!important;box-shadow:none!important;backdrop-filter:blur(24px)!important;width:auto!important;min-width:0!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-viewport-nav{top:15px!important;bottom:auto!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-canvas-actions{top:auto!important;bottom:16px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sam-actions{left:var(--sam-left,50%)!important;top:var(--sam-top,0px)!important;bottom:auto!important;width:max-content!important;justify-content:center!important;white-space:nowrap;gap:6px!important;padding:0!important;background:transparent!important;border:0!important;backdrop-filter:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sam-actions.is-hidden{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-canvas-actions .rms-ic-tool-button,.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-viewport-nav .rms-ic-tool-button,.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sam-actions .rms-ic-tool-button{width:29px!important;min-width:29px!important;max-width:none!important;min-height:29px!important;height:29px!important;padding:0!important;border:0!important;border-radius:50%!important;background:none!important;color:var(--cs-muted)!important;display:flex!important;justify-content:center!important;align-items:center!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-canvas-actions .rms-ic-tool-button>span,.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-viewport-nav .rms-ic-tool-button>span{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-canvas-actions .rms-ic-crop-out-control{display:flex!important;width:auto!important;gap:4px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-canvas-actions .rms-ic-crop-out-reset{position:static!important;margin:0!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-canvas-actions .rms-ic-tool-button.is-active{background:var(--forge-active-button-bg,var(--cs-selected))!important;color:var(--forge-active-button-fg,var(--cs-accent))!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sam-actions .rms-ic-tool-button{width:30px!important;min-width:30px!important;height:30px!important;min-height:30px!important;flex:0 0 30px!important;padding:0!important;border-radius:50%!important;overflow:hidden!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sam-actions .rms-ic-tool-button>span{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-actions .rms-ic-phosphor,
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sam-actions .rms-ic-phosphor{font-size:18px!important;width:18px!important;height:18px!important;line-height:1!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sam-actions .cs-action-label{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-viewport-status{left:14px!important;right:auto!important;bottom:auto!important;top:15px!important;display:flex!important;align-items:center!important;gap:5px!important;padding:4px 6px!important;height:39px!important;box-sizing:border-box!important;background:var(--cs-panel)!important;border:1px solid var(--cs-line)!important;border-radius:24px!important;box-shadow:none!important;backdrop-filter:blur(24px)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-canvas-dimensions-badge{display:flex!important;height:29px!important;min-height:29px!important;padding:0 3px 0 6px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;color:var(--cs-muted)!important;font:10px 'Segoe UI',sans-serif!important;letter-spacing:normal!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layout-toggle{width:29px!important;height:29px!important;flex:0 0 29px!important;border:0!important;border-radius:50%!important;background:transparent!important;color:var(--cs-muted)!important;box-shadow:none!important;backdrop-filter:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layout-toggle:hover,
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layout-toggle:focus-visible{background:var(--cs-selected)!important;color:var(--cs-text)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layout-toggle .rms-ic-phosphor{font-size:16px!important}
+.rms-one .ro-stage:has(.rms-ic-studio)>.ro-stage-badge{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-mask-status-badge{top:15px!important;left:auto!important;right:14px!important;height:39px!important;min-height:39px!important;padding:0 12px!important;gap:6px!important;background:var(--cs-panel)!important;border:1px solid var(--cs-line)!important;border-radius:24px!important;box-shadow:none!important;backdrop-filter:blur(24px)!important;color:var(--cs-muted)!important;font:10px 'Segoe UI',sans-serif!important;letter-spacing:normal!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-mask-status-dot{width:6px;height:6px;flex-basis:6px;background:var(--cs-muted)!important;box-shadow:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-mask-status-badge.is-active{color:var(--cs-text)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-mask-status-badge.is-active .rms-ic-mask-status-dot{background:var(--cs-accent)!important}
+@media(max-width:1000px){.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-toolbar-2{flex-basis:292px!important;width:292px!important;min-width:292px!important;max-width:292px!important;margin-right:12px!important}.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-brush-grid{gap:10px}.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row{gap:4px}.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-hex{width:67px;flex-basis:67px;font-size:9px}.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-swatch{width:15px;height:15px;min-width:15px}}
+/* Paint retains the shared button dimensions with six tools in each row. */
+/* Reset inherited node typography and honor actual control visibility. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-label,
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-header{font-family:'Segoe UI',sans-serif!important;text-transform:none!important;letter-spacing:normal!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .ro-compositor-actions>button{font-weight:400!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .ro-compositor-actions>button i{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio button[hidden]{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-canvas-actions .rms-ic-tool-button[hidden]{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-main{display:grid!important;min-width:0!important;max-width:none!important;align-items:center!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-thumb,
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-mask-preview{width:35px!important;min-width:35px!important;max-width:35px!important;height:34px!important;min-height:34px!important;max-height:34px!important;flex:0 0 35px!important;box-sizing:border-box!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-actions{min-width:22px!important;max-width:22px!important;align-self:center!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-text{min-width:0!important}
+
+/* Compose occupies the main viewport plus the existing right-hand panel slot.
+   Only the explicit fullscreen action changes its height. */
+.rms-one.ro-forge.ro-compose-studio-open .ro-work{padding:0!important;gap:12px!important}
+.rms-one.ro-forge.ro-compose-studio-open .ro-work>.ro-side{display:none!important}
+.rms-one.ro-forge.ro-compose-studio-open .ro-view{padding:0!important;background:transparent!important;border-radius:0!important}
+.rms-one.ro-compose-studio-open .ro-stage,
+.rms-one.ro-compose-studio-open .ro-bridge-host{background:transparent!important}
+.rms-one.ro-forge.ro-compose-studio-open .rms-ic-studio .rms-ic-viewport{background:var(--forge-viewport,var(--surf-deep))!important;border-radius:20px!important}
+.rms-one.ro-forge.ro-compose-studio-open .rms-ic-studio .rms-ic-toolbar-2{flex-basis:var(--ro-side-panel-width)!important;width:var(--ro-side-panel-width)!important;min-width:var(--ro-side-panel-width)!important;max-width:var(--ro-side-panel-width)!important;margin:0 0 0 12px!important}
+/* Keep the live cards in place; editing replaces only the prompt panel. */
+.rms-one.ro-forge.ro-compose-studio-open .ro-dock{display:flex!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-actions{position:absolute;top:15px;right:14px;display:flex;align-items:center;gap:7px;padding:4px 6px;border:1px solid var(--cs-line);border-radius:24px;background:var(--cs-panel);backdrop-filter:blur(24px);z-index:8;box-sizing:border-box;height:39px}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-actions .rms-ic-viewport-nav,
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-actions .cs-canvas-actions,
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-actions .rms-ic-mask-status-badge{position:static!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;height:29px!important;min-height:29px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-actions .rms-ic-mask-status-badge{padding-right:6px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-crop-actions{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:5px;border:1px solid var(--cs-line);border-radius:24px;background:var(--cs-panel);backdrop-filter:blur(24px);z-index:9}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-crop-actions[hidden]{display:none}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-crop-actions button{height:29px;padding:0 12px;border:0;border-radius:18px;background:var(--cs-button);color:var(--cs-text);font:10px 'Segoe UI',sans-serif;cursor:pointer}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-crop-actions button:first-child{background:var(--forge-active-button-bg,var(--cs-accent));color:var(--forge-active-button-fg,var(--acc-txt))}
+
+/* Original Edit colors restored; current geometry and blur setting retained. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-toolbar-2{backdrop-filter:none!important}
+/* Same outer rounding and edge treatment as the prompt panel. */
+.rms-one.ro-forge .rms-ic-studio .rms-ic-toolbar-2{border-radius:20px!important;border:0!important}
+
+/* Readable toolbar glyphs; preserve button fills and disabled states. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-toolbar-1 .rms-ic-tool-button .rms-ic-phosphor,
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-action-bar .rms-ic-tool-button .rms-ic-phosphor,
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-text-font-folder .rms-ic-phosphor{font-size:18px!important;width:18px!important;height:18px!important}
+
+/* Show the circular hit areas even before hover. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-actions .rms-ic-tool-button:not(.is-active),
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-viewport-status .rms-ic-layout-toggle:not(.is-active){background:color-mix(in srgb,var(--txt) 9%,transparent)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-actions .rms-ic-tool-button:not(.ro-hover-lift),
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-viewport-status .rms-ic-layout-toggle:not(.ro-hover-lift){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--txt) 14%,transparent)!important}
+
+/* Contextual two-icon switch alongside the tool settings title. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-brush-header{align-items:center;gap:8px;flex-wrap:wrap}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes{margin-left:auto;flex:0 0 68px;min-width:0}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes .rms-ic-shape-render-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px!important;margin:0!important;padding:3px!important;width:100%!important;box-sizing:border-box;background:var(--cs-button);border:0;border-radius:8px}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes .rms-ic-shape-render-row.is-hidden{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes .rms-ic-tool-button{width:100%!important;min-width:0!important;height:26px!important;min-height:26px!important;flex:0 0 26px!important;padding:0!important;border:0!important;border-radius:6px!important;background:transparent!important;color:var(--cs-muted)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes .rms-ic-tool-button>span{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes .rms-ic-tool-button.is-active{background:var(--forge-active-button-bg)!important;color:var(--forge-active-button-fg)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes.is-text{flex-basis:100%}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes.is-text .rms-ic-shape-render-row{grid-template-columns:minmax(0,1fr) 29px}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes .rms-ic-text-font-select{min-width:0;width:100%;background:var(--cs-button);color:var(--cs-text)}
+
+/* Pipette next to the tool modes; background replaces the preset swatches. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-brush-header>.cs-header-pipette{margin-left:auto;width:26px!important;min-width:26px!important;height:28px!important;min-height:28px!important;padding:0!important;border:0!important;background:transparent!important;color:var(--cs-muted)!important;border-radius:7px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-header-pipette>span{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes{margin-left:0}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row{margin-bottom:0;gap:10px}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row>.cs-background{flex:1 1 110px;min-width:0;margin:0;gap:6px;font-size:9px}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-background>span{min-width:0}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-background .rms-ic-bg-swatch{flex:0 0 38px;width:38px!important}
+
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-header-pipette .rms-ic-phosphor{font-size:19px!important;width:19px!important;height:19px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sliders .rms-ic-label,
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-soft-label{font-size:10px!important;line-height:13px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row>.cs-background{font-size:10px}
+
+/* Theme-owned font dropdown. Opened only by the trigger's click handler. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-font-picker{position:relative;min-width:0;width:100%;align-self:stretch}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-font-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:26px;padding:0 8px;border:0;border-radius:6px;background:var(--cs-button);color:var(--cs-text);font:10px 'Segoe UI',sans-serif;cursor:pointer}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-font-menu{position:absolute;top:calc(100% + 5px);left:0;width:100%;z-index:100;overflow-y:auto;padding:4px;box-sizing:border-box;border:1px solid var(--cs-line);border-radius:9px;background:linear-gradient(var(--cs-panel),var(--cs-panel)),var(--forge-base,#30372f);color:var(--cs-text);box-shadow:0 8px 24px #0003}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-font-menu[hidden]{display:none}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-font-option{display:block;width:100%;min-height:27px;padding:5px 8px;text-align:left;border:0;border-radius:5px;background:transparent;color:var(--cs-text);font:10px 'Segoe UI',sans-serif;cursor:pointer}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-font-option:hover,.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-font-option:focus-visible{background:var(--cs-selected)}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio :is(button,input,select,[role="button"]):focus-visible{outline:2px solid var(--cs-accent)!important;outline-offset:2px}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-font-option[aria-selected=true]{background:var(--forge-active-button-bg);color:var(--forge-active-button-fg)}
+/* Keep actions anchored independently of the contextual tool title. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-settings-header{min-height:32px}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-actions-slot{max-width:100%;flex:0 1 auto;margin-inline-start:auto}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .ro-compositor-actions{flex-wrap:nowrap!important;max-width:100%}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .ro-compositor-actions>button{width:max-content!important;flex:0 0 auto!important;max-width:100%!important;height:32px!important;padding:0 10px!important;white-space:nowrap!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio :is(.cs-color-row,.rms-ic-brush-header){flex-wrap:wrap}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-background{min-width:0;flex:1 1 100px;overflow-wrap:anywhere}
+
+/* One heading rhythm and compact layer presentation in every UI language. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio :is(.cs-settings-title>.cs-settings-name,.rms-ic-layer-header>span){font:600 12px/1.4 'Segoe UI',sans-serif!important;letter-spacing:normal!important;text-transform:none!important;color:var(--cs-text)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-settings{padding-bottom:0!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-layers{padding-top:0!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-layers{padding-left:0;padding-right:0}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-toolbar-2{gap:18px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-brush-header{min-height:30px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row{margin-bottom:0!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-background{margin-bottom:0!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio :is(.rms-ic-layer-header>.rms-ic-tool-button,.rms-ic-layer-vis){display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:0!important;line-height:1!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-header>.rms-ic-tool-button .rms-ic-phosphor{display:inline-flex!important;align-items:center;justify-content:center;margin:0!important;line-height:1!important}
+/* Opaque mask thumbnails must not expose a white background at their edges. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-mask-preview.has-mask{background-color:#1a1b1f!important;background-origin:border-box!important;background-clip:border-box!important;border:0!important}
+
+/* Viewport actions use the approved filled glyphs, not the legacy thin editor font. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-actions .rms-ic-phosphor.ph-fill{font-family:"Phosphor-Fill"!important;font-size:18px!important;width:18px!important;height:18px!important;color:inherit!important}
+
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row>.cs-header-pipette,.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-header-text{display:grid!important;place-items:center;width:28px!important;min-width:28px!important;height:28px!important;padding:0!important;border:0;border-radius:7px;background:var(--cs-button);color:var(--cs-text);cursor:pointer}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-header-text .rms-ic-phosphor{font-size:18px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-header-text>span{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-selection-close{position:absolute;top:14px;left:14px;z-index:30;width:30px;height:30px;border:1px solid var(--studio-button-border);border-radius:50%;background:var(--studio-button-image,var(--cs-panel));color:var(--studio-glyph-color,var(--cs-text));box-shadow:var(--studio-button-shadow);font:22px/1 sans-serif;cursor:pointer}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-selection-close[hidden]{display:none!important}
+
+/* Shared settings group and centered glyph boxes. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes{display:flex;align-items:center;gap:3px;flex:0 0 100px;margin-left:auto;padding:3px;box-sizing:border-box;border-radius:8px;background:var(--cs-button)}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes .rms-ic-shape-render-row{flex:1;min-width:0;padding:0!important;background:transparent}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes>.cs-header-text{flex:0 0 29px;width:29px!important;height:26px!important;min-height:26px!important;border-radius:6px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes.is-text{flex-basis:100%}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row>.cs-header-pipette{height:26px!important;min-height:26px!important;border-radius:6px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-header-text .rms-ic-phosphor,
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-header-pipette .rms-ic-phosphor{display:flex!important;align-items:center;justify-content:center;width:18px!important;height:18px!important;font-size:18px!important;line-height:1!important;margin:0!important;padding:0!important;position:static!important;transform:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-selection-close{margin-left:-15px;display:grid;place-items:center;padding:0!important;line-height:1!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-selection-close .ro-studio-glyph{display:grid;place-items:center;width:16px;height:16px;font-size:16px;line-height:1}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sliders .is-control-disabled{opacity:.4}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sliders input:disabled{cursor:default}
+
+/* Icon-only buttons must override the engine's label-button alignment. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes>.cs-header-text,
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row>.cs-header-pipette{display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;text-indent:0!important;letter-spacing:0!important}
+
+/* Tools and layer actions share the compact Settings segmented material. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-layer-action-bar{display:grid!important;gap:3px!important;padding:3px!important;border-radius:8px!important;background:var(--cs-button)!important;box-sizing:border-box}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio :is(.cs-viewport-rail .rms-ic-tool-button,.rms-ic-layer-action-bar>.rms-ic-tool-button){display:flex!important;align-items:center!important;justify-content:center!important;justify-self:stretch!important;width:100%!important;min-width:0!important;max-width:none!important;height:26px!important;min-height:26px!important;flex:0 0 26px!important;padding:0!important;gap:0!important;border:0!important;border-radius:6px!important;background:transparent!important;box-shadow:none!important;color:var(--cs-muted)!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio :is(.cs-viewport-rail .rms-ic-tool-button,.rms-ic-layer-action-bar>.rms-ic-tool-button).is-active{background:var(--forge-active-button-bg)!important;color:var(--forge-active-button-fg)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-row>.rms-ic-tool-button>span{display:none!important}
+
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes{flex-basis:68px}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes.is-text{flex-basis:100%}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-row{display:grid;gap:3px;position:relative;grid-template-columns:minmax(0,1fr)!important;flex-shrink:0}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-mirror-menu{position:absolute;right:56px;top:14px;z-index:50;padding:4px;border:1px solid var(--cs-line);border-radius:8px;background:var(--cs-panel);box-shadow:0 5px 16px #0004}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-mirror-menu[hidden]{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-mirror-menu>.rms-ic-tool-button{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:auto!important;padding:6px 10px!important;border-radius:6px!important;background:var(--cs-button)!important;color:var(--cs-text)!important;white-space:nowrap}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-mirror-menu>.rms-ic-tool-button>span{display:inline!important}
+
+/* Tool changes replace content within fixed settings slots. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-brush-header{flex-wrap:nowrap!important;height:32px!important;min-height:32px!important;gap:6px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-brush-header>.rms-ic-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes.is-unavailable{display:none}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes.is-text{width:100%;max-width:none}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-font-picker{min-width:0}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-font-trigger{width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sliders{display:grid;grid-template-rows:repeat(3,30px);gap:6px;height:102px}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sliders .rms-ic-option-group{height:30px!important;grid-template-rows:14px 12px!important;gap:4px 3px!important;box-sizing:border-box}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sliders :is(.rms-ic-label,.rms-ic-soft-label){height:14px;min-height:14px;white-space:nowrap}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row{display:grid!important;grid-template-columns:72px 28px minmax(0,1fr);gap:8px!important;height:32px;min-height:32px;align-items:center!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row>.cs-background{display:flex;height:32px;min-width:0;align-items:center}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-background>span{flex:1;font-size:9px;line-height:12px;max-height:24px;overflow:hidden}
+
+/* Override the legacy gradient-only three-column slider layout. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-brush-card .cs-sliders .rms-ic-option-group:not(.rms-ic-color-group){grid-template-columns:minmax(0,1fr) 48px!important;grid-template-rows:14px 12px!important;gap:4px 3px!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-brush-card .cs-sliders .rms-ic-option-group>:first-child{grid-column:1!important;grid-row:1!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-brush-card .cs-sliders .rms-ic-option-group>.rms-ic-tool-value{grid-column:2!important;grid-row:1!important;justify-self:end!important;text-align:right!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-brush-card .cs-sliders .rms-ic-option-group>.rms-ic-range{grid-column:1/3!important;grid-row:2!important}
+
+.rms-ic-layer-empty-category{display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;border:1px dashed var(--one-line,#3a3c40);border-radius:10px;color:var(--one-muted,#92948a);font:11px/1.4 'Segoe UI',sans-serif}
+.rms-ic-layer-empty-category.is-drop-target{border-color:var(--one-acc,#b8dd80);color:var(--one-acc,#b8dd80);background:color-mix(in srgb,var(--one-acc,#b8dd80) 10%,transparent)}
+
+/* Viewport tool rail and navigation have independent anchors and scroll areas. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-dock{position:absolute;top:0;right:14px;bottom:14px;z-index:12;display:flex;flex-direction:column;align-items:flex-end;gap:14px;pointer-events:none}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-mask-actions{position:static;flex:none;width:auto;height:30px;min-height:30px;margin-left:auto;margin-right:8px;padding:0;border:0;pointer-events:auto}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-navigation-actions{position:static;inset:auto;flex:0 0 auto;margin-top:auto;width:34px;height:auto;max-height:45%;border:0;flex-direction:column;gap:3px;overflow:auto;scrollbar-width:none;pointer-events:auto}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-navigation-actions :is(.rms-ic-viewport-nav,.cs-canvas-actions,.rms-ic-crop-out-control){display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%!important;height:auto!important;min-height:0!important;flex:none}
+
+/* One shared surface and icon geometry for both viewport rails. */
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-rail{box-sizing:border-box;padding:3px!important;border:0!important;border-radius:8px!important;background:linear-gradient(var(--cs-button),var(--cs-button)),#191919!important;box-shadow:none!important;backdrop-filter:none!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio :is(.cs-viewport-rail,.rms-ic-layer-action-bar,.rms-ic-text-font-folder) .rms-ic-phosphor{font-size:16px!important;width:16px!important;height:16px!important;line-height:1!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-settings>.rms-ic-brush-card[hidden]{display:none!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-selection-close .ro-studio-glyph{display:flex!important;align-items:center;justify-content:center;width:16px!important;height:16px!important;line-height:1!important;margin:0!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-selection-close .ro-studio-glyph :is(i,svg){display:block!important;width:16px!important;height:16px!important;font-size:16px!important;line-height:1!important;margin:0!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-rail .rms-ic-tool-button[hidden]{display:none!important}
+
+/* The title, colour controls and layers keep their geometry across tools. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-settings-title{display:flex;flex-direction:column;min-width:0;flex:1;gap:0}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-settings-title>.cs-settings-name{font-size:11px!important;line-height:13px!important;white-space:nowrap}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-settings-title>.rms-ic-label{display:block;min-width:0;font:10px/12px 'Segoe UI',sans-serif!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--cs-muted)!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-settings-title>.rms-ic-label:empty{display:none}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row>.cs-tool-modes{grid-column:1;grid-row:1;width:100%;height:32px;min-width:0;margin:0;flex:none}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row.has-tool-options>.cs-hex{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row.is-text{grid-template-columns:minmax(0,1fr) 38px}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row.is-text>.cs-header-pipette,
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row.is-text>.cs-background>span{display:none!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row.is-text>.cs-background{grid-column:2}
+/* Layer content uses the normal pointer until the reorder gesture is held. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio :is(.rms-ic-layer-row,.rms-ic-layer-main,.rms-ic-layer-text,.rms-ic-layer-name){cursor:default!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio.is-layer-grabbing,
+.rms-ic-root.rms-ic-embedded.rms-ic-studio.is-layer-grabbing *{cursor:grabbing!important}
+
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-mask-actions:not(:has(.rms-ic-mask-status-badge.is-active)){display:none}
+
+/* The header stays outside the clipped settings scroller. */
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-toolbar-2>.cs-settings-header{position:relative;z-index:30;flex:0 0 auto;margin:0;padding:11px;border-radius:12px;background:linear-gradient(var(--cs-button),var(--cs-button)),var(--forge-compose-panel,var(--col,#353735))}
+
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-toolbar-2{overflow:hidden!important}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-settings-scroll{display:flex;flex-direction:column;flex:1 1 0;min-height:0;min-width:0;gap:14px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-settings-scroll::-webkit-scrollbar{display:none}
+
+/* Compose and Paint: the labelled tools occupy their own column, outside the image. */
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-dock{position:relative;inset:auto;flex:0 0 156px;width:156px;min-width:156px;align-items:stretch;gap:0;margin-left:12px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;pointer-events:auto;background:none;border:0;border-radius:0}
+.rms-ic-studio .cs-tool-dock::-webkit-scrollbar{display:none}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio :is(.rms-ic-toolbar-1,.cs-navigation-actions){width:100%!important;min-width:0!important;max-width:none!important;max-height:none!important;flex:0 0 auto!important;padding:7px!important;gap:0!important;overflow:visible!important;background:none!important;border-radius:0!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-row{display:flex!important;flex-direction:column;gap:0!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-navigation-actions{margin-top:auto;align-items:stretch}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-navigation-actions :is(.rms-ic-viewport-nav,.cs-canvas-actions,.rms-ic-crop-out-control){position:static!important;inset:auto!important;transform:none!important;align-self:stretch!important;margin:0!important;gap:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;backdrop-filter:none!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-rail .rms-ic-tool-button{justify-content:flex-start!important;height:26px!important;min-height:26px!important;flex:0 0 26px!important;padding:0 8px 0 11px!important;gap:9px!important;font:400 11px/1.2 'Segoe UI',sans-serif!important;text-align:left;white-space:nowrap;background:none!important;color:#808080!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-rail .rms-ic-tool-button>span{display:inline!important;min-width:0;overflow:visible!important;font:inherit!important;color:inherit!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-rail .rms-ic-tool-button .rms-ic-phosphor{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 18px!important;width:18px!important;height:16px!important;font-size:16px!important;color:#a4a4a4!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-rail .rms-ic-tool-button[data-shortcut]:not([data-shortcut^='Ctrl'])>span::after{content:var(--cs-key);font-size:10px;color:inherit}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-rail .rms-ic-tool-button:hover{background:none!important;color:#dedede!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-rail .rms-ic-tool-button.is-active{background:none!important;color:var(--cs-accent)!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-rail .rms-ic-tool-button:disabled{color:#454545!important;opacity:1!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-navigation-actions .rms-ic-crop-out-control{display:grid!important;grid-template-columns:minmax(0,1fr) 24px!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-rail .rms-ic-crop-out-reset{width:24px!important;min-width:24px!important;padding:0!important;justify-content:center!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-rail .rms-ic-crop-out-reset>span{display:none!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-rail .rms-ic-crop-out-reset .rms-ic-phosphor{color:var(--cs-accent)!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-settings{flex:0 0 auto;margin:6px 18px;padding:8px 0!important;border-top:1px solid var(--cs-line);border-bottom:1px solid var(--cs-line);border-radius:0;background:none;min-width:0}
+.rms-ic-studio .cs-settings.is-inactive{opacity:.32}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-settings-title{display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding-bottom:8px}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-settings-title>.cs-settings-name{font:400 11px/16px 'Segoe UI',sans-serif!important;color:#808080!important}
+.rms-ic-studio .cs-settings-title>.rms-ic-label[hidden]{display:none!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-brush-grid{display:flex;flex-direction:column;gap:10px}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-palette{gap:8px;padding:0}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-color-sv{width:104px!important;height:104px!important;min-height:104px!important;box-sizing:border-box!important;border-radius:0!important;overflow:hidden}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-color-hue{height:12px!important;min-height:12px!important;background:transparent!important;border:0!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-color-hue::-webkit-slider-runnable-track{height:2px!important;border:0;border-radius:0;background:linear-gradient(to right,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-color-hue::-webkit-slider-thumb{appearance:none;width:8px!important;height:8px!important;margin-top:-3px!important;border:0;border-radius:50%;background:var(--cs-accent);box-shadow:0 2px 5px #0002}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-color-hue::-moz-range-track{height:2px;border:0;border-radius:0;background:linear-gradient(to right,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-color-hue::-moz-range-thumb{width:8px;height:8px;border:0;border-radius:50%;background:var(--cs-accent);box-shadow:0 2px 5px #0002}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-sliders{height:auto;gap:7px}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row{display:grid;grid-template-columns:50px minmax(0,1fr) 16px;gap:6px 3px!important;margin:8px 0 0;height:auto;min-height:0}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row>.cs-tool-modes{display:flex!important;grid-column:1;grid-row:1;width:50px;height:28px;padding:2px;box-sizing:border-box;border-radius:7px;background:#232323}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes>.rms-ic-shape-render-row{display:flex!important;gap:0!important;width:100%!important;height:24px!important;margin:0!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes .rms-ic-shape-render-row>.rms-ic-tool-button{display:flex!important;flex:1 1 22px!important;min-width:0!important;width:22px!important;height:24px!important;padding:0!important;border:0!important;align-items:center!important;justify-content:center!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-tool-modes .rms-ic-phosphor{width:12px!important;height:12px!important;font-size:12px!important;color:inherit!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row>.cs-hex{display:block!important;grid-column:2;grid-row:1;width:100%;height:24px;padding:0 2px;flex:none;min-width:0;font:9px 'Segoe UI',sans-serif}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row>.cs-header-pipette{display:flex!important;grid-column:3;grid-row:1;width:16px!important;min-width:16px!important;height:24px!important;margin:0!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-header-pipette .rms-ic-phosphor{width:16px!important;height:16px!important;font-size:16px!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row>.cs-background{grid-column:1/-1;grid-row:2;display:flex!important;align-items:center;justify-content:space-between;gap:3px;margin:0;height:24px;min-width:0;font-size:10px}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-background>span{display:block!important;min-width:0;font-size:9px}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-background .rms-ic-bg-swatch{flex:0 0 34px;width:34px!important;height:24px!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row.is-text{grid-template-columns:minmax(0,1fr) 16px}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row.is-text>.cs-tool-modes{grid-column:1/-1;grid-row:1;width:100%;height:28px}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row.is-text>.cs-hex{grid-column:1;grid-row:2}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row.is-text>.cs-header-pipette{grid-column:2;grid-row:2}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-color-row.is-text>.cs-background{grid-row:3}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-font-trigger{font-size:10px;padding:0 4px}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-font-menu{width:104px;min-width:104px}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-font-option{font-size:10px;padding:6px 4px;white-space:normal}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-settings.is-inactive :is(button,input,.rms-ic-color-sv,.rms-ic-option-group,.cs-tool-modes){opacity:1!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-mirror-menu{right:8px}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-settings-header>strong{font:13px/1.2 "Segoe UI",sans-serif;color:var(--cs-text)}
+
+/* Match the rail caption, including the important typography layer. */
+@layer rms-ui-typography {
+  .rms-ic-studio .cs-viewport-rail .rms-ic-tool-button{font-weight:400!important}
+}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout].ro-editor-open .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-rail .rms-ic-tool-button{background:none!important;box-shadow:none!important;border:0!important;outline:0!important}
+.rms-one.ro-forge.ro-studio .rms-ic-root.rms-ic-embedded.rms-ic-studio .cs-viewport-rail .rms-ic-tool-button:is(.is-active,:hover,:disabled) .rms-ic-phosphor{color:inherit!important}

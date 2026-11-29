@@ -1,0 +1,338 @@
+{
+  "RP3:bridge_in": {
+    "inputs": {
+      "params_json": "{\"text\": \"\", \"steps\": 3, \"seed\": 0, \"save_metadata\": true, \"mask_blend\": 64, \"context_area\": 1.5, \"image_file\": \"\", \"mask_file\": \"\", \"reference_file\": \"\", \"compositor_json\": \"{}\", \"scene_json\": \"{}\", \"diffusion_model\": \"flux-2-klein-9b-int8-convrot.safetensors\", \"clip\": \"qwen_3_8b_int8_convrot.safetensors\", \"vae\": \"flux2-vae.safetensors\", \"lora_1\": \"\", \"lora_1_strength\": 1.0, \"lora_2\": \"\", \"lora_2_strength\": 1.0, \"lora_3\": \"\", \"lora_3_strength\": 1.0, \"control_pose_json\": \"{\\\"canvas_width\\\":512,\\\"canvas_height\\\":512,\\\"people\\\":[]}\", \"control_layers_json\": \"{\\\"image\\\":{\\\"v\\\":false,\\\"a\\\":0.25},\\\"skeleton\\\":{\\\"v\\\":false,\\\"a\\\":1},\\\"depth\\\":{\\\"v\\\":true,\\\"a\\\":1}}\", \"control_depth_cache\": \"\", \"control_skeleton_only\": false, \"resize_to\": 1024, \"width\": 1024, \"height\": 1024, \"final_resolution\": 4096, \"_bridge_version\": 9, \"mode\": \"room_3d\"}"
+    },
+    "class_type": "RMSBridgeInput",
+    "_meta": {
+      "title": "Room3D Bridge Input"
+    }
+  },
+  "RP3:sampler": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSampler Select"
+    }
+  },
+  "RP3:unet_base": {
+    "inputs": {
+      "unet_name": [
+        "RP3:bridge_in",
+        0
+      ],
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model Base 9B"
+    }
+  },
+  "RP3:clip": {
+    "inputs": {
+      "clip_name": [
+        "RP3:bridge_in",
+        1
+      ],
+      "type": "flux2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP Base 9B"
+    }
+  },
+  "RP3:vae": {
+    "inputs": {
+      "vae_name": [
+        "RP3:bridge_in",
+        2
+      ]
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "RP3:size": {
+    "inputs": {
+      "image": [
+        "RP3:bridge_in",
+        9
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Get Image Size"
+    }
+  },
+  "RP3:noise": {
+    "inputs": {
+      "noise_seed": [
+        "RP3:bridge_in",
+        17
+      ]
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "Random Noise"
+    }
+  },
+  "ROOM_3D:bridge_lora_1": {
+    "inputs": {
+      "strength_model": [
+        "RP3:bridge_in",
+        4
+      ],
+      "model": [
+        "RP3:unet_base",
+        0
+      ],
+      "lora_name": [
+        "RP3:bridge_in",
+        3
+      ]
+    },
+    "class_type": "RMSOptionalLoraLoaderModelOnly",
+    "_meta": {
+      "title": "Optional LoRA (Multinode)"
+    }
+  },
+  "RP3:pos": {
+    "inputs": {
+      "text": [
+        "RP3:bridge_in",
+        16
+      ],
+      "clip": [
+        "RP3:clip",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive)"
+    }
+  },
+  "RP3:ve": {
+    "inputs": {
+      "pixels": [
+        "RP3:bridge_in",
+        9
+      ],
+      "vae": [
+        "RP3:vae",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode"
+    }
+  },
+  "RP3:emptylat": {
+    "inputs": {
+      "width": [
+        "RP3:size",
+        0
+      ],
+      "height": [
+        "RP3:size",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyFlux2LatentImage",
+    "_meta": {
+      "title": "Empty Flux2 Latent"
+    }
+  },
+  "RP3:sched": {
+    "inputs": {
+      "steps": [
+        "RP3:bridge_in",
+        18
+      ],
+      "width": [
+        "RP3:size",
+        0
+      ],
+      "height": [
+        "RP3:size",
+        1
+      ]
+    },
+    "class_type": "Flux2Scheduler",
+    "_meta": {
+      "title": "Flux2 Scheduler"
+    }
+  },
+  "ROOM_3D:bridge_lora_2": {
+    "inputs": {
+      "strength_model": [
+        "RP3:bridge_in",
+        6
+      ],
+      "model": [
+        "ROOM_3D:bridge_lora_1",
+        0
+      ],
+      "lora_name": [
+        "RP3:bridge_in",
+        5
+      ]
+    },
+    "class_type": "RMSOptionalLoraLoaderModelOnly",
+    "_meta": {
+      "title": "Optional LoRA (Multinode)"
+    }
+  },
+  "RP3:neg": {
+    "inputs": {
+      "conditioning": [
+        "RP3:pos",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "ConditioningZeroOut (Negative)"
+    }
+  },
+  "RP3:rlp": {
+    "inputs": {
+      "conditioning": [
+        "RP3:pos",
+        0
+      ],
+      "latent": [
+        "RP3:ve",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "ReferenceLatent Positive"
+    }
+  },
+  "ROOM_3D:bridge_lora_3": {
+    "inputs": {
+      "strength_model": [
+        "RP3:bridge_in",
+        8
+      ],
+      "model": [
+        "ROOM_3D:bridge_lora_2",
+        0
+      ],
+      "lora_name": [
+        "RP3:bridge_in",
+        7
+      ]
+    },
+    "class_type": "RMSOptionalLoraLoaderModelOnly",
+    "_meta": {
+      "title": "Optional LoRA (Multinode)"
+    }
+  },
+  "RP3:rln": {
+    "inputs": {
+      "conditioning": [
+        "RP3:neg",
+        0
+      ],
+      "latent": [
+        "RP3:ve",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "ReferenceLatent Negative"
+    }
+  },
+  "RP3:guider": {
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "ROOM_3D:bridge_lora_3",
+        0
+      ],
+      "positive": [
+        "RP3:rlp",
+        0
+      ],
+      "negative": [
+        "RP3:rln",
+        0
+      ]
+    },
+    "class_type": "CFGGuider",
+    "_meta": {
+      "title": "CFG Guider"
+    }
+  },
+  "RP3:ks": {
+    "inputs": {
+      "noise": [
+        "RP3:noise",
+        0
+      ],
+      "guider": [
+        "RP3:guider",
+        0
+      ],
+      "sampler": [
+        "RP3:sampler",
+        0
+      ],
+      "sigmas": [
+        "RP3:sched",
+        0
+      ],
+      "latent_image": [
+        "RP3:emptylat",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "Sampler Custom Advanced"
+    }
+  },
+  "RP3:dec": {
+    "inputs": {
+      "samples": [
+        "RP3:ks",
+        0
+      ],
+      "vae": [
+        "RP3:vae",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "RP3:bridge_out": {
+    "inputs": {
+      "filename_prefix": "Multinode/room_3d/room",
+      "images": [
+        "RP3:dec",
+        0
+      ],
+      "save_metadata": [
+        "RP3:bridge_in",
+        19
+      ]
+    },
+    "class_type": "RMSBridgeOutput",
+    "_meta": {
+      "title": "Room3D Bridge Output"
+    }
+  }
+}

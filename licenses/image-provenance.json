@@ -1,0 +1,690 @@
+{
+  "confirmed_on": "2026-09-21",
+  "basis": "Explicit maintainer confirmation in release preparation; includes images within screenshots",
+  "files": [
+    {
+      "id": 1,
+      "file": "web/multinode/info-assets/atelier.png",
+      "sha256": "51ec32e7e5ed16aa3def8bf2b165072f6d91d5d069065f5ba7a15ef24f9f9c17",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 2,
+      "file": "web/multinode/info-assets/cards-hi.png",
+      "sha256": "3b74c3f39b60495bf77daa16e94a29a30f6db18c3f940c64a71f96e38d9502c4",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14",
+      "update_note": "Refreshed for the current Info guide. Original preview-asset distribution basis retained."
+    },
+    {
+      "id": 3,
+      "file": "web/multinode/info-assets/cinema.png",
+      "sha256": "331cc6b791baf77f2864f89bb6e3e80ec393bf799ede1d4f2d85d4e7926249ed",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 4,
+      "file": "web/multinode/info-assets/custom-prompt-hi.png",
+      "sha256": "802dcbf747bf6557b8a33c212dcfa1c5ead553b890dbc4f12c053ccd20b9efb8",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14",
+      "update_note": "Refreshed for the current Info guide. Original preview-asset distribution basis retained."
+    },
+    {
+      "id": 5,
+      "file": "web/multinode/info-assets/editorial.png",
+      "sha256": "2d16d3924aa19c3dde8ddbe5de667fb2394e96acae1314345669ddc3a95a5c7f",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 6,
+      "file": "web/multinode/info-assets/gallery.png",
+      "sha256": "ae25098c72fe71178fb5430c956f7beaae5b384bac2a05593eac11dc8cee3dc3",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14",
+      "update_note": "Refreshed for the current Info guide. Original preview-asset distribution basis retained."
+    },
+    {
+      "id": 7,
+      "file": "web/multinode/info-assets/generate-hi.png",
+      "sha256": "41d45200851eac1dab6085572e011a1d888e0fa05549ca3638a433693224b643",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14",
+      "update_note": "Refreshed for the current Info guide. Original preview-asset distribution basis retained."
+    },
+    {
+      "id": 8,
+      "file": "web/multinode/info-assets/generations-compact.png",
+      "sha256": "72d45093967c2c9dbd057b5726262b9cbe165f419050aee6ab6e4a7c75e1bc99",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14",
+      "update_note": "Refreshed for the current Info guide. Original preview-asset distribution basis retained."
+    },
+    {
+      "id": 9,
+      "file": "web/multinode/info-assets/lens.png",
+      "sha256": "c45e06dc6b400cfa9f2cedf7ebbbb61505d93b52edfb9351d07d77745f2f9ed5",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 10,
+      "file": "web/multinode/info-assets/prompt-hi.png",
+      "sha256": "47053a4736ab3dfff54a21bba9c9831979d9f5c394f80d89cdc21ab0ef252cbd",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14",
+      "update_note": "Refreshed for the current Info guide. Original preview-asset distribution basis retained."
+    },
+    {
+      "id": 11,
+      "file": "web/multinode/info-assets/settings.png",
+      "sha256": "7f976edb8bddb4c22b454071f220a9966d89d12ac92b14009825a482b3f429c9",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21",
+      "updated_on": "2026-10-21",
+      "update_note": "Inventory refreshed after the local UI screenshot update documented on 2026-10-16. Original distribution basis retained."
+    },
+    {
+      "id": 12,
+      "file": "web/multinode/layout-previews/atelier.png",
+      "sha256": "33a610bb9621adf971b8f7758c2426111ca30659cc9fef1807b55412d55acad0",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 13,
+      "file": "web/multinode/layout-previews/cinema.png",
+      "sha256": "899c1a1d05a8cf43ade84330538a9aea213ead718cf5724b7ed7d457071791d7",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 14,
+      "file": "web/multinode/layout-previews/editorial.png",
+      "sha256": "d1a5b1bd2ac28d90a068cce1ff71196e556dbafed87adabb230290843615d623",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 15,
+      "file": "web/multinode/layout-previews/lens.png",
+      "sha256": "da60ec7cc225114673159c22793f8249eb7b7767cff531c6b69c0c79f24622a3",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 16,
+      "file": "web/multinode/layout-previews/prompt-room.png",
+      "sha256": "0142c8713ab9b5e86566df413eee086508a620ce3ff9fd4c8bba5182db83b054",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 17,
+      "file": "web/multinode/layout-previews/working-editorial.png",
+      "sha256": "5882a833efed1aa398a7432b5303f4a906e973e849ee696c1fe412199dc36968",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 18,
+      "file": "web/multinode/layout-previews/working-parity.png",
+      "sha256": "6d0003f69e1b36d025bb0fd90251e8a5355c3f9646106c9de40972cffa7b2321",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 19,
+      "file": "web/multinode/layout-previews/working-settings.png",
+      "sha256": "b27973be0b5abbabeef41da5233358cd458999c35787d5eca0d6a2930c127fb8",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 20,
+      "file": "web/multinode/preset_cards/i2i/anime.jpg",
+      "sha256": "99d0b6a18f837984e05adc591a10e8b763b18b90dbdccdedda4982e05c91695f",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 21,
+      "file": "web/multinode/preset_cards/i2i/grid_2x2.jpg",
+      "sha256": "daa2b90b7df2609862bb4d93a5eb49200167340abb8202297810ef80fb6a065c",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 22,
+      "file": "web/multinode/preset_cards/i2i/place_character.jpg",
+      "sha256": "68af5565747241c48f9022cf08976fe1c51fe6fc727da73ab8132bbcdd62a407",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 23,
+      "file": "web/multinode/preset_cards/i2i/relight_day.jpg",
+      "sha256": "2df4a2b1d0d3e467f28b49b6eb53bffa88f6e2717add9054e22bf3545d70d905",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 24,
+      "file": "web/multinode/preset_cards/i2i/relight_night.jpg",
+      "sha256": "6218d55e327ed994b7c12ecc891c3cb2dbc3a80fafce6c3a1a7fba1e6792adb6",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 25,
+      "file": "web/multinode/preset_cards/i2i/remove_character.jpg",
+      "sha256": "09c7b2200994c8b0ccd1084b1fefdb187e8677de5915f341d3df76c34145c34e",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 26,
+      "file": "web/multinode/preset_cards/i2i/replace_clothes.jpg",
+      "sha256": "cff84b4ba8b498960e678b97309160aab6d68129c47480a9799e975313c6d82f",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 27,
+      "file": "web/multinode/preset_cards/i2i/Show front.jpg",
+      "sha256": "b836a955c84293761161f58f0d318efaf994773992e79713af08f926fe42c262",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 28,
+      "file": "web/multinode/preset_cards/i2i/Sketch.jpg",
+      "sha256": "7457c5360573f8ab7600aa1e50e1bf21667ba7df26c9dbec40c65ecd358ae4bb",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 29,
+      "file": "web/multinode/preset_cards/i2i/stylization.jpg",
+      "sha256": "7887f160ca80a48cac2d5e07c280383fcfd27c10bfd434b76e6c1240fe1cfacf",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 30,
+      "file": "web/multinode/preset_cards/i2i/transform_real.jpg",
+      "sha256": "3e2709dd62f8a08153c7e666c0fa5532a6db1d60437a001b7fd3c3a401fa73c1",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 31,
+      "file": "web/multinode/preset_cards/i2i/turn_above.jpg",
+      "sha256": "10d29061b549301bb64717d160e248ab36e9b21aff8ebe3c48a506dc9f3dd6ca",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 32,
+      "file": "web/multinode/preset_cards/i2i/turn_right.jpg",
+      "sha256": "42c99566dd37ea8f962518ba603dde5603d91e11ca96f5dd1fb9a9d54e53017e",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 33,
+      "file": "web/multinode/preset_cards/i2i/white_background.jpg",
+      "sha256": "2a372a4ac738bc8d8ea9f0a1cfc778d6405bf485fe4cbcbddbce46ae03b45ee4",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 34,
+      "file": "web/multinode/preset_cards/inpaint/add.jpg",
+      "sha256": "be4bb60398b8bcce6378e69e24eb62ccdd0c1ea16253dad67c81a323245fb9ee",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 35,
+      "file": "web/multinode/preset_cards/inpaint/fill.jpg",
+      "sha256": "16bb02aba4c9a249d03e0676c35d80e9997616f10c9cd988e304c928b94aad5c",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 36,
+      "file": "web/multinode/preset_cards/inpaint/remove.jpg",
+      "sha256": "20d08e31715fb0d5c0a10132990fdbaa36effadd6d272dbb1b09c5fd962396a6",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 37,
+      "file": "web/multinode/preset_cards/inpaint/replace.jpg",
+      "sha256": "84a0d9945999ebddc1ba57e94fde743d2d33fcda1fa961af7cf8d9b0e681ac0e",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 38,
+      "file": "web/multinode/preset_cards/t2i/close-up.jpg",
+      "sha256": "e5916ded0038536b3be4229db4179bfe466b6c2e78b8e789143704944745719d",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 39,
+      "file": "web/multinode/preset_cards/t2i/minimalist interior.jpg",
+      "sha256": "ee1e3267014c7fb6465df3f85e1f6a7caf81e78336886595147d2ae6ce38e583",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 40,
+      "file": "web/multinode/preset_cards/t2i/photo.jpg",
+      "sha256": "1e444553816c3c6f91524ebe9cd3c9a85916e66bdb5329784e39e1582b9d9b75",
+      "provenance": "Maintainer confirms all included images are RMS/user-created and authorizes public distribution, 2026-09-21"
+    },
+    {
+      "id": 41,
+      "file": "web/multinode/info-assets/compose-edit.png",
+      "sha256": "f646576fb043cbc96abcf0f175c841d424e9cedd540c0c971bd5d588274ed4ee",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-28",
+      "update_note": "Refreshed local UI screenshot. Previews still use the existing inventoried RMS assets prompt-room.png and/or t2i/photo.jpg; original distribution basis retained."
+    },
+    {
+      "id": 42,
+      "file": "web/multinode/info-assets/node-settings.png",
+      "sha256": "18e4dabe53ea8f71ab4c3c6ee816d27f56245cea49c14032460768f1ea5ea8c6",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14",
+      "update_note": "Refreshed for the current Info guide. Original preview-asset distribution basis retained."
+    },
+    {
+      "id": 43,
+      "file": "web/multinode/info-assets/room-edit.png",
+      "sha256": "8499d95659ae09f9c50d668122b7d72b0ae895826aeb4fa4a19a99447377f8ce",
+      "provenance": "Local Multinode UI screenshot using existing RMS/user-created preview assets covered by this inventory.",
+      "updated_on": "2026-10-21",
+      "update_note": "Inventory refreshed after the local UI screenshot update documented on 2026-10-16. Original distribution basis retained."
+    },
+    {
+      "id": 44,
+      "file": "web/multinode/info-assets/workspace.png",
+      "sha256": "63cff8bffb1139d39f5a056db3467ac0552948f616c45db5221e7a5a3c50deb0",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-28",
+      "update_note": "Refreshed local UI screenshot. Previews still use the existing inventoried RMS assets prompt-room.png and/or t2i/photo.jpg; original distribution basis retained."
+    },
+    {
+      "id": 45,
+      "file": "web/multinode/layout-previews/001.png",
+      "sha256": "0b73263e571db6d9f806a2fefac4c2a8e55ae988d70620cd6d4a5cf27752acdd",
+      "provenance": "Local Multinode UI screenshot using existing RMS/user-created preview assets covered by this inventory."
+    },
+    {
+      "id": 46,
+      "file": "web/multinode/info-assets/control-editor-map.png",
+      "sha256": "646ac2129aae9b6e1cbb59539ac76f5ca147b722883f464fbf238406c4a993fe",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-28",
+      "update_note": "Refreshed local UI screenshot. Previews still use the existing inventoried RMS assets prompt-room.png and/or t2i/photo.jpg; original distribution basis retained."
+    },
+    {
+      "id": 47,
+      "file": "web/multinode/info-assets/faceswap-overview.png",
+      "sha256": "df3018349c37302faf8a91393916200414c5e89a193e0a446002d7df1cf3ed9a",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-28",
+      "update_note": "Refreshed local UI screenshot. Previews still use the existing inventoried RMS assets prompt-room.png and/or t2i/photo.jpg; original distribution basis retained."
+    },
+    {
+      "id": 48,
+      "file": "web/multinode/info-assets/inpaint-overview.png",
+      "sha256": "11445fec88ee0faba6da86ff8584775cf7ae98d9a22c33bf5f7e040889c2b330",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-28",
+      "update_note": "Refreshed local UI screenshot. Previews still use the existing inventoried RMS assets prompt-room.png and/or t2i/photo.jpg; original distribution basis retained."
+    },
+    {
+      "id": 49,
+      "file": "web/multinode/info-assets/paint-edit.png",
+      "sha256": "dd712cee9f635900f2987a8ef26e5a550bb57386427e12a55da9554cee95c558",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-28",
+      "update_note": "Refreshed local UI screenshot. Previews still use the existing inventoried RMS assets prompt-room.png and/or t2i/photo.jpg; original distribution basis retained."
+    },
+    {
+      "id": 50,
+      "file": "web/multinode/info-assets/room_3d-edit.png",
+      "sha256": "c80ca21a2d05e6e10eb916d8edefa67f982953489903b787572e6e6669893e06",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-28",
+      "update_note": "Refreshed local UI screenshot. Previews still use the existing inventoried RMS assets prompt-room.png and/or t2i/photo.jpg; original distribution basis retained."
+    },
+    {
+      "id": 51,
+      "file": "web/multinode/info-assets/setting-aspect.png",
+      "sha256": "09b1b8e1cef5227916b8dbe467c95c660768f710cfc141d657edc6233f5dca1c",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 52,
+      "file": "web/multinode/info-assets/setting-backup.png",
+      "sha256": "19a8dc7acf3f328825812d6e68de06ad6448c56a03060ec3ca3ed4033799b4cc",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 53,
+      "file": "web/multinode/info-assets/setting-batch.png",
+      "sha256": "83029556a0b0518c780adbbac89262e7542ba2ae839b3a1eb1392aaa9219b6e8",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 54,
+      "file": "web/multinode/info-assets/setting-blend.png",
+      "sha256": "9268ca2cc2fb0a46c55b6852c1e0316da4e8e41c0704ef0d9f962cb0e94f2797",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 55,
+      "file": "web/multinode/info-assets/setting-compose-inputs.png",
+      "sha256": "3b38649e23284275304aae8d7958f3f13b1b429fbef6a10780a9937f64d478cf",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 56,
+      "file": "web/multinode/info-assets/setting-context.png",
+      "sha256": "c83033c1dcafb3e31be712630770ca23165dd18d79699a30cdccd5a9719284c1",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 57,
+      "file": "web/multinode/info-assets/setting-control-inputs.png",
+      "sha256": "65aab20051b4aff068e9d3a1272ddfa239d2f0a031e9ec3c40f8df89569e8188",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 58,
+      "file": "web/multinode/info-assets/setting-control-mode.png",
+      "sha256": "862ac1e5bea85e6ad9ec2860c40fad589518932d445df6adf1d334c5ceb7e10e",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 59,
+      "file": "web/multinode/info-assets/setting-dependencies.png",
+      "sha256": "386b9aede4867a0118570a8b22f73c6c6223bd198a38921cc77664aaad2cf8a6",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 60,
+      "file": "web/multinode/info-assets/setting-dimensions.png",
+      "sha256": "a9225ac792b9458297c900e89d31074a3deced8ff9989be6b0e8cc015b752ad5",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 61,
+      "file": "web/multinode/info-assets/setting-download.png",
+      "sha256": "eca2ea93d7e74e601faa3dcc8ecb88faefb3a0625c2fd4b05272cb57251f9e53",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 62,
+      "file": "web/multinode/info-assets/setting-expand.png",
+      "sha256": "018dd9b21d59afc6aa4b74c96a55b3e84bea1579e3b1437971789dc5a95b775e",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 63,
+      "file": "web/multinode/info-assets/setting-feather.png",
+      "sha256": "6c86b107c37795d446b58fe286ba0621a7f0c90728b723ff6fe03a97171690b4",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 64,
+      "file": "web/multinode/info-assets/setting-folder.png",
+      "sha256": "9d94ce53fa42e3220a4502019add09ca3fa6f9d2277fec48f599c0f44f7806ff",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 65,
+      "file": "web/multinode/info-assets/setting-input-size.png",
+      "sha256": "c3145783cb2b866fcb992de9b6e141d1e30569099b9db608e284a730c6833780",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 66,
+      "file": "web/multinode/info-assets/setting-inputs.png",
+      "sha256": "ed77615cd232369cf50f24aabe7b14cda3d694de5ba6c2716c95d48d3501883f",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 67,
+      "file": "web/multinode/info-assets/setting-keep-name.png",
+      "sha256": "71f793f8ad6a55f8e2057ebbd0d69319bada9af013a36d0d79991ed346f2326d",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 68,
+      "file": "web/multinode/info-assets/setting-language.png",
+      "sha256": "fb1726c87a3e72cc919dbf23f3d39a50565c96f1d2d4c6664ad6a1101e70342a",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 69,
+      "file": "web/multinode/info-assets/setting-launcher.png",
+      "sha256": "9bc1806acad3563cbc45e103f505809b5b7fda870ceb5df488a79d096c7a1da2",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 70,
+      "file": "web/multinode/info-assets/setting-lora-actions.png",
+      "sha256": "f2363fdd9147482897ce2b21a532b77bf758f2af3acda5507f2f7b454a1d20fb",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 71,
+      "file": "web/multinode/info-assets/setting-lora.png",
+      "sha256": "bce07fbe67228a16e5ff65c9c677ea5fa9640c9a038aa0ddc9e6ff8ff881a53e",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 72,
+      "file": "web/multinode/info-assets/setting-low-vram.png",
+      "sha256": "cf19e985d426882b09e199b754f18c6bfad8db03e01c19aeb85cb76dbe1ef1fb",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 73,
+      "file": "web/multinode/info-assets/setting-metadata.png",
+      "sha256": "7bae7b3aaff301d596ba8053074f0926d1bbca62885926f90698fbbc070cd3e0",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 74,
+      "file": "web/multinode/info-assets/setting-model-clip.png",
+      "sha256": "2b00ac3266d1519485dc9cb700f2c4b6c3f79be4759503179e00092bb81d849c",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 75,
+      "file": "web/multinode/info-assets/setting-model-depth-engine.png",
+      "sha256": "f1551712955581c92844e2ef53f5642d0583fcc0b4aa43efd1be968553581c1d",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 76,
+      "file": "web/multinode/info-assets/setting-model-depth-model.png",
+      "sha256": "81588c7fe1f8e8a652928201b67cb091b725a6c5dd0afdb71c4c67722dba8eef",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 77,
+      "file": "web/multinode/info-assets/setting-model-detailed-face-detector.png",
+      "sha256": "a02d27483d1ea877f9da56688db38055c4c988d392d76fb99534e225edbe8c2d",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 78,
+      "file": "web/multinode/info-assets/setting-model-detect-model.png",
+      "sha256": "dbdefcdb7d150b23013dc26dcc3a0b8ff1a55a3e8e6a1f9762cddca5f548b1e9",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 79,
+      "file": "web/multinode/info-assets/setting-model-diffusion-model.png",
+      "sha256": "5c9303050aa5746a19ea300b6a1eedf738e2e38d68a169ed546671885e448e64",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 80,
+      "file": "web/multinode/info-assets/setting-model-dit-model.png",
+      "sha256": "502b374f1bcfcbb7ed810af9cdcf14391753a9a7ec3ce4dd71b4aeb9744b50e3",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 81,
+      "file": "web/multinode/info-assets/setting-model-face-bbox-detector.png",
+      "sha256": "a6171ba9927834340860644be147abf2dfe1f2e957ed23421f0ccb39bb43b3c3",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 82,
+      "file": "web/multinode/info-assets/setting-model-pose-estimator.png",
+      "sha256": "e3d02f48aa5ecb67d252030a492232ea484a536c293e2a6a62af90a3f76aa6ab",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 83,
+      "file": "web/multinode/info-assets/setting-model-rmbg-model.png",
+      "sha256": "97a1acf0467364571345af01c1590536af6d3f2cbc85864fa485e3bcf4a0a255",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 84,
+      "file": "web/multinode/info-assets/setting-model-vae.png",
+      "sha256": "5ace8d5c114d01717b2357b4f73ece3f28a68df8af821ef522d142229b89e47e",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 85,
+      "file": "web/multinode/info-assets/setting-open-edit.png",
+      "sha256": "a70111ef511a551c68e2d4875a3fa176dd8b41a7e84d41c3eb6c51601a1df5bf",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 86,
+      "file": "web/multinode/info-assets/setting-output.png",
+      "sha256": "508890f2addd06b0d492f49547446c252314ea7b0a2f363c750ac232dcb14f43",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 87,
+      "file": "web/multinode/info-assets/setting-position.png",
+      "sha256": "759c13d6e1bd9ae959428b2ccd58591c5f1072b69d3b4ee4355af065659b76af",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 88,
+      "file": "web/multinode/info-assets/setting-project-actions.png",
+      "sha256": "0407e104e124c4d31bb2b9b4e67082c8751b7d535d9856b2cc921b17c9f92ca2",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 89,
+      "file": "web/multinode/info-assets/setting-project.png",
+      "sha256": "240736d8b6d2386143fc7961b7dd6dd870a06dcde77464ff667f4331b6a9c9be",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 90,
+      "file": "web/multinode/info-assets/setting-restart.png",
+      "sha256": "bb0dd87ec68e46246573383662bf1a436bb90985806901f32c2b4da57bb58851",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 91,
+      "file": "web/multinode/info-assets/setting-sampler.png",
+      "sha256": "2931c825406d493335608d62b16a4330f6d2b2a3658c01a8caf3b172383d59bb",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 92,
+      "file": "web/multinode/info-assets/setting-seed.png",
+      "sha256": "b4b3fb173f6daca6cc49cfed7d10f6b43ac44802d92d8fc8bd85543198ec1ed7",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 93,
+      "file": "web/multinode/info-assets/setting-snap.png",
+      "sha256": "f79a47e6d830dac82967b57fbc6b2e234949e054b2c39168aa17b12e35f05859",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 94,
+      "file": "web/multinode/info-assets/setting-source-folder.png",
+      "sha256": "c73b9058eaa7fae5e5fe08d7fcc8da416a6f3f398024ad9e0478ea99cb09e04d",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 95,
+      "file": "web/multinode/info-assets/setting-steps.png",
+      "sha256": "3e19481275f653078027f59430601df4ce99d6c7e89058d197d4c1d35e735619",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 96,
+      "file": "web/multinode/info-assets/setting-upscale-output.png",
+      "sha256": "7f5f56e8e254bd22a36698c9f3ee4b7362f72ec613412d387d8c22834792fb64",
+      "provenance": "Local Multinode UI screenshot; any image previews use existing RMS/user-created assets covered by this inventory: layout-previews/prompt-room.png and preset_cards/t2i/photo.jpg.",
+      "updated_on": "2026-11-14"
+    },
+    {
+      "id": 97,
+      "file": "web/multinode/info-assets/outpaint-overview.png",
+      "sha256": "9550559d4f52ac954f5406e695d372f14c52e8b76bda4bff3daa9f250507f30b",
+      "provenance": "Local Multinode UI screenshot; preview uses the existing RMS/user-created layout-previews/prompt-room.png asset covered by this inventory.",
+      "updated_on": "2026-11-28",
+      "update_note": "Refreshed local UI screenshot. Previews still use the existing inventoried RMS assets prompt-room.png and/or t2i/photo.jpg; original distribution basis retained."
+    },
+    {
+      "id": 98,
+      "file": "web/multinode/info-assets/upscale-overview.png",
+      "sha256": "51c6a07bbd72a7182adc367e8fc60197cd84334b1f58e3834da37a8815632e06",
+      "provenance": "Local Multinode UI screenshot; preview uses the existing RMS/user-created layout-previews/prompt-room.png asset covered by this inventory.",
+      "updated_on": "2026-11-28",
+      "update_note": "Refreshed local UI screenshot. Previews still use the existing inventoried RMS assets prompt-room.png and/or t2i/photo.jpg; original distribution basis retained."
+    },
+    {
+      "id": 99,
+      "file": "web/multinode/info-assets/control-depth-map.png",
+      "sha256": "288c8f70b8777860bd5e7bb42a0f19c948013766328f9a4dc90af921c2062dad",
+      "provenance": "Local Multinode UI screenshot; preview uses web/multinode/preset_cards/t2i/photo.jpg, already covered by this inventory.",
+      "updated_on": "2026-11-28"
+    },
+    {
+      "id": 100,
+      "file": "web/multinode/info-assets/room-projects.png",
+      "sha256": "0637f933eae68fea6246e0883007c00867cdb26884dbbaa8555edddeff1489cd",
+      "provenance": "Local Multinode UI screenshot of a procedural Room 3D scene created for the guide; no external image input.",
+      "updated_on": "2026-11-28"
+    }
+  ]
+}

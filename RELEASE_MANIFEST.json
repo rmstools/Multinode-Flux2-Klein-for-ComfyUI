@@ -1,0 +1,2029 @@
+{
+  "format": "rms-multinode-release-v1",
+  "files": [
+    {
+      "path": "__init__.py",
+      "bytes": 39627,
+      "sha256": "a292be5e10b0db21ca19d6b4d66f92d3c9beee672c12b72d2afbd4e85f6957e3"
+    },
+    {
+      "path": "bridge_nodes.py",
+      "bytes": 22705,
+      "sha256": "f5a5bf7f94502a6093dc28edfe8ffad45488e857dff9d7d33e422321e7c93f9a"
+    },
+    {
+      "path": "browser_branding.py",
+      "bytes": 2182,
+      "sha256": "da5dfbd130377c3ac1f61054ccad5f68418f922ad59a29aff3e3bf421e0b6e18"
+    },
+    {
+      "path": "browser_images.py",
+      "bytes": 4972,
+      "sha256": "9539183d8c6f90bbf8ec25ecad93780e298dbc84290a1665232be3f4cdf48768"
+    },
+    {
+      "path": "COPYRIGHT",
+      "bytes": 1021,
+      "sha256": "06b66d63668ef2e43a61a025877d172fa9fa124581183c129687e7ee35a40cda"
+    },
+    {
+      "path": "dependencies.py",
+      "bytes": 36481,
+      "sha256": "8da58c38a42c3ba279799e37b5f7eaef344bbc5b168ca2afa9ff7f0470d0aa59"
+    },
+    {
+      "path": "Install_Dependencies.bat",
+      "bytes": 2675,
+      "sha256": "38554d01b1a8d51c18fa2de3d1f58b83abb6dbda371cbdbb5d84cfc826f0fc75"
+    },
+    {
+      "path": "internal_nodes/__init__.py",
+      "bytes": 2194,
+      "sha256": "0777ef1e5c27ef3f7478a1b6d86f43efc16ba1aeb01113b44ec6ba98bbc554b2"
+    },
+    {
+      "path": "internal_nodes/_scene.py",
+      "bytes": 2610,
+      "sha256": "ed2bed55906a4ff13fa4d01a87c2c6d5500bcb0b4066beab588c0bdda0a782e2"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/Allura-OFL.txt",
+      "bytes": 4478,
+      "sha256": "c8cb4c94a558b6cb82ac5dc981a73a0b8aee35a5c52c8a7832fc0280c289ad49"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/Allura-Regular.ttf",
+      "bytes": 246632,
+      "sha256": "9c142b2e515832c0dfc4ff8b8ea18f40314943bf937b72e2b23c4661bac14cc6"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/Audiowide-OFL.txt",
+      "bytes": 4430,
+      "sha256": "4fe01b13ffb41faa8f030d84843a95dab32792dfeeca7c072abbfd3f4d6896ad"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/Audiowide-Regular.ttf",
+      "bytes": 69916,
+      "sha256": "c7c0f2b0f6fad8c623e31772ce79f94a4edb9321ffce9fce978ea892d20ae730"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/Comfortaa-OFL.txt",
+      "bytes": 4519,
+      "sha256": "bc85bae0b512b799bbfb2b916e4d0a34cfd963d09778cd783e248b479e67760a"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/Comfortaa.ttf",
+      "bytes": 201756,
+      "sha256": "0fc3f45dc48b614db9c39181502544b37217ecbf8bee2fb35886992bc96c5bd3"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/Lobster-OFL.txt",
+      "bytes": 4430,
+      "sha256": "88aece7d90f2bb7049719f11619a560af22af3451af141f12aa4f46bb157a99b"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/Lobster-Regular.ttf",
+      "bytes": 406076,
+      "sha256": "d6568e697fd50cedc0be04d8aae4127fe95add607e7bff954ca88604be80c205"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/MarckScript-OFL.txt",
+      "bytes": 4420,
+      "sha256": "f22a2beea88d631a620b15683fd03e79f13ad3297ad97fa5e42283c0b1a3a038"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/MarckScript-Regular.ttf",
+      "bytes": 83664,
+      "sha256": "504de8cc6f919163bc9afb67b9bc208d258230c5e8d00cb82ec52474f9fafc3b"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/Michroma-OFL.txt",
+      "bytes": 4395,
+      "sha256": "33c39ce59a45bfb0dae3280e98bdb46be59d6d68efc62d4dc5fae90a26d2f393"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/Michroma-Regular.ttf",
+      "bytes": 64344,
+      "sha256": "b62301163788bc5b7f8fcac0b74b184e34e1827e577b499ecb724da065098f87"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/RubikMonoOne-OFL.txt",
+      "bytes": 4462,
+      "sha256": "43d530580461a574f6dfed9e15af6a74e95f7c04d9bfa1174a63ff036e8eee07"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/RubikMonoOne-Regular.ttf",
+      "bytes": 141088,
+      "sha256": "b22624b6a36e543e942106edfccd198c50b57b65b924bfe02a6f0a5699429e6b"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/RussoOne-OFL.txt",
+      "bytes": 4390,
+      "sha256": "3ac1301549523d9861fedca12871f24e575fbd26d520632fc00ba849b471d275"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/RussoOne-Regular.ttf",
+      "bytes": 39124,
+      "sha256": "bc0abcc660bd8b7ad3000ecb2898a27c58a29a50f7ec81652fa12e75148d09df"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/Unbounded-OFL.txt",
+      "bytes": 4392,
+      "sha256": "31e5d4e83955e7103c34570dd49b0570ef490800bd65b42923c0dd02445263b3"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/Unbounded.ttf",
+      "bytes": 778272,
+      "sha256": "323b511be380c8d474ef030686b71aedde501f8d9cd46da558b7c40454372c3f"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/YesevaOne-OFL.txt",
+      "bytes": 4405,
+      "sha256": "ab592d1abca19428b89d851706fa7815ec25139c6affb45d366577ca63fb91b7"
+    },
+    {
+      "path": "internal_nodes/assets/fonts/YesevaOne-Regular.ttf",
+      "bytes": 108016,
+      "sha256": "88362b33820f0011e163e67b1d570fecd442aa8c05eaac89d5162f9c40d9dac3"
+    },
+    {
+      "path": "internal_nodes/compositor.py",
+      "bytes": 62962,
+      "sha256": "df6db39b61308b89165a0ac22372af1dc557c132f6ddab7cc1c9cd4c0c169aa9"
+    },
+    {
+      "path": "internal_nodes/controlnet_editor.py",
+      "bytes": 16210,
+      "sha256": "78e57b73801bde5d77d56279e962252f3f70ed6936645e322361e9b0723dc2ee"
+    },
+    {
+      "path": "internal_nodes/controlnet_editor_routes.py",
+      "bytes": 19557,
+      "sha256": "37d91d041f7540b21072b6f21993da132fbf33a1c95d81fff97c51ca0879398f"
+    },
+    {
+      "path": "internal_nodes/editor_queue.py",
+      "bytes": 1666,
+      "sha256": "5ce6ad310c41744ac786a4a9e3c8483109f5a0a09392ca45850b3807750b6ecd"
+    },
+    {
+      "path": "internal_nodes/face_mask.py",
+      "bytes": 2934,
+      "sha256": "a185099b187a8ea4be400187ea49e63eeceadb040ee5d15c41bab832a637dd4d"
+    },
+    {
+      "path": "internal_nodes/face_parsing/__init__.py",
+      "bytes": 20642,
+      "sha256": "7aa78275cb11a939312e668536e8ea51ab708f88724eb3f5d3ca05a5720e5512"
+    },
+    {
+      "path": "internal_nodes/face_parsing/face_detector.py",
+      "bytes": 6781,
+      "sha256": "aa15590e9ac43aa9ca092b271c0a58eae129d7829b79d16a99e1d8bdd72da8ce"
+    },
+    {
+      "path": "internal_nodes/face_parsing/vendor/__init__.py",
+      "bytes": 58,
+      "sha256": "1111f45301eb22c6f81812fc3c0a57b233ed04582ae70fc5291ca828ad592ccb"
+    },
+    {
+      "path": "internal_nodes/face_parsing/vendor/network/__init__.py",
+      "bytes": 265,
+      "sha256": "92e1d26b533dd62accd8bed519339dbc11b400e400fb221a446ad5a4b1bb0cd0"
+    },
+    {
+      "path": "internal_nodes/face_parsing/vendor/network/models/__init__.py",
+      "bytes": 42,
+      "sha256": "7d0eb79886ce267406f1ac9773411eb64c8cb3e87229d807e0977694640a7d92"
+    },
+    {
+      "path": "internal_nodes/face_parsing/vendor/network/models/segface_celeb.py",
+      "bytes": 14775,
+      "sha256": "342a6128377f29d6dad229d0907f6181a995f91c7d3b8a3c2e53a5f630ae1922"
+    },
+    {
+      "path": "internal_nodes/face_parsing/vendor/network/models/segface_helen.py",
+      "bytes": 14872,
+      "sha256": "876a38da54ab2d00bf62abcc867b7ea3a638287c9515955637baf3e0f4d489d4"
+    },
+    {
+      "path": "internal_nodes/face_parsing/vendor/network/models/segface_lapa.py",
+      "bytes": 15337,
+      "sha256": "dd8258b2022e230011986d456bfb1e6cbeea93d92c33b81a1fa88cfd5961d0e9"
+    },
+    {
+      "path": "internal_nodes/face_parsing/vendor/network/models/transformer.py",
+      "bytes": 9663,
+      "sha256": "494bf6d6b4bc679840bba2a7fefdbaee65416d63dcde62fa66651879abb269b0"
+    },
+    {
+      "path": "internal_nodes/face_parsing/vendor/network/models/utils_models.py",
+      "bytes": 9499,
+      "sha256": "75cec89d550d6241e79170c78cc54a091cdf4e0132b752a8fbeda7ca9292f27f"
+    },
+    {
+      "path": "internal_nodes/gguf_loaders.py",
+      "bytes": 4259,
+      "sha256": "9848fe7a2c08e9788e1daf62b02087e4de9295ef967bcbd6983630060f7fc04e"
+    },
+    {
+      "path": "internal_nodes/gguf_runtime/__init__.py",
+      "bytes": 75,
+      "sha256": "80b1e0a812f97e0961be39169f7f1a4b645ff0e3074eb6e59ab9fea5663aae9c"
+    },
+    {
+      "path": "internal_nodes/gguf_runtime/dequant.py",
+      "bytes": 12338,
+      "sha256": "215369438d96c372c09eb8701eec3c3b0348084c96dd3ea83872601ebed42017"
+    },
+    {
+      "path": "internal_nodes/gguf_runtime/loader.py",
+      "bytes": 5716,
+      "sha256": "f5871270c8c7943969c930471189ac214e1193706811cb1b3c718afd55aaf99c"
+    },
+    {
+      "path": "internal_nodes/gguf_runtime/ops.py",
+      "bytes": 10240,
+      "sha256": "8e3879fb06001670e361472651f8d85593c430c4fb4fef2ccc98f0e1df98645f"
+    },
+    {
+      "path": "internal_nodes/gguf_runtime/patcher.py",
+      "bytes": 4923,
+      "sha256": "be701ff7d12b80999d357b9b992b0a7432bb844a6633024a0f0f38542014e827"
+    },
+    {
+      "path": "internal_nodes/inpaint_crop_compose.py",
+      "bytes": 18454,
+      "sha256": "f93419693eab59e4380b5370cf03ec822b55d933f085517be437f37bffba6035"
+    },
+    {
+      "path": "internal_nodes/inpaint_crop_stitch.py",
+      "bytes": 27369,
+      "sha256": "22a478e8128191219f2b1ea78a4166c6350f67d8c77f49dd98638e9e6469278c"
+    },
+    {
+      "path": "internal_nodes/pose_inference.py",
+      "bytes": 9980,
+      "sha256": "68536f28ffc3c5709d1bc03937ce40ef07d7bd7b35c4675f05f8895ac4a68316"
+    },
+    {
+      "path": "internal_nodes/room_planner_3d.py",
+      "bytes": 35012,
+      "sha256": "4b085103104fe7922471dbbe570bb206eb16ec4bf2708d9ebe7243a1103a1f98"
+    },
+    {
+      "path": "internal_nodes/system_stats.py",
+      "bytes": 3071,
+      "sha256": "3b723a8d9fc40de2c411270a952dc1714b3ec212d2a9a9d25527ddcde850be90"
+    },
+    {
+      "path": "internal_nodes/upscale_batch.py",
+      "bytes": 9242,
+      "sha256": "8da3f71127e14424bc1cbf5f379f2622dee54ef1fb87c8555898ab070a1289d2"
+    },
+    {
+      "path": "internal_nodes/upscale_folder_dialog.py",
+      "bytes": 4377,
+      "sha256": "8fa41d4c3363591372f0726fc830055a9513060de3229e13147598f8bb2a5809"
+    },
+    {
+      "path": "internal_nodes/upscale_output.py",
+      "bytes": 4347,
+      "sha256": "2d30bd97a024e4376358f6b997a63ab0bde6199114c1c465170d4fd4ce7066ed"
+    },
+    {
+      "path": "internal_nodes/user_assets.py",
+      "bytes": 1901,
+      "sha256": "ad768cd9adf2dda28e8aa731367885ec2b7bc2cae7d02996d4d811ae44ce1720"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 35823,
+      "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
+    },
+    {
+      "path": "licenses/bootstrap-icons-LICENSE.txt",
+      "bytes": 1093,
+      "sha256": "0fb3e11bd57e896c5a512afd64864d28a37de45d19835016c87ca1ad19ead969"
+    },
+    {
+      "path": "licenses/ComfyUI-GGUF-Apache-2.0.txt",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "licenses/ConvNeXt-MIT.txt",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "licenses/face-parsing-sources.json",
+      "bytes": 859,
+      "sha256": "a07fb193a56cb1a1347e2e2c36ac46a8195aa2823b233babaa8903df111a2835"
+    },
+    {
+      "path": "licenses/fluent-icons-LICENSE.txt",
+      "bytes": 1078,
+      "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f"
+    },
+    {
+      "path": "licenses/font-sources.json",
+      "bytes": 2189,
+      "sha256": "a82055c47abf292a9def8863d2f80251332dae4c11279dc1096ba795b90769c3"
+    },
+    {
+      "path": "licenses/gguf-sources.json",
+      "bytes": 1601,
+      "sha256": "51d9c29a8d4a685d6e2e06c8304b152b79ea15e23690a4bc8462abbf08a775ae"
+    },
+    {
+      "path": "licenses/iconpark-LICENSE.txt",
+      "bytes": 11352,
+      "sha256": "81268f00802b1a9cffae4df43f78c3a0809845e03fef3da68f26ad2e4c49681e"
+    },
+    {
+      "path": "licenses/image-provenance.json",
+      "bytes": 40116,
+      "sha256": "f5f2f0575da3ab905a883147623ae3d65628c008019e661d479ee223e3e87182"
+    },
+    {
+      "path": "licenses/material-symbols-LICENSE.txt",
+      "bytes": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    {
+      "path": "licenses/mdi-icons-LICENSE.txt",
+      "bytes": 1012,
+      "sha256": "f3bc8715bad84b26396bb42d2abd11f919cf58163be158eab79ecbaabf84cdf2"
+    },
+    {
+      "path": "licenses/OpenPose-Studio-MIT.txt",
+      "bytes": 1067,
+      "sha256": "355b8fef4e71e7f504e2599ce910bfdbf9edc9413ec3dd7be5b664bcc86e621b"
+    },
+    {
+      "path": "licenses/RMS-MIT.txt",
+      "bytes": 1060,
+      "sha256": "4ed97869ac11858321516663ec5705c8a9214e102f9a1b797b5856a4792ccdb2"
+    },
+    {
+      "path": "licenses/room-icon-sources.json",
+      "bytes": 6425,
+      "sha256": "b280bf0df7d44e5be5fdc129be84eff14a02226999a4e71d8991a37c10eb15c8"
+    },
+    {
+      "path": "licenses/SegFace-MIT.txt",
+      "bytes": 1071,
+      "sha256": "5878cf47e23b000cbb1b6c7a3b9538a012a5e24085bd2e7281e3fda211cafa7a"
+    },
+    {
+      "path": "licenses/Segment-Anything-Apache-2.0.txt",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "licenses/sources/README.md",
+      "bytes": 1006,
+      "sha256": "fa33a0f479c1b956e3551fd40a39085ba319567650007da3b795bf7e193f355d"
+    },
+    {
+      "path": "licenses/sources/three-0.170.0.tgz",
+      "bytes": 7156850,
+      "sha256": "4a608a355dcaba72e0e5383cdc814303f5b6060b43c238cdf6932dceb699238d"
+    },
+    {
+      "path": "licenses/tabler-icons-LICENSE.txt",
+      "bytes": 1073,
+      "sha256": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
+    },
+    {
+      "path": "licenses/tabler-room-icons-LICENSE.txt",
+      "bytes": 1073,
+      "sha256": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
+    },
+    {
+      "path": "licenses/three-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+    },
+    {
+      "path": "model_dependencies.json",
+      "bytes": 11552,
+      "sha256": "3a3582982997503853765db9dcf41250c861844710266e1a85bbfca130ebdb0c"
+    },
+    {
+      "path": "MODEL_LICENSES.md",
+      "bytes": 3604,
+      "sha256": "27aadfebc932bac2f8e2e350ee29e8c729ae7d7d8da9692120d43793bc239e91"
+    },
+    {
+      "path": "README.md",
+      "bytes": 23652,
+      "sha256": "901890465b3374dee4709a4acb4b7d5c0f8dadc149d72f734bdfc13e0a177102"
+    },
+    {
+      "path": "registry.py",
+      "bytes": 39970,
+      "sha256": "85f0fdd84aa7f80b497e8577a21139ac0133b7b690a3b4472952f42912a08cbe"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 403,
+      "sha256": "2b127d965913b79391b5adbb2af018d4c3b9614861871cbf3953309935d2dc73"
+    },
+    {
+      "path": "rms_launch/__init__.py",
+      "bytes": 290,
+      "sha256": "2accd83a120d036b0bb4b00ed6f72d8ce4d6ff5ced8d0b3bcd35f472c2708be5"
+    },
+    {
+      "path": "rms_launch/client.css",
+      "bytes": 3050,
+      "sha256": "00e6a85eaa214afa221017a18028efbf43c38a023aa9633d46cf28f68dae9a67"
+    },
+    {
+      "path": "rms_launch/client.js",
+      "bytes": 12565,
+      "sha256": "9dbfad8bc5f026880a453fd75af96a84ff502175b66cc35843153bdc068787ad"
+    },
+    {
+      "path": "rms_launch/comfy_update/__init__.py",
+      "bytes": 138,
+      "sha256": "9e615f39ed4c612b0f766337fba1032cb213b957a7cf26b754265de724a8bc10"
+    },
+    {
+      "path": "rms_launch/comfy_update/update_git.py",
+      "bytes": 14741,
+      "sha256": "6a848342b1fd1c8ce0b9c3097195dd9de41bf6d387e6f1b0a39d21dea84174eb"
+    },
+    {
+      "path": "rms_launch/comfy_update/update_native.py",
+      "bytes": 6812,
+      "sha256": "f4ac6c893fec8b12b36be847977f3c80aaa2413829d96e34cb02575dceccbe48"
+    },
+    {
+      "path": "rms_launch/comfy_update/update_packages.py",
+      "bytes": 8483,
+      "sha256": "4e72c1cef6a22dfb44289ccb441c231c6c976fe4e29e085354c9b5a0b2dea001"
+    },
+    {
+      "path": "rms_launch/comfy_update/update_progress.py",
+      "bytes": 2557,
+      "sha256": "01712ca8f007684b60ae0e1024287d9ac84ce920b16bb98fae3122521e2f5b17"
+    },
+    {
+      "path": "rms_launch/comfy_update/update_service.py",
+      "bytes": 21632,
+      "sha256": "90f5bfb33d427995c0a187032a859b802cbc697e95419f2d4e2d8d6ebd14c63c"
+    },
+    {
+      "path": "rms_launch/comfy_update/update_worker.py",
+      "bytes": 30204,
+      "sha256": "70ec4347010959b9d59283bb4d6417b4a6f6b3a48b68ec74a27bedd29466d7f3"
+    },
+    {
+      "path": "rms_launch/comfy_update/windows-git.cfg",
+      "bytes": 27,
+      "sha256": "423667f86d9819cc26ba5cbed72325badabad45a7937fb7618f3b555a3208ef0"
+    },
+    {
+      "path": "rms_launch/console_launcher.py",
+      "bytes": 5626,
+      "sha256": "42269a41c8b51db3a8b7a57845b113474f17fe2601fb845effa4970ef27f5179"
+    },
+    {
+      "path": "rms_launch/desktop_shortcuts.ps1",
+      "bytes": 6423,
+      "sha256": "c747abd1193dc0b5c3ed9a5fdc4d37ce6cffafc128f91ac90d220bdba7b11ce0"
+    },
+    {
+      "path": "rms_launch/desktop_shortcuts.py",
+      "bytes": 6939,
+      "sha256": "04d6c79e378b9e1512af1a67cf6b60da13c508c42267a5b0f378e543d0d15ca9"
+    },
+    {
+      "path": "rms_launch/icons/ComfyUI.ico",
+      "bytes": 270398,
+      "sha256": "dba75203de7caafffa2a732ba3fb02267274b60ac9b52abb6652aeca978f710d"
+    },
+    {
+      "path": "rms_launch/icons/Custom_nodes.ico",
+      "bytes": 270398,
+      "sha256": "03509ace9ee9cd23ca7e654c6b2c31952d597b7c69031e20ba66fa69ab182965"
+    },
+    {
+      "path": "rms_launch/icons/Models.ico",
+      "bytes": 270398,
+      "sha256": "1cf16c98567ae2008186166c11f21c64a048fd57d38b41a84d96b92797777e03"
+    },
+    {
+      "path": "rms_launch/icons/Output.ico",
+      "bytes": 270398,
+      "sha256": "ebba15bd1618f5dd76798254866de34782f644027c2fa6927da37253806ffb17"
+    },
+    {
+      "path": "rms_launch/launcher_settings.py",
+      "bytes": 10729,
+      "sha256": "2fd236500d9fc9b2aff7b27054cbfcfc2183d47962f373eb713ad526fb25851b"
+    },
+    {
+      "path": "rms_launch/recovery_client.js",
+      "bytes": 2948,
+      "sha256": "e2be6630f215a743f3c8637ab2dcf8cfb0928d40670c2e37d3bfe2f58abd5c2b"
+    },
+    {
+      "path": "rms_launch/recovery_service.py",
+      "bytes": 11570,
+      "sha256": "8fb0abe6489d69898efa62bb0abd0d7be0a4d8c6a1f887992808dfea579c3ddf"
+    },
+    {
+      "path": "rms_launch/service.py",
+      "bytes": 14502,
+      "sha256": "bb68029db2451973b3f1010dd0d48270fd8012cf1cab32e3c91801e1b551ec6a"
+    },
+    {
+      "path": "rms_update/__init__.py",
+      "bytes": 231,
+      "sha256": "6cdf0f4aeb1a2b84854a8eea6e03d8926ffa4cd4df45368229a3b532f568b169"
+    },
+    {
+      "path": "rms_update/build_release.py",
+      "bytes": 6857,
+      "sha256": "7a6451eb03ca34635c946c196160e369577f1b99a070de575aa043aa53b56e87"
+    },
+    {
+      "path": "rms_update/core.py",
+      "bytes": 22649,
+      "sha256": "ff91a1690b1ea302ef4978d7cd08791b382680303f93e2e41f62ebd4094b3342"
+    },
+    {
+      "path": "rms_update/credentials.py",
+      "bytes": 5195,
+      "sha256": "6c62fb88122df551a67c1732e392fda5f36c5af4c14bdc4000b41f3ee5a5d6eb"
+    },
+    {
+      "path": "rms_update/launch.py",
+      "bytes": 4891,
+      "sha256": "daaa0151c7eab6c2898aa9ad64117f641fa5959c6a4cbc1aa63961abc739da3e"
+    },
+    {
+      "path": "rms_update/packages.py",
+      "bytes": 11921,
+      "sha256": "1f6cb1671fab4e3140fb88fc178476c2b0387b59b43f12542e400e10a235ce57"
+    },
+    {
+      "path": "rms_update/progress.py",
+      "bytes": 2604,
+      "sha256": "26be6c0a9028aa5ba7ef88be149f28729f9e05a1cfe5873a2876502c2c6aaf49"
+    },
+    {
+      "path": "rms_update/service.py",
+      "bytes": 14965,
+      "sha256": "3d91f3f1e47f4a0b5d25d2982ce0ac7c82c2a30e2fa380ebb3dc3c86c14b1f65"
+    },
+    {
+      "path": "rms_update/worker.py",
+      "bytes": 17287,
+      "sha256": "bc3b4e3b018bd43c567bd0d84c1a455f0c984276a2165d44e2c58bfcd327b58e"
+    },
+    {
+      "path": "rms_update/workflows.py",
+      "bytes": 2725,
+      "sha256": "c0af84ae215f182fb89f3dbd2d42871b4e6809c22d1fe6175a914cbcb6d3d843"
+    },
+    {
+      "path": "startup_banner.py",
+      "bytes": 3972,
+      "sha256": "a67c5e5aef750bdeb90002f331da681b7daa1b70c4ef1f9883b30f408dc8d64d"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 8198,
+      "sha256": "7d2b603bbedf2405f25e4779d8eaff1d438c9e61cc975ba64f1dda8878ce1e54"
+    },
+    {
+      "path": "web/entry/bootstrap.js",
+      "bytes": 477,
+      "sha256": "86229acd7e71629a846e27f01edc44ad11912febda7279b30cb080aad45c4687"
+    },
+    {
+      "path": "web/multinode/brand/multinode-mark.svg",
+      "bytes": 597,
+      "sha256": "82eec8ddbff079a26c2f59c4ff94f1c51c189e46762c5780f7255e5806b1c944"
+    },
+    {
+      "path": "web/multinode/bridge_migration.js",
+      "bytes": 19216,
+      "sha256": "0ec28975a0ee174070f243c5b47d1e532ee0fae287d9c75dd64d240445cbf0a4"
+    },
+    {
+      "path": "web/multinode/browser_icon.js",
+      "bytes": 1463,
+      "sha256": "88cccd66d06d19114a84b78c43303aeee17a9475e80072982e34b9042ee53876"
+    },
+    {
+      "path": "web/multinode/browser_image.js",
+      "bytes": 2926,
+      "sha256": "0174ec0a9935df28f0cab30f7ef4da729a83fe62c0a52177a4b64bd32edb4839"
+    },
+    {
+      "path": "web/multinode/brush_cursor_motion.js",
+      "bytes": 2249,
+      "sha256": "f64972a6754818f6d6c3aee4ec384f411a592e938a450e17d583214f7bee59d2"
+    },
+    {
+      "path": "web/multinode/brush_cursor_surface.js",
+      "bytes": 4987,
+      "sha256": "2a26323163cef65195aa8af2f565a71d136a8e247accecb224c0dbb39e72a4b8"
+    },
+    {
+      "path": "web/multinode/brush_math.js",
+      "bytes": 7241,
+      "sha256": "cfd334ee80725b5a0ad3cbabe3eeb1478afe6a2a7e87d743f03945eda79c8511"
+    },
+    {
+      "path": "web/multinode/brush_raster.js",
+      "bytes": 13008,
+      "sha256": "0869153c7871108e0c601422dd953154a7dc9203001338c5947795387631683a"
+    },
+    {
+      "path": "web/multinode/canvas_resize.js",
+      "bytes": 4931,
+      "sha256": "c15d4cbbb67daf22a0dbaea7c4e4b6cc5e1b1c9b1f0f27ea048114b6910fe60d"
+    },
+    {
+      "path": "web/multinode/canvas_snap.js",
+      "bytes": 3083,
+      "sha256": "520f53116aae67a686b4723209ae0c755eec9471cd58e745c92bd690104d1b2f"
+    },
+    {
+      "path": "web/multinode/compose_drop.js",
+      "bytes": 2365,
+      "sha256": "1a60281855e5f52dbac3ea415d8973c4e56bb7bab62462b356424af36d0c46e7"
+    },
+    {
+      "path": "web/multinode/compose_edit_lora.js",
+      "bytes": 1486,
+      "sha256": "ee3875b22c582919c00dae9492c4d1c83035e4b7bdea1fdde1d41dec5ee07650"
+    },
+    {
+      "path": "web/multinode/compose_eyedropper_cursor.svg",
+      "bytes": 743,
+      "sha256": "ab7be42abd1bf2c62b1729a349e413d30f51bce78d6ce54c17d79ebaf690dcf7"
+    },
+    {
+      "path": "web/multinode/compose_slot.js",
+      "bytes": 672,
+      "sha256": "b049448fba55221e31f6089edb8ba911d6f350ba7a5aa6cfbb96336a551ba554"
+    },
+    {
+      "path": "web/multinode/compose_studio.css",
+      "bytes": 60659,
+      "sha256": "38a5b25d3525f7490aad177fc2eb27cb1def26c73d74dd8688a71ba8004c55ed"
+    },
+    {
+      "path": "web/multinode/compose_studio.js",
+      "bytes": 22978,
+      "sha256": "4c44eedf99dfb5ec43bd9c24ca247fb5d9bfe09374ae707bed61c27de504e080"
+    },
+    {
+      "path": "web/multinode/compositor_perspective.js",
+      "bytes": 6255,
+      "sha256": "4ba3ab3ec82198e145b0c9db0bf5016f0d689bcfec645b5b431d1b5120b6e74f"
+    },
+    {
+      "path": "web/multinode/compositor_preview_worker.js",
+      "bytes": 452,
+      "sha256": "12a2ddf96d55b2720b83050355280f9b536d26da98ebde336dc9d3d2631e7639"
+    },
+    {
+      "path": "web/multinode/controlnet_editor.js",
+      "bytes": 105614,
+      "sha256": "3102245837c9456f1bacd60ee5714188a650adcdace0dd408268745f9ad4f75b"
+    },
+    {
+      "path": "web/multinode/controlnet_prompt.js",
+      "bytes": 1256,
+      "sha256": "35b023042329a6ea1ae395f75675afd842edb7f26e7bf5e9cf065cdff4ecb896"
+    },
+    {
+      "path": "web/multinode/controlnet_studio.css",
+      "bytes": 8811,
+      "sha256": "451aa01792ff07925b9cb743e8ee92eabf92731ade0bdaa8fba88091fb23c94e"
+    },
+    {
+      "path": "web/multinode/covered_graph.js",
+      "bytes": 736,
+      "sha256": "aa07cfecc768870d617b29387e14c5396067bc35d6b3352c8a13c0ac494eaf9f"
+    },
+    {
+      "path": "web/multinode/dom.js",
+      "bytes": 302,
+      "sha256": "7f320e44cbf281ee12c1f04ccff4edf4b346609d2eb13ed0d5cf2d1f0bdc5229"
+    },
+    {
+      "path": "web/multinode/early_run_events.js",
+      "bytes": 699,
+      "sha256": "012148de64609588e86ba239a958ba4ea9b48633daecbf3d26c3d281df4597fa"
+    },
+    {
+      "path": "web/multinode/editor_history_shortcut.js",
+      "bytes": 837,
+      "sha256": "69f93594f848668b42ac44e6937b346ac4803aced78fd5e330781156ed5252ce"
+    },
+    {
+      "path": "web/multinode/editor_lifecycle.js",
+      "bytes": 2931,
+      "sha256": "40af28dddeae6d86919f1d39ddae7874db6b46a53d0d9bdfaa72020c0008c27e"
+    },
+    {
+      "path": "web/multinode/error_notice.js",
+      "bytes": 8062,
+      "sha256": "84a0e955df8003ec347267d573db02970f3a525d97d581873a69837773ea2ea8"
+    },
+    {
+      "path": "web/multinode/face_mask_filter.js",
+      "bytes": 3993,
+      "sha256": "f08a5ded5f75929d18fc969bd98d6d803e0549e5afd605f2a4c1aacf15350914"
+    },
+    {
+      "path": "web/multinode/forge_layout.css",
+      "bytes": 53735,
+      "sha256": "7022700f4cb38826659f27c6c0963e4ebdc2b599d76ac1850b195b0e7c7626ba"
+    },
+    {
+      "path": "web/multinode/forge_layout.js",
+      "bytes": 24673,
+      "sha256": "9c71028a5801f1770e6ea094d80bc24e90968e36758c2929d9b158b443bb1fcf"
+    },
+    {
+      "path": "web/multinode/forge_themes.js",
+      "bytes": 1337,
+      "sha256": "e460b5e84bee799423259c39f4f2a9d3039b5bce5eb99cd16764fdb86c21fd1e"
+    },
+    {
+      "path": "web/multinode/gallery_masonry.js",
+      "bytes": 1744,
+      "sha256": "48833ba6562f77e415a014d59b8949b58966ddb8b2a84f8510a6c27047706d1e"
+    },
+    {
+      "path": "web/multinode/gallery_thumbnail_cache.js",
+      "bytes": 2160,
+      "sha256": "74a8a895a6d9b77f6d725e946d48f8b9e393500dbc97a27d671dab6098d0def8"
+    },
+    {
+      "path": "web/multinode/generation_events.js",
+      "bytes": 3494,
+      "sha256": "a16d7556bc608e2e78fa38ee44e1d6d8aa197f6a65b3b3bce2cabbb6565f0761"
+    },
+    {
+      "path": "web/multinode/generation_settings.css",
+      "bytes": 14619,
+      "sha256": "a8649aaa529f21d0b189b84cead33a9e0a18d555f5f481969231d19588a17509"
+    },
+    {
+      "path": "web/multinode/gguf_prompt.js",
+      "bytes": 682,
+      "sha256": "fabe20cea81e47262072166872a6dfd5b1f4e2770090ca61f1ba450a96ee8596"
+    },
+    {
+      "path": "web/multinode/info-assets/atelier.png",
+      "bytes": 889026,
+      "sha256": "51ec32e7e5ed16aa3def8bf2b165072f6d91d5d069065f5ba7a15ef24f9f9c17"
+    },
+    {
+      "path": "web/multinode/info-assets/cards-hi.png",
+      "bytes": 7191,
+      "sha256": "3b74c3f39b60495bf77daa16e94a29a30f6db18c3f940c64a71f96e38d9502c4"
+    },
+    {
+      "path": "web/multinode/info-assets/cinema.png",
+      "bytes": 631139,
+      "sha256": "331cc6b791baf77f2864f89bb6e3e80ec393bf799ede1d4f2d85d4e7926249ed"
+    },
+    {
+      "path": "web/multinode/info-assets/compose-edit.png",
+      "bytes": 3428819,
+      "sha256": "f646576fb043cbc96abcf0f175c841d424e9cedd540c0c971bd5d588274ed4ee"
+    },
+    {
+      "path": "web/multinode/info-assets/control-depth-map.png",
+      "bytes": 833267,
+      "sha256": "288c8f70b8777860bd5e7bb42a0f19c948013766328f9a4dc90af921c2062dad"
+    },
+    {
+      "path": "web/multinode/info-assets/control-editor-map.png",
+      "bytes": 862359,
+      "sha256": "646ac2129aae9b6e1cbb59539ac76f5ca147b722883f464fbf238406c4a993fe"
+    },
+    {
+      "path": "web/multinode/info-assets/custom-prompt-hi.png",
+      "bytes": 3494,
+      "sha256": "802dcbf747bf6557b8a33c212dcfa1c5ead553b890dbc4f12c053ccd20b9efb8"
+    },
+    {
+      "path": "web/multinode/info-assets/editorial.png",
+      "bytes": 596112,
+      "sha256": "2d16d3924aa19c3dde8ddbe5de667fb2394e96acae1314345669ddc3a95a5c7f"
+    },
+    {
+      "path": "web/multinode/info-assets/faceswap-overview.png",
+      "bytes": 801949,
+      "sha256": "df3018349c37302faf8a91393916200414c5e89a193e0a446002d7df1cf3ed9a"
+    },
+    {
+      "path": "web/multinode/info-assets/gallery.png",
+      "bytes": 1064244,
+      "sha256": "ae25098c72fe71178fb5430c956f7beaae5b384bac2a05593eac11dc8cee3dc3"
+    },
+    {
+      "path": "web/multinode/info-assets/generate-hi.png",
+      "bytes": 4543,
+      "sha256": "41d45200851eac1dab6085572e011a1d888e0fa05549ca3638a433693224b643"
+    },
+    {
+      "path": "web/multinode/info-assets/generations-compact.png",
+      "bytes": 407296,
+      "sha256": "72d45093967c2c9dbd057b5726262b9cbe165f419050aee6ab6e4a7c75e1bc99"
+    },
+    {
+      "path": "web/multinode/info-assets/inpaint-overview.png",
+      "bytes": 4409129,
+      "sha256": "11445fec88ee0faba6da86ff8584775cf7ae98d9a22c33bf5f7e040889c2b330"
+    },
+    {
+      "path": "web/multinode/info-assets/lens.png",
+      "bytes": 883851,
+      "sha256": "c45e06dc6b400cfa9f2cedf7ebbbb61505d93b52edfb9351d07d77745f2f9ed5"
+    },
+    {
+      "path": "web/multinode/info-assets/node-settings.png",
+      "bytes": 635250,
+      "sha256": "18e4dabe53ea8f71ab4c3c6ee816d27f56245cea49c14032460768f1ea5ea8c6"
+    },
+    {
+      "path": "web/multinode/info-assets/outpaint-overview.png",
+      "bytes": 1795633,
+      "sha256": "9550559d4f52ac954f5406e695d372f14c52e8b76bda4bff3daa9f250507f30b"
+    },
+    {
+      "path": "web/multinode/info-assets/paint-edit.png",
+      "bytes": 3273421,
+      "sha256": "dd712cee9f635900f2987a8ef26e5a550bb57386427e12a55da9554cee95c558"
+    },
+    {
+      "path": "web/multinode/info-assets/prompt-hi.png",
+      "bytes": 6509,
+      "sha256": "47053a4736ab3dfff54a21bba9c9831979d9f5c394f80d89cdc21ab0ef252cbd"
+    },
+    {
+      "path": "web/multinode/info-assets/room-edit.png",
+      "bytes": 1024993,
+      "sha256": "8499d95659ae09f9c50d668122b7d72b0ae895826aeb4fa4a19a99447377f8ce"
+    },
+    {
+      "path": "web/multinode/info-assets/room-projects.png",
+      "bytes": 427550,
+      "sha256": "0637f933eae68fea6246e0883007c00867cdb26884dbbaa8555edddeff1489cd"
+    },
+    {
+      "path": "web/multinode/info-assets/room_3d-edit.png",
+      "bytes": 428521,
+      "sha256": "c80ca21a2d05e6e10eb916d8edefa67f982953489903b787572e6e6669893e06"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-aspect.png",
+      "bytes": 6107,
+      "sha256": "09b1b8e1cef5227916b8dbe467c95c660768f710cfc141d657edc6233f5dca1c"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-backup.png",
+      "bytes": 9282,
+      "sha256": "19a8dc7acf3f328825812d6e68de06ad6448c56a03060ec3ca3ed4033799b4cc"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-batch.png",
+      "bytes": 3940,
+      "sha256": "83029556a0b0518c780adbbac89262e7542ba2ae839b3a1eb1392aaa9219b6e8"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-blend.png",
+      "bytes": 5262,
+      "sha256": "9268ca2cc2fb0a46c55b6852c1e0316da4e8e41c0704ef0d9f962cb0e94f2797"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-compose-inputs.png",
+      "bytes": 128190,
+      "sha256": "3b38649e23284275304aae8d7958f3f13b1b429fbef6a10780a9937f64d478cf"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-context.png",
+      "bytes": 6900,
+      "sha256": "c83033c1dcafb3e31be712630770ca23165dd18d79699a30cdccd5a9719284c1"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-control-inputs.png",
+      "bytes": 128123,
+      "sha256": "65aab20051b4aff068e9d3a1272ddfa239d2f0a031e9ec3c40f8df89569e8188"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-control-mode.png",
+      "bytes": 4819,
+      "sha256": "862ac1e5bea85e6ad9ec2860c40fad589518932d445df6adf1d334c5ceb7e10e"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-dependencies.png",
+      "bytes": 9785,
+      "sha256": "386b9aede4867a0118570a8b22f73c6c6223bd198a38921cc77664aaad2cf8a6"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-dimensions.png",
+      "bytes": 6574,
+      "sha256": "a9225ac792b9458297c900e89d31074a3deced8ff9989be6b0e8cc015b752ad5"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-download.png",
+      "bytes": 14095,
+      "sha256": "eca2ea93d7e74e601faa3dcc8ecb88faefb3a0625c2fd4b05272cb57251f9e53"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-expand.png",
+      "bytes": 4646,
+      "sha256": "018dd9b21d59afc6aa4b74c96a55b3e84bea1579e3b1437971789dc5a95b775e"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-feather.png",
+      "bytes": 4462,
+      "sha256": "6c86b107c37795d446b58fe286ba0621a7f0c90728b723ff6fe03a97171690b4"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-folder.png",
+      "bytes": 10091,
+      "sha256": "9d94ce53fa42e3220a4502019add09ca3fa6f9d2277fec48f599c0f44f7806ff"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-input-size.png",
+      "bytes": 5589,
+      "sha256": "c3145783cb2b866fcb992de9b6e141d1e30569099b9db608e284a730c6833780"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-inputs.png",
+      "bytes": 127311,
+      "sha256": "ed77615cd232369cf50f24aabe7b14cda3d694de5ba6c2716c95d48d3501883f"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-keep-name.png",
+      "bytes": 2236,
+      "sha256": "71f793f8ad6a55f8e2057ebbd0d69319bada9af013a36d0d79991ed346f2326d"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-language.png",
+      "bytes": 4443,
+      "sha256": "fb1726c87a3e72cc919dbf23f3d39a50565c96f1d2d4c6664ad6a1101e70342a"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-launcher.png",
+      "bytes": 10740,
+      "sha256": "9bc1806acad3563cbc45e103f505809b5b7fda870ceb5df488a79d096c7a1da2"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-lora-actions.png",
+      "bytes": 10798,
+      "sha256": "f2363fdd9147482897ce2b21a532b77bf758f2af3acda5507f2f7b454a1d20fb"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-lora.png",
+      "bytes": 3091,
+      "sha256": "bce07fbe67228a16e5ff65c9c677ea5fa9640c9a038aa0ddc9e6ff8ff881a53e"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-low-vram.png",
+      "bytes": 5175,
+      "sha256": "cf19e985d426882b09e199b754f18c6bfad8db03e01c19aeb85cb76dbe1ef1fb"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-metadata.png",
+      "bytes": 3118,
+      "sha256": "7bae7b3aaff301d596ba8053074f0926d1bbca62885926f90698fbbc070cd3e0"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-model-clip.png",
+      "bytes": 7002,
+      "sha256": "2b00ac3266d1519485dc9cb700f2c4b6c3f79be4759503179e00092bb81d849c"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-model-depth-engine.png",
+      "bytes": 3336,
+      "sha256": "f1551712955581c92844e2ef53f5642d0583fcc0b4aa43efd1be968553581c1d"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-model-depth-model.png",
+      "bytes": 3335,
+      "sha256": "81588c7fe1f8e8a652928201b67cb091b725a6c5dd0afdb71c4c67722dba8eef"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-model-detailed-face-detector.png",
+      "bytes": 4505,
+      "sha256": "a02d27483d1ea877f9da56688db38055c4c988d392d76fb99534e225edbe8c2d"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-model-detect-model.png",
+      "bytes": 4703,
+      "sha256": "dbdefcdb7d150b23013dc26dcc3a0b8ff1a55a3e8e6a1f9762cddca5f548b1e9"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-model-diffusion-model.png",
+      "bytes": 8676,
+      "sha256": "5c9303050aa5746a19ea300b6a1eedf738e2e38d68a169ed546671885e448e64"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-model-dit-model.png",
+      "bytes": 9435,
+      "sha256": "502b374f1bcfcbb7ed810af9cdcf14391753a9a7ec3ce4dd71b4aeb9744b50e3"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-model-face-bbox-detector.png",
+      "bytes": 4656,
+      "sha256": "a6171ba9927834340860644be147abf2dfe1f2e957ed23421f0ccb39bb43b3c3"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-model-pose-estimator.png",
+      "bytes": 3820,
+      "sha256": "e3d02f48aa5ecb67d252030a492232ea484a536c293e2a6a62af90a3f76aa6ab"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-model-rmbg-model.png",
+      "bytes": 5654,
+      "sha256": "97a1acf0467364571345af01c1590536af6d3f2cbc85864fa485e3bcf4a0a255"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-model-vae.png",
+      "bytes": 5497,
+      "sha256": "5ace8d5c114d01717b2357b4f73ece3f28a68df8af821ef522d142229b89e47e"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-open-edit.png",
+      "bytes": 5197,
+      "sha256": "a70111ef511a551c68e2d4875a3fa176dd8b41a7e84d41c3eb6c51601a1df5bf"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-output.png",
+      "bytes": 6517,
+      "sha256": "508890f2addd06b0d492f49547446c252314ea7b0a2f363c750ac232dcb14f43"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-position.png",
+      "bytes": 4757,
+      "sha256": "759c13d6e1bd9ae959428b2ccd58591c5f1072b69d3b4ee4355af065659b76af"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-project-actions.png",
+      "bytes": 4019,
+      "sha256": "0407e104e124c4d31bb2b9b4e67082c8751b7d535d9856b2cc921b17c9f92ca2"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-project.png",
+      "bytes": 2444,
+      "sha256": "240736d8b6d2386143fc7961b7dd6dd870a06dcde77464ff667f4331b6a9c9be"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-restart.png",
+      "bytes": 14314,
+      "sha256": "bb0dd87ec68e46246573383662bf1a436bb90985806901f32c2b4da57bb58851"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-sampler.png",
+      "bytes": 7155,
+      "sha256": "2931c825406d493335608d62b16a4330f6d2b2a3658c01a8caf3b172383d59bb"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-seed.png",
+      "bytes": 6832,
+      "sha256": "b4b3fb173f6daca6cc49cfed7d10f6b43ac44802d92d8fc8bd85543198ec1ed7"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-snap.png",
+      "bytes": 2446,
+      "sha256": "f79a47e6d830dac82967b57fbc6b2e234949e054b2c39168aa17b12e35f05859"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-source-folder.png",
+      "bytes": 1898,
+      "sha256": "c73b9058eaa7fae5e5fe08d7fcc8da416a6f3f398024ad9e0478ea99cb09e04d"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-steps.png",
+      "bytes": 5312,
+      "sha256": "3e19481275f653078027f59430601df4ce99d6c7e89058d197d4c1d35e735619"
+    },
+    {
+      "path": "web/multinode/info-assets/setting-upscale-output.png",
+      "bytes": 5895,
+      "sha256": "7f5f56e8e254bd22a36698c9f3ee4b7362f72ec613412d387d8c22834792fb64"
+    },
+    {
+      "path": "web/multinode/info-assets/settings.png",
+      "bytes": 1170722,
+      "sha256": "7f976edb8bddb4c22b454071f220a9966d89d12ac92b14009825a482b3f429c9"
+    },
+    {
+      "path": "web/multinode/info-assets/upscale-overview.png",
+      "bytes": 4378272,
+      "sha256": "51c6a07bbd72a7182adc367e8fc60197cd84334b1f58e3834da37a8815632e06"
+    },
+    {
+      "path": "web/multinode/info-assets/workspace.png",
+      "bytes": 1836079,
+      "sha256": "63cff8bffb1139d39f5a056db3467ac0552948f616c45db5221e7a5a3c50deb0"
+    },
+    {
+      "path": "web/multinode/info_content.js",
+      "bytes": 18389,
+      "sha256": "0768c63804c00fd78d5213502acda583d494ab4b3dbd29412b9c89a49437fcd3"
+    },
+    {
+      "path": "web/multinode/info_dependencies.js",
+      "bytes": 8369,
+      "sha256": "39f952e135bfe1e2e00687769445f4b314fe4f5fc743d891a8213af845e8028a"
+    },
+    {
+      "path": "web/multinode/info_flux.js",
+      "bytes": 6897,
+      "sha256": "dc1fe585229e1265bd7e0e9609543abd5068dd6daa6bba63e27dd6acd977d836"
+    },
+    {
+      "path": "web/multinode/info_guide.css",
+      "bytes": 22950,
+      "sha256": "0f7bd479fac71736eb9777d277afa93480a60d0653c08ce506d6b7e189bbcbfc"
+    },
+    {
+      "path": "web/multinode/info_guide.js",
+      "bytes": 6425,
+      "sha256": "9e0ee1f7e9097c3e037054c092fad8abafea038c954e692124d9efd8114f7f22"
+    },
+    {
+      "path": "web/multinode/info_models.js",
+      "bytes": 5796,
+      "sha256": "26c5cb04c93cdac2d11f3ea57bc1697501a3cd132d867d1f44e6040eb65fa95a"
+    },
+    {
+      "path": "web/multinode/info_reference.js",
+      "bytes": 26891,
+      "sha256": "c3301c1ed913c19ff737181e52dffc5454c0d27d25226db88e1b164d32308ea1"
+    },
+    {
+      "path": "web/multinode/input_dialog.js",
+      "bytes": 4793,
+      "sha256": "c08c862499b97c34fc85d4874daed4b5f9b5452f2251e1b3815153abbf055443"
+    },
+    {
+      "path": "web/multinode/layout-previews/001.png",
+      "bytes": 1209196,
+      "sha256": "0b73263e571db6d9f806a2fefac4c2a8e55ae988d70620cd6d4a5cf27752acdd"
+    },
+    {
+      "path": "web/multinode/layout-previews/atelier.png",
+      "bytes": 106388,
+      "sha256": "33a610bb9621adf971b8f7758c2426111ca30659cc9fef1807b55412d55acad0"
+    },
+    {
+      "path": "web/multinode/layout-previews/cinema.png",
+      "bytes": 122878,
+      "sha256": "899c1a1d05a8cf43ade84330538a9aea213ead718cf5724b7ed7d457071791d7"
+    },
+    {
+      "path": "web/multinode/layout-previews/editorial.png",
+      "bytes": 134848,
+      "sha256": "d1a5b1bd2ac28d90a068cce1ff71196e556dbafed87adabb230290843615d623"
+    },
+    {
+      "path": "web/multinode/layout-previews/lens.png",
+      "bytes": 109326,
+      "sha256": "da60ec7cc225114673159c22793f8249eb7b7767cff531c6b69c0c79f24622a3"
+    },
+    {
+      "path": "web/multinode/layout-previews/prompt-room.png",
+      "bytes": 2802653,
+      "sha256": "0142c8713ab9b5e86566df413eee086508a620ce3ff9fd4c8bba5182db83b054"
+    },
+    {
+      "path": "web/multinode/layout-previews/working-editorial.png",
+      "bytes": 170701,
+      "sha256": "5882a833efed1aa398a7432b5303f4a906e973e849ee696c1fe412199dc36968"
+    },
+    {
+      "path": "web/multinode/layout-previews/working-parity.png",
+      "bytes": 124906,
+      "sha256": "6d0003f69e1b36d025bb0fd90251e8a5355c3f9646106c9de40972cffa7b2321"
+    },
+    {
+      "path": "web/multinode/layout-previews/working-settings.png",
+      "bytes": 156713,
+      "sha256": "b27973be0b5abbabeef41da5233358cd458999c35787d5eca0d6a2930c127fb8"
+    },
+    {
+      "path": "web/multinode/library_backup.js",
+      "bytes": 6311,
+      "sha256": "bb1383c055efd19f45bb2b1e601e30a7a4ef5d1fd5965306d18dd9f1a4e9b1b1"
+    },
+    {
+      "path": "web/multinode/locales/ar.json",
+      "bytes": 123357,
+      "sha256": "2857d6f58a1ea46aa4dddaab9a31f244cf78dc6531757315fbb3bf024e5f0ebd"
+    },
+    {
+      "path": "web/multinode/locales/de.json",
+      "bytes": 110720,
+      "sha256": "49e1430b263e7053b116830781bbed2a67a55c9a4abcea428b3e703b7679c6d0"
+    },
+    {
+      "path": "web/multinode/locales/en.json",
+      "bytes": 301788,
+      "sha256": "ffe330d0e6dc52d1fc10d85e79a77a2f190e6732e484567d76c0da05a775b511"
+    },
+    {
+      "path": "web/multinode/locales/es.json",
+      "bytes": 110615,
+      "sha256": "1fb1dd5258a752565e456880143a8fedf3f05308e51e8c9dc9dd638eb0ba91b6"
+    },
+    {
+      "path": "web/multinode/locales/fr.json",
+      "bytes": 112599,
+      "sha256": "2848d4eeb98a67369f1292914df5c3092f96ec4141e95bd5e32ae2a70c36d6a5"
+    },
+    {
+      "path": "web/multinode/locales/hi.json",
+      "bytes": 149377,
+      "sha256": "6453ea37b51dfd177abdd411e248d915f021aae41b243117402b1697b089bce2"
+    },
+    {
+      "path": "web/multinode/locales/id.json",
+      "bytes": 107766,
+      "sha256": "939565eadafa94250a10b68568c230b5d7c9cc226a774d8f15e1197c30018008"
+    },
+    {
+      "path": "web/multinode/locales/it.json",
+      "bytes": 110699,
+      "sha256": "397d8dbefd97daa3d06b55f7d468e76dad2f5c26be09686b76651e042b05efea"
+    },
+    {
+      "path": "web/multinode/locales/ja.json",
+      "bytes": 117390,
+      "sha256": "4a3f2c81926ef1ba1bba8902448e8ae6897d11648071f45d75867c89c26b4644"
+    },
+    {
+      "path": "web/multinode/locales/ko.json",
+      "bytes": 114062,
+      "sha256": "854a461054ea90f4f74039422bc667cf6d80b94bc8dd95808c3faa90999406da"
+    },
+    {
+      "path": "web/multinode/locales/pt-BR.json",
+      "bytes": 109846,
+      "sha256": "ac2a1766f63c81eb4cae480c372fa7a0f4c7ccf97fe3b5061b40002322b28c5d"
+    },
+    {
+      "path": "web/multinode/locales/ru.json",
+      "bytes": 162172,
+      "sha256": "5564b22fa88046c30b51aa5b1e72de608a59d91fe74f524b79844fe753705fc0"
+    },
+    {
+      "path": "web/multinode/locales/tr.json",
+      "bytes": 111395,
+      "sha256": "40a54f073596ea190e78e1c0abfcdaf68307f9774a878879927957b40b869312"
+    },
+    {
+      "path": "web/multinode/locales/zh.json",
+      "bytes": 105258,
+      "sha256": "92af9bac141440a6085ced82bc7021f82da3ad16c6f08a30c4661f3210e620e5"
+    },
+    {
+      "path": "web/multinode/localization.js",
+      "bytes": 10390,
+      "sha256": "8c70f70e696ff4c6cdde9cd1984e8d86835805688ebeed0955633659e1a7eb5a"
+    },
+    {
+      "path": "web/multinode/mask_preview_cache.js",
+      "bytes": 3367,
+      "sha256": "2d5c8307590839cfaba51420588c89055101f5e2416c1ab4021314857503917f"
+    },
+    {
+      "path": "web/multinode/memory_guidance.js",
+      "bytes": 3855,
+      "sha256": "d48beb565515648ded1ff87ea57f71eb54b878db9104dc518864e66b27461173"
+    },
+    {
+      "path": "web/multinode/model_settings.js",
+      "bytes": 12150,
+      "sha256": "2e31fe03018afa68bd2bb55955a2e51f4107262ad1c6b1c8493d16f072546d31"
+    },
+    {
+      "path": "web/multinode/native_brush_cursor.js",
+      "bytes": 2320,
+      "sha256": "5ffa228fb2ef180192eb9ec3549ad92507b746495b0225b2affa36b6a3d0a9b6"
+    },
+    {
+      "path": "web/multinode/native_models.js",
+      "bytes": 934,
+      "sha256": "cd8413424fd9c6b7292715c4ac0b46f458c11dfed3babc27dec27fc43185dc50"
+    },
+    {
+      "path": "web/multinode/node_settings.js",
+      "bytes": 29337,
+      "sha256": "831499311b9e3968e46549caa43ee5abd2f2892f98e9a0ae2a7c1563a4e0716f"
+    },
+    {
+      "path": "web/multinode/panel_wheel.js",
+      "bytes": 2779,
+      "sha256": "a0789b66322d40573b61ff7b2b30bd3b65d3580f953e5d28d90470a798f50cc5"
+    },
+    {
+      "path": "web/multinode/phosphor_icons.js",
+      "bytes": 5863,
+      "sha256": "1857d76b83f46bd791b6526dfaa8aab1666313d3d1b3e9df241f7c2b6879d602"
+    },
+    {
+      "path": "web/multinode/preset_cards/compose/prompts.json",
+      "bytes": 669,
+      "sha256": "241172066448447bfa2657fda8498df1e96b543b666acbc87df09125a1f9300a"
+    },
+    {
+      "path": "web/multinode/preset_cards/controlnet/prompts.json",
+      "bytes": 88,
+      "sha256": "e808d5183ee6d26a493616363e4b05e06da72d548e11ce2ceee7c309527da3e1"
+    },
+    {
+      "path": "web/multinode/preset_cards/faceswap/prompts.json",
+      "bytes": 1301,
+      "sha256": "14bafa573816b04c3aa7940b898b1d794dc05da676391cda4a863d52caa20a40"
+    },
+    {
+      "path": "web/multinode/preset_cards/i2i/anime.jpg",
+      "bytes": 20809,
+      "sha256": "99d0b6a18f837984e05adc591a10e8b763b18b90dbdccdedda4982e05c91695f"
+    },
+    {
+      "path": "web/multinode/preset_cards/i2i/grid_2x2.jpg",
+      "bytes": 13622,
+      "sha256": "daa2b90b7df2609862bb4d93a5eb49200167340abb8202297810ef80fb6a065c"
+    },
+    {
+      "path": "web/multinode/preset_cards/i2i/place_character.jpg",
+      "bytes": 21097,
+      "sha256": "68af5565747241c48f9022cf08976fe1c51fe6fc727da73ab8132bbcdd62a407"
+    },
+    {
+      "path": "web/multinode/preset_cards/i2i/prompts.json",
+      "bytes": 6323,
+      "sha256": "fa314a13d6ae7ff6b4fbca3eff06cd2fc3eae728c796aa58e511a18a34a10619"
+    },
+    {
+      "path": "web/multinode/preset_cards/i2i/relight_day.jpg",
+      "bytes": 24626,
+      "sha256": "2df4a2b1d0d3e467f28b49b6eb53bffa88f6e2717add9054e22bf3545d70d905"
+    },
+    {
+      "path": "web/multinode/preset_cards/i2i/relight_night.jpg",
+      "bytes": 24647,
+      "sha256": "6218d55e327ed994b7c12ecc891c3cb2dbc3a80fafce6c3a1a7fba1e6792adb6"
+    },
+    {
+      "path": "web/multinode/preset_cards/i2i/remove_character.jpg",
+      "bytes": 16397,
+      "sha256": "09c7b2200994c8b0ccd1084b1fefdb187e8677de5915f341d3df76c34145c34e"
+    },
+    {
+      "path": "web/multinode/preset_cards/i2i/replace_clothes.jpg",
+      "bytes": 21144,
+      "sha256": "cff84b4ba8b498960e678b97309160aab6d68129c47480a9799e975313c6d82f"
+    },
+    {
+      "path": "web/multinode/preset_cards/i2i/Show front.jpg",
+      "bytes": 16214,
+      "sha256": "b836a955c84293761161f58f0d318efaf994773992e79713af08f926fe42c262"
+    },
+    {
+      "path": "web/multinode/preset_cards/i2i/Sketch.jpg",
+      "bytes": 26329,
+      "sha256": "7457c5360573f8ab7600aa1e50e1bf21667ba7df26c9dbec40c65ecd358ae4bb"
+    },
+    {
+      "path": "web/multinode/preset_cards/i2i/stylization.jpg",
+      "bytes": 17369,
+      "sha256": "7887f160ca80a48cac2d5e07c280383fcfd27c10bfd434b76e6c1240fe1cfacf"
+    },
+    {
+      "path": "web/multinode/preset_cards/i2i/transform_real.jpg",
+      "bytes": 23786,
+      "sha256": "3e2709dd62f8a08153c7e666c0fa5532a6db1d60437a001b7fd3c3a401fa73c1"
+    },
+    {
+      "path": "web/multinode/preset_cards/i2i/turn_above.jpg",
+      "bytes": 16439,
+      "sha256": "10d29061b549301bb64717d160e248ab36e9b21aff8ebe3c48a506dc9f3dd6ca"
+    },
+    {
+      "path": "web/multinode/preset_cards/i2i/turn_right.jpg",
+      "bytes": 15994,
+      "sha256": "42c99566dd37ea8f962518ba603dde5603d91e11ca96f5dd1fb9a9d54e53017e"
+    },
+    {
+      "path": "web/multinode/preset_cards/i2i/white_background.jpg",
+      "bytes": 17720,
+      "sha256": "2a372a4ac738bc8d8ea9f0a1cfc778d6405bf485fe4cbcbddbce46ae03b45ee4"
+    },
+    {
+      "path": "web/multinode/preset_cards/inpaint/add.jpg",
+      "bytes": 23067,
+      "sha256": "be4bb60398b8bcce6378e69e24eb62ccdd0c1ea16253dad67c81a323245fb9ee"
+    },
+    {
+      "path": "web/multinode/preset_cards/inpaint/fill.jpg",
+      "bytes": 15526,
+      "sha256": "16bb02aba4c9a249d03e0676c35d80e9997616f10c9cd988e304c928b94aad5c"
+    },
+    {
+      "path": "web/multinode/preset_cards/inpaint/prompts.json",
+      "bytes": 6334,
+      "sha256": "78fe89f77532db355e3e896351e1d91dda200cd1b797d70f2dc84c5bc77b453d"
+    },
+    {
+      "path": "web/multinode/preset_cards/inpaint/remove.jpg",
+      "bytes": 15271,
+      "sha256": "20d08e31715fb0d5c0a10132990fdbaa36effadd6d272dbb1b09c5fd962396a6"
+    },
+    {
+      "path": "web/multinode/preset_cards/inpaint/replace.jpg",
+      "bytes": 19923,
+      "sha256": "84a0d9945999ebddc1ba57e94fde743d2d33fcda1fa961af7cf8d9b0e681ac0e"
+    },
+    {
+      "path": "web/multinode/preset_cards/outpaint/prompts.json",
+      "bytes": 157,
+      "sha256": "fb9b5541acad7bc524e7b4a373dd4af00e05438e1f3ef7ac2b7b4af5685a5ade"
+    },
+    {
+      "path": "web/multinode/preset_cards/paint/prompts.json",
+      "bytes": 1897,
+      "sha256": "9a6df0df041943178b15002df3e9003a4a93757552c125f10dcbb7ad26def475"
+    },
+    {
+      "path": "web/multinode/preset_cards/room_3d/prompts.json",
+      "bytes": 1619,
+      "sha256": "0f504a38ddb54e22b4ddc04a1a328b1dfc30fa047b11b941a0726d79c3ab5aa6"
+    },
+    {
+      "path": "web/multinode/preset_cards/t2i/close-up.jpg",
+      "bytes": 15742,
+      "sha256": "e5916ded0038536b3be4229db4179bfe466b6c2e78b8e789143704944745719d"
+    },
+    {
+      "path": "web/multinode/preset_cards/t2i/minimalist interior.jpg",
+      "bytes": 11972,
+      "sha256": "ee1e3267014c7fb6465df3f85e1f6a7caf81e78336886595147d2ae6ce38e583"
+    },
+    {
+      "path": "web/multinode/preset_cards/t2i/photo.jpg",
+      "bytes": 10862,
+      "sha256": "1e444553816c3c6f91524ebe9cd3c9a85916e66bdb5329784e39e1582b9d9b75"
+    },
+    {
+      "path": "web/multinode/preset_cards/t2i/prompts.json",
+      "bytes": 2171,
+      "sha256": "dbd3a215a2b712f856ac3df9740d4be83c2f79dc57d7c408b9b3e0efab74679c"
+    },
+    {
+      "path": "web/multinode/preset_cards/upscale/prompts.json",
+      "bytes": 170,
+      "sha256": "c5463ad57669ce603f44d93bf8c8f2c091f5b234a875132d2ce2d31a6d13f000"
+    },
+    {
+      "path": "web/multinode/preset_migration.js",
+      "bytes": 22287,
+      "sha256": "7e0035a04f29cf98424c5928b2aaeca6796b2349d637ca31d9755785288075cf"
+    },
+    {
+      "path": "web/multinode/prompt_cache.js",
+      "bytes": 1495,
+      "sha256": "8ec6a51f1ae0716237b05b648ad9a513bccd43b8365f17e308a60534682ac2b4"
+    },
+    {
+      "path": "web/multinode/prompt_library.js",
+      "bytes": 3900,
+      "sha256": "ffe48fc569ec4c8423f6bba2c54b68eac380985d2e7b9851b5b8f6479cea1ad0"
+    },
+    {
+      "path": "web/multinode/queue_control.js",
+      "bytes": 3788,
+      "sha256": "8373f980c30ab5bc919bc2ba9cb4c6700f52122473b8c1fa7072fa674e05c753"
+    },
+    {
+      "path": "web/multinode/result_mode.js",
+      "bytes": 621,
+      "sha256": "8830d3432aeef99c10593e6c34b3673f6b9d39914dcc375d80caa0a7cad650ca"
+    },
+    {
+      "path": "web/multinode/result_size_badge.js",
+      "bytes": 707,
+      "sha256": "04bdf0a0f2f4538547faa4b06b0c8fcab1c9c3514833f17799299caeba811909"
+    },
+    {
+      "path": "web/multinode/rms_compare_renderer.js",
+      "bytes": 14258,
+      "sha256": "37b254b9110da550d27b55dfc5779b0aa0e0d163347cb3cd7c5f826348790a38"
+    },
+    {
+      "path": "web/multinode/rms_dimensions.js",
+      "bytes": 4157,
+      "sha256": "5e7f3517fbfb4c0fb890dbe8a1392d4185ab3c4617c6b5aab56f874b9af9501b"
+    },
+    {
+      "path": "web/multinode/rms_dom_wheel_helper.js",
+      "bytes": 1885,
+      "sha256": "1b42934d7f689e81a2992e2d6867f19a877d51e51f1574bda7dc8fe33e570b41"
+    },
+    {
+      "path": "web/multinode/rms_edit_coalescer.js",
+      "bytes": 2290,
+      "sha256": "49dd2066fc339e67eafdbe406fe45a44d3d2e9b86108ec59847e4247c6456907"
+    },
+    {
+      "path": "web/multinode/rms_image_compositor.js",
+      "bytes": 620539,
+      "sha256": "15b3c345aab09bb9512453049bc845939ebafb9d6cba99d137322b3b133b97a4"
+    },
+    {
+      "path": "web/multinode/rms_inline_text.js",
+      "bytes": 1871,
+      "sha256": "437bba5606ea299bda10858eb0a2ee3de8ad77d2b1f5522a38ca1339f2e80926"
+    },
+    {
+      "path": "web/multinode/rms_input_asset.js",
+      "bytes": 1751,
+      "sha256": "19003bd89741a893f4e25f2e6178f51860c3adc8546b125828afd27ee8a692d9"
+    },
+    {
+      "path": "web/multinode/rms_mask_tools.js",
+      "bytes": 764,
+      "sha256": "2df443dd35e6f2919d8128e78e8ee73f3348cd8ec665ff8bc4df098c5c144d18"
+    },
+    {
+      "path": "web/multinode/rms_perspective.js",
+      "bytes": 5803,
+      "sha256": "df14f5299dcea4f5defc9fb185e1a4a2ec889bb13586c743cb03de647939c078"
+    },
+    {
+      "path": "web/multinode/rms_resample.js",
+      "bytes": 7117,
+      "sha256": "6eb1481bfe9be0ef3ada4a85898dc89112aa2bba184de9e1ac4cff7466e1d231"
+    },
+    {
+      "path": "web/multinode/room_camera_plan.js",
+      "bytes": 3796,
+      "sha256": "e53c5f20decafc0b0f853ba29913cb14bb2c2ed48e530e27f6a6c94ccaca5f53"
+    },
+    {
+      "path": "web/multinode/room_curtains.js",
+      "bytes": 6621,
+      "sha256": "26fb41810d4d63cb4903001db92d63e17f0d989d3496d11f6640ccf60e34dc0e"
+    },
+    {
+      "path": "web/multinode/room_floor_contour.js",
+      "bytes": 4744,
+      "sha256": "68ffaf7f794b1130e632ae1a0818c760cd1a080749e1f59664df74257692f7f3"
+    },
+    {
+      "path": "web/multinode/room_furniture.js",
+      "bytes": 20490,
+      "sha256": "7a6ee8da0e68a7e2598c3c5a98afc8a6c4a2629d78a7d7d6adfcf0720ea97990"
+    },
+    {
+      "path": "web/multinode/room_furniture_collection.js",
+      "bytes": 10370,
+      "sha256": "6bde0574555f244db4875fbf583e7c5474a2fe7cb645de7062953a97cb73346b"
+    },
+    {
+      "path": "web/multinode/room_furniture_extras.js",
+      "bytes": 1907,
+      "sha256": "980a9057a074f7f84492194acb4d947158048b4424a72723dc760f73b79ab345"
+    },
+    {
+      "path": "web/multinode/room_furniture_materials.js",
+      "bytes": 2383,
+      "sha256": "a54672105dbd9aac8face8c16d97431585556f8807441208d356d4b730bc7931"
+    },
+    {
+      "path": "web/multinode/room_icons.js",
+      "bytes": 11661,
+      "sha256": "5762992eab63238c14f5baa11aa640de0568dcf4de1ba96b1daaec4798930915"
+    },
+    {
+      "path": "web/multinode/room_info.js",
+      "bytes": 5572,
+      "sha256": "320b3b4f86c524d14d073f2765b32762c96708d5882f29f1d14cecbdaa8dac17"
+    },
+    {
+      "path": "web/multinode/room_kitchen.js",
+      "bytes": 11725,
+      "sha256": "994f58082645c635a359c86226c60323e97861a54e85b06e93d0a9ca7491054c"
+    },
+    {
+      "path": "web/multinode/room_lamps.js",
+      "bytes": 2398,
+      "sha256": "aa845aa28c8e8550cddf9b5c4d5d817f5f3e9a222d646abbe90eae5391b17bb4"
+    },
+    {
+      "path": "web/multinode/room_plan_furniture.js",
+      "bytes": 11414,
+      "sha256": "29e079eb62b59dd78df525fe6d227af3ec0090d1c11ec5557dce76be99f721a3"
+    },
+    {
+      "path": "web/multinode/room_planner.js",
+      "bytes": 646902,
+      "sha256": "e257293e57b9d3fa128ed3dcd94905c90e5aebca89b3402e8f251e094a86d347"
+    },
+    {
+      "path": "web/multinode/room_selection_outline.js",
+      "bytes": 5749,
+      "sha256": "9ae524d7f56bf3c3d817bd9c2b81ea177432241f257a75c5c9c44242e6c9926a"
+    },
+    {
+      "path": "web/multinode/room_studio.css",
+      "bytes": 23436,
+      "sha256": "09cd4bfd2a631dc978f480909491c822ffc50c81a18100da8d787a36de51eef9"
+    },
+    {
+      "path": "web/multinode/room_transform.js",
+      "bytes": 6867,
+      "sha256": "7a12ba466c73081efde1c0200f21bdd11d486c93f5e6dec2767729250db10e83"
+    },
+    {
+      "path": "web/multinode/room_window_groups.js",
+      "bytes": 819,
+      "sha256": "0f16824c23e2023453c1bf08d1f2320b92dc0130e13c6a4579c5ce783099b272"
+    },
+    {
+      "path": "web/multinode/sam_mask_bounds.js",
+      "bytes": 1927,
+      "sha256": "3fabf74aab46caae4581d8e1c1106c7155ceba54fe95e761216055ce8b18f025"
+    },
+    {
+      "path": "web/multinode/setting_help.js",
+      "bytes": 5035,
+      "sha256": "12d72bb53582dce706fd9c737a54ce35aeac3daab82be57f1a2949b4db7478ff"
+    },
+    {
+      "path": "web/multinode/studio_001.css",
+      "bytes": 62389,
+      "sha256": "72629495e3bf50e560ebce731a803dd45dd9665d06047605c906ac654b9d86bc"
+    },
+    {
+      "path": "web/multinode/studio_001_logo.svg",
+      "bytes": 597,
+      "sha256": "82eec8ddbff079a26c2f59c4ff94f1c51c189e46762c5780f7255e5806b1c944"
+    },
+    {
+      "path": "web/multinode/studio_001_settings.js",
+      "bytes": 20102,
+      "sha256": "3309c4dee4d38198086d2371a7701941ce1567c6ef5799961fca1f84e64f5728"
+    },
+    {
+      "path": "web/multinode/studio_brand.js",
+      "bytes": 10720,
+      "sha256": "b40977d2e2d7979e374eb6f0e01961d24bf32802df209058c3889d024c620969"
+    },
+    {
+      "path": "web/multinode/studio_design13.css",
+      "bytes": 15088,
+      "sha256": "ee8855e5bbc1fd24ea479c0d6bf17c14aa02f81b57f5e82291ea7ac1b76097ba"
+    },
+    {
+      "path": "web/multinode/studio_hover.js",
+      "bytes": 6054,
+      "sha256": "a37b76351f7aaf7038f127bf093a6bb589c7ade4297f0446d2a5fd08bd3a5edb"
+    },
+    {
+      "path": "web/multinode/studio_icons.js",
+      "bytes": 28845,
+      "sha256": "8b23c95a5f1ddf90788e021ee8281a64d854891fdc2753e4ecf30a62e2c4a427"
+    },
+    {
+      "path": "web/multinode/studio_layout.css",
+      "bytes": 128762,
+      "sha256": "1405179352f03de4271ff876eca5f0037ac126477f39c1a24589708c26c5f24d"
+    },
+    {
+      "path": "web/multinode/studio_layout.js",
+      "bytes": 17089,
+      "sha256": "fe14876dd26bfc4e6ae1eee0b68fcca7abcf533565ee91f46e6f61ec78656f3c"
+    },
+    {
+      "path": "web/multinode/studio_rail_labels.js",
+      "bytes": 4049,
+      "sha256": "eb53822f80f2b67425e72edd5e9434cd777d83e2061df9088786f2521a405041"
+    },
+    {
+      "path": "web/multinode/studio_tooltips.js",
+      "bytes": 4410,
+      "sha256": "807039ba55db99e6ef182a98305edc78ebfc92d43732465bbac5f94a437b6678"
+    },
+    {
+      "path": "web/multinode/study-palettes.json",
+      "bytes": 31219,
+      "sha256": "1eb423db73a18aafaff37f8de502013da4e523cd842b3c7974e5ee06065948a3"
+    },
+    {
+      "path": "web/multinode/system_stats_toolbar.js",
+      "bytes": 5214,
+      "sha256": "d768a4dc8675d30371505cf9c942efc8e610e97b2b9013d07ea8493dff34a4d1"
+    },
+    {
+      "path": "web/multinode/ui_typography.css",
+      "bytes": 2063,
+      "sha256": "88ac97c12f75c40a0b768920dd7f93d94bd1afd5ec5186924afe07f0c865873a"
+    },
+    {
+      "path": "web/multinode/unified_generations.css",
+      "bytes": 10573,
+      "sha256": "33a0b8b93f38e27aeeed77f074d53e99c43e7974144daf0c00c231d313a0fa62"
+    },
+    {
+      "path": "web/multinode/unified_generations.js",
+      "bytes": 7202,
+      "sha256": "27d5919c2c7e5791c96103beb693915d7001bdfb79725a43fa50a534db7464e4"
+    },
+    {
+      "path": "web/multinode/update.css",
+      "bytes": 3880,
+      "sha256": "b6de25a4ebdc187de97d1168e339d10eede70ee80dd8f00b797e06645ffcde2c"
+    },
+    {
+      "path": "web/multinode/update_client.js",
+      "bytes": 22175,
+      "sha256": "c1cd160c9ea8d3b0fcd715205b6cacdbf23941af1b072d4828d239527bf16173"
+    },
+    {
+      "path": "web/multinode/upscale_folder.js",
+      "bytes": 8043,
+      "sha256": "a10f849dba089fb3092e457aadad9edc4578451f79d3f83c01b412df47a43763"
+    },
+    {
+      "path": "web/multinode/upscale_output.js",
+      "bytes": 1774,
+      "sha256": "8110502c14472515c247912789ce7dda22a21e8f2d1d77da5cbf55fb4086b52c"
+    },
+    {
+      "path": "web/multinode/vendor/oxanium/OFL.txt",
+      "bytes": 4384,
+      "sha256": "fe17c0f2581d71b4e1ea7e636e7f4877c29223e11bb1dd1a871e8c3f2a86336b"
+    },
+    {
+      "path": "web/multinode/vendor/oxanium/Oxanium.ttf",
+      "bytes": 43536,
+      "sha256": "2ce01d946e1e1ffc8d7eecfffbda8623bedd63eaf811a20488c4b69af45babb0"
+    },
+    {
+      "path": "web/multinode/vendor/oxanium/source.json",
+      "bytes": 632,
+      "sha256": "2deab95113be727c06554e76ea10d2565d76dff2ade6206a46ac2872679fca3c"
+    },
+    {
+      "path": "web/multinode/vendor/phosphor-fill/LICENSE",
+      "bytes": 1076,
+      "sha256": "687fbe52d0eb5c2353eca27a4037e889145ee0b584d3b1abf67581c4a4a4e47c"
+    },
+    {
+      "path": "web/multinode/vendor/phosphor-fill/Phosphor-Fill.woff2",
+      "bytes": 131744,
+      "sha256": "660bd6045c0e0d9756cddb8ba2ece3aad855df7d4a170ef23f7b1c0bf511c430"
+    },
+    {
+      "path": "web/multinode/vendor/phosphor-fill/style.css",
+      "bytes": 90362,
+      "sha256": "2b99ec81066ae5de65d82a3e5b52ada4619418e7d0657075baf12704a815f2ec"
+    },
+    {
+      "path": "web/multinode/vendor/phosphor-light/LICENSE",
+      "bytes": 1076,
+      "sha256": "687fbe52d0eb5c2353eca27a4037e889145ee0b584d3b1abf67581c4a4a4e47c"
+    },
+    {
+      "path": "web/multinode/vendor/phosphor-light/Phosphor-Light.woff2",
+      "bytes": 155232,
+      "sha256": "9c45e81688520e967e2dd93d702eed59d25a3a97d8cc82932b1d17267a279887"
+    },
+    {
+      "path": "web/multinode/vendor/phosphor-light/style.css",
+      "bytes": 91896,
+      "sha256": "086ff9bbb3a922d139785a27c581c6644056487f34cfcde083215f90aa6461c9"
+    },
+    {
+      "path": "web/multinode/vendor/phosphor-thin/LICENSE",
+      "bytes": 1076,
+      "sha256": "687fbe52d0eb5c2353eca27a4037e889145ee0b584d3b1abf67581c4a4a4e47c"
+    },
+    {
+      "path": "web/multinode/vendor/phosphor-thin/Phosphor-Thin.woff2",
+      "bytes": 153660,
+      "sha256": "79f36354836fb87863c7d140e3333446c1d1ec9748a207a09798912d8a3c64d5"
+    },
+    {
+      "path": "web/multinode/vendor/phosphor-thin/style.css",
+      "bytes": 90362,
+      "sha256": "bdc64fb8230bfa5d9d8a03fe2f0e2aab979ca9d019951d48dc51374da042638c"
+    },
+    {
+      "path": "web/multinode/vendor/three/examples/jsm/controls/OrbitControls.mjs",
+      "bytes": 19058,
+      "sha256": "afd2bab4f7621da208a9673260fc9a8f5505fdf6ef23a473623cb6be438f3d8d"
+    },
+    {
+      "path": "web/multinode/vendor/three/examples/jsm/controls/TransformControls.mjs",
+      "bytes": 43603,
+      "sha256": "b439e15fa63a0220df3630442c4970c0cf05a56ded1d6fe9ac9c7f98f4dd21b8"
+    },
+    {
+      "path": "web/multinode/vendor/three/three.mjs",
+      "bytes": 688047,
+      "sha256": "7e0e0f4bef894bfc18b28318af1b73a823e4ce142350814415864441a7ba53a0"
+    },
+    {
+      "path": "web/multinode.js",
+      "bytes": 667449,
+      "sha256": "7be89006f3d4f86d04572010893d10136eae78653968534e05686e384a041574"
+    },
+    {
+      "path": "web/multinode_inpaint.js",
+      "bytes": 2547,
+      "sha256": "6c1422a5cdd6db66ba5b275815afdef6e3a401550cf344a2c9b7a76008a2cf03"
+    },
+    {
+      "path": "web/rms_magnet.svg",
+      "bytes": 608,
+      "sha256": "49d9ac3cb59911ca802a31d9453aba0aa16c45b3717c3e4b59d03a76591eec7e"
+    },
+    {
+      "path": "workflows/compose/compose_bridge_workflow.json",
+      "bytes": 10185,
+      "sha256": "5dada43ee78e3e7e5fd8d33d50c1321f17ee56002a8b57706f0f8801d1e35941"
+    },
+    {
+      "path": "workflows/compose/compose_bridge_workflow.ui.json",
+      "bytes": 59781,
+      "sha256": "08038e35b798203608dd08b1e1d57a9dc89f78c4fc6036cfdeb68524de225c14"
+    },
+    {
+      "path": "workflows/compose/compose_brush_guide_ab_workflow.json",
+      "bytes": 10510,
+      "sha256": "fcb7db7f6c43db88a60a6dfe0f5a72115db1e0a73e41295baa5081aa4b3758a9"
+    },
+    {
+      "path": "workflows/compose/compose_brush_guide_ab_workflow.ui.json",
+      "bytes": 38040,
+      "sha256": "5824d589f4792101279f53c73aca69df25143192e0eb54b4ccbfedbfe299e5a8"
+    },
+    {
+      "path": "workflows/compose/manifest.json",
+      "bytes": 2617,
+      "sha256": "9759acc82615dadb65be2346a25113e65e4e6931aa38cae765a6b54de9a4a767"
+    },
+    {
+      "path": "workflows/controlnet/controlnet_bridge_workflow.json",
+      "bytes": 8703,
+      "sha256": "9141888c440f10c4adb503dc55762298b4a022a1bdec27a39cd5356e43b64a77"
+    },
+    {
+      "path": "workflows/controlnet/controlnet_bridge_workflow.ui.json",
+      "bytes": 45684,
+      "sha256": "45374c6ee4229c9de398e5ac8006a35ddf53c283214654a11b107094d41ca9d7"
+    },
+    {
+      "path": "workflows/controlnet/manifest.json",
+      "bytes": 3642,
+      "sha256": "b08ad30e8b0aa0e138ce7f242ef81f61b7e665d5d2d92b8e434227df0ff8b3f8"
+    },
+    {
+      "path": "workflows/faceswap/faceswap_bridge_workflow.json",
+      "bytes": 8576,
+      "sha256": "16bae86b04249de94b0abc71aa55c349983e91ae33b3e3b53ebbba28b90d3411"
+    },
+    {
+      "path": "workflows/faceswap/faceswap_bridge_workflow.ui.json",
+      "bytes": 43996,
+      "sha256": "73e3d568cdb8039608c5a60f661797b557408cd8fc2a55f9da4a8445408c5e4e"
+    },
+    {
+      "path": "workflows/faceswap/manifest.json",
+      "bytes": 2761,
+      "sha256": "d4555abfec61c355b04e385a51d3301af54b06732ae558d9fb6306212dfbd4c8"
+    },
+    {
+      "path": "workflows/i2i/i2i_bridge_workflow.json",
+      "bytes": 8939,
+      "sha256": "914765bef2d976801e2b622d37c7ade05727e507b578f55b965b2b9f929f9391"
+    },
+    {
+      "path": "workflows/i2i/i2i_bridge_workflow.ui.json",
+      "bytes": 48343,
+      "sha256": "40df8ec0be8b9cde1d2cce52fc734a4a10dc1bb666b20aaf1fb17cd60042c67c"
+    },
+    {
+      "path": "workflows/i2i/manifest.json",
+      "bytes": 2021,
+      "sha256": "0dc78674197a4955d926393bbd41a2d69231dd23ce7efd2ccee72d6cbd451cf9"
+    },
+    {
+      "path": "workflows/inpaint/inpaint_bridge_workflow.json",
+      "bytes": 9025,
+      "sha256": "0d5c6d96a38d36c258dc5060404e897b77e17712ab350fda8ca7b2ec7e175031"
+    },
+    {
+      "path": "workflows/inpaint/inpaint_bridge_workflow.ui.json",
+      "bytes": 46796,
+      "sha256": "4007e7ceff9612d1a4ddd2199ce9bcf1f2eb128c7bfce023dcfd14666961b141"
+    },
+    {
+      "path": "workflows/inpaint/manifest.json",
+      "bytes": 2104,
+      "sha256": "01b1907fb58053cbcfe5f9712c4551228e3c67ccbd49d44486cec0ffe3af8f3c"
+    },
+    {
+      "path": "workflows/outpaint/manifest.json",
+      "bytes": 2061,
+      "sha256": "0c28e073b66eb296b9114f7258da437ec1c2c4b72fa4b023c1cbd82e08b0952b"
+    },
+    {
+      "path": "workflows/outpaint/outpaint_bridge_workflow.json",
+      "bytes": 7804,
+      "sha256": "d07db758e0fc1ea7ce6a668bfd4e24f4a55437355cbb5b45430ab444eff3d806"
+    },
+    {
+      "path": "workflows/outpaint/outpaint_bridge_workflow.ui.json",
+      "bytes": 37874,
+      "sha256": "016d31cb767276b24a3d5b607a77abddf8a2fa09d08e3cd047e941a8ad1e833e"
+    },
+    {
+      "path": "workflows/paint/manifest.json",
+      "bytes": 1936,
+      "sha256": "ef6e8e8259c35ae39a8a486a9a9398319b94d6aed1691928b6b47066360ab6e2"
+    },
+    {
+      "path": "workflows/paint/paint_bridge_workflow.json",
+      "bytes": 5539,
+      "sha256": "6a5b7a89a99ba85973ec4d368b39be69e9c40b815fd69a879cdfff2f65b67efd"
+    },
+    {
+      "path": "workflows/paint/paint_bridge_workflow.ui.json",
+      "bytes": 26993,
+      "sha256": "ead1cabe0e56ecc1619158394958a1328d235efafafd807ae0a1f27111aa5a83"
+    },
+    {
+      "path": "workflows/room_3d/manifest.json",
+      "bytes": 1948,
+      "sha256": "bfc4644fccb287b8910a107124b82580f67328407a175875ed81e9a3b25f6e17"
+    },
+    {
+      "path": "workflows/room_3d/room_3d_bridge_workflow.json",
+      "bytes": 6985,
+      "sha256": "6c2c8920f24914d2654af17666e30906944cdede793f1368ed386adb4b7e4486"
+    },
+    {
+      "path": "workflows/room_3d/room_3d_bridge_workflow.ui.json",
+      "bytes": 34760,
+      "sha256": "c9c42935a30de0e29ef70dd5f1d0aea2debd80ee1cbf4b0437dc7fbfd530876a"
+    },
+    {
+      "path": "workflows/t2i/manifest.json",
+      "bytes": 1955,
+      "sha256": "c9431fcefc2e180cc9aeb084fd64143bcd19c81d966177070c1acfcdebb5eda0"
+    },
+    {
+      "path": "workflows/t2i/t2i_bridge_workflow.json",
+      "bytes": 5484,
+      "sha256": "0397390db2c7acfe93fbc15d5a8b5638d6e53007a02204e907bd7a5fe938a1db"
+    },
+    {
+      "path": "workflows/t2i/t2i_bridge_workflow.ui.json",
+      "bytes": 28466,
+      "sha256": "ca5d3d36b1db4b37c5b482602566e4ecf86b61936360d098b463155d258e568c"
+    },
+    {
+      "path": "workflows/upscale/manifest.json",
+      "bytes": 1306,
+      "sha256": "378afb9c780ffaba673a4b9e4a5c554e562559b4152df0f1dae385ab0a395510"
+    },
+    {
+      "path": "workflows/upscale/upscale_bridge_workflow.json",
+      "bytes": 4721,
+      "sha256": "c302083a419e7aadfe5a8efc849eb7c20e0a70fc3540d3c88e9b26d64a656ebb"
+    },
+    {
+      "path": "workflows/upscale/upscale_bridge_workflow.ui.json",
+      "bytes": 21603,
+      "sha256": "a04375b7d8c12f0b8b03977a2069a35d2f9f76e2a1f4101746b587395c2c6bdf"
+    }
+  ],
+  "product": "RMS_Multinode",
+  "update_protocol": 1,
+  "version": "1.0.0",
+  "repository": "rmstools/Multinode-Flux2-Klein-for-ComfyUI"
+}

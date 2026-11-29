@@ -1,0 +1,459 @@
+{
+  "4427": {
+    "inputs": {
+      "conditioning": [
+        "4428",
+        0
+      ],
+      "latent": [
+        "4429",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "ReferenceLatent"
+    }
+  },
+  "4428": {
+    "inputs": {
+      "conditioning": [
+        "4455",
+        0
+      ],
+      "latent": [
+        "4430",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "ReferenceLatent"
+    }
+  },
+  "4429": {
+    "inputs": {
+      "pixels": [
+        "4449",
+        0
+      ],
+      "vae": [
+        "4434",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode"
+    }
+  },
+  "4430": {
+    "inputs": {
+      "pixels": [
+        "4460",
+        1
+      ],
+      "vae": [
+        "4434",
+        0
+      ]
+    },
+    "class_type": "VAEEncode",
+    "_meta": {
+      "title": "VAE Encode"
+    }
+  },
+  "4432": {
+    "inputs": {
+      "clip_name": [
+        "FS:bridge_in",
+        1
+      ],
+      "type": "flux2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "4433": {
+    "inputs": {
+      "unet_name": [
+        "FS:bridge_in",
+        0
+      ],
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "4434": {
+    "inputs": {
+      "vae_name": [
+        "FS:bridge_in",
+        2
+      ]
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "4435": {
+    "inputs": {
+      "stitch_expand": 0,
+      "stitch_blend": 0,
+      "stitcher": [
+        "4460",
+        0
+      ],
+      "inpainted_image": [
+        "4446",
+        0
+      ]
+    },
+    "class_type": "RMSMultinodeInpaintStitch",
+    "_meta": {
+      "title": "RMS Inpaint Stitch"
+    }
+  },
+  "4437": {
+    "inputs": {
+      "steps": [
+        "FS:bridge_in",
+        18
+      ],
+      "width": [
+        "4448",
+        0
+      ],
+      "height": [
+        "4448",
+        1
+      ]
+    },
+    "class_type": "Flux2Scheduler",
+    "_meta": {
+      "title": "Flux2Scheduler"
+    }
+  },
+  "4438": {
+    "inputs": {
+      "cfg": 1,
+      "model": [
+        "FS:lora_3",
+        0
+      ],
+      "positive": [
+        "4427",
+        0
+      ],
+      "negative": [
+        "FS:negative_reference",
+        0
+      ]
+    },
+    "class_type": "CFGGuider",
+    "_meta": {
+      "title": "CFG Guider"
+    }
+  },
+  "4439": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "4440": {
+    "inputs": {
+      "samples": [
+        "4430",
+        0
+      ],
+      "mask": [
+        "4460",
+        2
+      ]
+    },
+    "class_type": "SetLatentNoiseMask",
+    "_meta": {
+      "title": "Set Latent Noise Mask"
+    }
+  },
+  "4441": {
+    "inputs": {
+      "conditioning": [
+        "4455",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "ConditioningZeroOut"
+    }
+  },
+  "4443": {
+    "inputs": {
+      "strength_model": [
+        "FS:bridge_in",
+        4
+      ],
+      "model": [
+        "4433",
+        0
+      ],
+      "lora_name": [
+        "FS:bridge_in",
+        3
+      ]
+    },
+    "class_type": "RMSOptionalLoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA 1"
+    }
+  },
+  "4444": {
+    "inputs": {
+      "noise": [
+        "4457",
+        0
+      ],
+      "guider": [
+        "4438",
+        0
+      ],
+      "sampler": [
+        "4439",
+        0
+      ],
+      "sigmas": [
+        "4437",
+        0
+      ],
+      "latent_image": [
+        "4440",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    }
+  },
+  "4446": {
+    "inputs": {
+      "samples": [
+        "4444",
+        0
+      ],
+      "vae": [
+        "4434",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "4448": {
+    "inputs": {
+      "image": [
+        "4460",
+        1
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Get Image Size"
+    }
+  },
+  "4449": {
+    "inputs": {
+      "image": [
+        "FS:bridge_in",
+        12
+      ],
+      "resize_to": [
+        "FS:bridge_in",
+        21
+      ]
+    },
+    "class_type": "RMSMultinodeResizeImage",
+    "_meta": {
+      "title": "Resize Reference by Longer Edge"
+    }
+  },
+  "4455": {
+    "inputs": {
+      "text": [
+        "FS:bridge_in",
+        16
+      ],
+      "clip": [
+        "4432",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive Prompt)"
+    }
+  },
+  "4457": {
+    "inputs": {
+      "noise_seed": [
+        "FS:bridge_in",
+        17
+      ]
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    }
+  },
+  "4460": {
+    "inputs": {
+      "downscale_algorithm": "bilinear",
+      "upscale_algorithm": "bicubic",
+      "mask_fill_holes": false,
+      "mask_invert": false,
+      "mask_hipass_filter": 0,
+      "output_resize_to_target_size": true,
+      "output_target_width": [
+        "FS:bridge_in",
+        21
+      ],
+      "output_target_height": [
+        "FS:bridge_in",
+        21
+      ],
+      "output_padding": "0",
+      "device_mode": "gpu (much faster)",
+      "mask_close_open_contours": false,
+      "mask_expand": 0,
+      "mask_blend": 0,
+      "context_area": [
+        "FS:bridge_in",
+        20
+      ],
+      "generation_overscan": 0,
+      "image": [
+        "FS:bridge_in",
+        9
+      ],
+      "mask": [
+        "FS:bridge_in",
+        10
+      ]
+    },
+    "class_type": "RMSMultinodeInpaintCrop",
+    "_meta": {
+      "title": "RMS Inpaint Crop"
+    }
+  },
+  "FS:bridge_in": {
+    "inputs": {
+      "params_json": "{\"text\": \"\", \"steps\": 3, \"seed\": 0, \"save_metadata\": true, \"mask_blend\": 0, \"context_area\": 3, \"image_file\": \"\", \"mask_file\": \"\", \"reference_file\": \"\", \"compositor_json\": \"{}\", \"scene_json\": \"{}\", \"diffusion_model\": \"flux-2-klein-9b-int8-convrot.safetensors\", \"clip\": \"qwen_3_8b_int8_convrot.safetensors\", \"vae\": \"flux2-vae.safetensors\", \"lora_1\": \"flux2_klein_bfs_head_v1_flux-klein_9b_step3500_rank128.safetensors\", \"lora_1_strength\": 1, \"lora_2\": \"\", \"lora_2_strength\": 1, \"lora_3\": \"\", \"lora_3_strength\": 1, \"control_pose_json\": \"{\\\"canvas_width\\\":512,\\\"canvas_height\\\":512,\\\"people\\\":[]}\", \"control_layers_json\": \"{\\\"image\\\":{\\\"v\\\":false,\\\"a\\\":0.25},\\\"skeleton\\\":{\\\"v\\\":false,\\\"a\\\":1},\\\"depth\\\":{\\\"v\\\":true,\\\"a\\\":1}}\", \"control_depth_cache\": \"\", \"control_skeleton_only\": false, \"resize_to\": 1024, \"width\": 1024, \"height\": 1024, \"final_resolution\": 4096, \"_bridge_version\": 9, \"mode\": \"faceswap\"}"
+    },
+    "class_type": "RMSBridgeInput",
+    "_meta": {
+      "title": "FaceSwap Bridge Input"
+    }
+  },
+  "FS:lora_2": {
+    "inputs": {
+      "strength_model": [
+        "FS:bridge_in",
+        6
+      ],
+      "model": [
+        "4443",
+        0
+      ],
+      "lora_name": [
+        "FS:bridge_in",
+        5
+      ]
+    },
+    "class_type": "RMSOptionalLoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA 2"
+    }
+  },
+  "FS:lora_3": {
+    "inputs": {
+      "strength_model": [
+        "FS:bridge_in",
+        8
+      ],
+      "model": [
+        "FS:lora_2",
+        0
+      ],
+      "lora_name": [
+        "FS:bridge_in",
+        7
+      ]
+    },
+    "class_type": "RMSOptionalLoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA 3"
+    }
+  },
+  "FS:negative_source": {
+    "inputs": {
+      "conditioning": [
+        "4441",
+        0
+      ],
+      "latent": [
+        "4430",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "Negative Source Reference"
+    }
+  },
+  "FS:negative_reference": {
+    "inputs": {
+      "conditioning": [
+        "FS:negative_source",
+        0
+      ],
+      "latent": [
+        "4429",
+        0
+      ]
+    },
+    "class_type": "ReferenceLatent",
+    "_meta": {
+      "title": "Negative Face Reference"
+    }
+  },
+  "FS:bridge_out": {
+    "inputs": {
+      "filename_prefix": "Multinode/faceswap/faceswap",
+      "images": [
+        "4435",
+        0
+      ],
+      "save_metadata": [
+        "FS:bridge_in",
+        19
+      ]
+    },
+    "class_type": "RMSBridgeOutput",
+    "_meta": {
+      "title": "FaceSwap Bridge Output"
+    }
+  }
+}

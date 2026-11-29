@@ -1,0 +1,69 @@
+/* Embedded ControlNet shares Compose's panel geometry and theme materials. */
+.rms-one.ro-forge.ro-control-studio-open .ro-work{padding:0!important;gap:12px!important}
+.rms-one.ro-forge.ro-control-studio-open .ro-work>.ro-side{display:none!important}
+.rms-one.ro-forge.ro-control-studio-open .ro-view{padding:0!important;background:transparent!important;border-radius:0!important}
+.rms-one.ro-forge.ro-compose-material.ro-control-studio-open .ro-view{background:transparent!important;border-radius:0!important}
+.rms-one.ro-control-studio-open .ro-stage,.rms-one.ro-control-studio-open .ro-bridge-host{background:transparent!important}
+.rms-one.ro-forge.ro-control-studio-open .ro-dock{display:flex!important}
+.rms-one .rms-pose.is-multinode.pe-studio{background:transparent!important;border-radius:0;font-family:'Segoe UI',sans-serif}
+.rms-one .pe-studio .pe-embed-body{display:flex;gap:12px;min-width:0}
+.rms-one .pe-studio .pe-workspace{position:relative;inset:auto;flex:1 1 0;min-width:0;min-height:0;overflow:hidden;border-radius:20px}
+.rms-one .pe-studio .pe-workspace>.pe-stage{border-radius:20px;background-color:var(--forge-viewport,var(--surf-deep));background-image:var(--forge-viewport-image,none)}
+.rms-one.ro-compose-material .pe-studio .pe-workspace>.pe-stage{background-color:var(--card)}
+.rms-one .pe-studio .pe-control-side{--txt:var(--forge-compose-text,var(--txt-hi));--muted:var(--forge-compose-muted,var(--muted2));--pe-panel:var(--forge-compose-panel,color-mix(in srgb,var(--col) 85%,transparent));--pe-button:color-mix(in srgb,var(--txt) 5%,transparent);--pe-selected:color-mix(in srgb,var(--txt) 13%,transparent);position:relative;inset:auto;flex:0 0 var(--ro-side-panel-width);width:var(--ro-side-panel-width);min-width:var(--ro-side-panel-width);padding:11px;gap:14px;border:0;border-radius:20px;background:var(--pe-panel);color:var(--txt);overflow:auto}
+.rms-one .pe-studio-section{padding:11px;border-radius:17px;background:var(--pe-button);flex-shrink:0;min-width:0}
+.rms-one .pe-studio-modes{background:var(--pe-selected)}
+.rms-one .pe-studio-header{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:14px;font-size:12px}
+.rms-one .pe-studio-header strong{font-weight:600}
+.rms-one .pe-studio .pe-tool-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;padding:0;border:0}
+.rms-one .pe-studio .pe-tool-row .pe-pillbtn{height:28px;min-width:0;padding:0;border:0;border-radius:9px;background:var(--pe-button);color:var(--muted)}
+.rms-one .pe-studio .pe-pillbtn i,.rms-one .pe-studio .pe-layer-btn i{font-family:'Phosphor-Light'!important;font-size:18px!important}
+.rms-one .pe-studio .pe-layer-row{gap:12px}
+.rms-one .pe-studio .pe-layer-group{gap:6px}
+.rms-one .pe-studio .pe-layer-btn{justify-content:flex-start;gap:8px;height:28px;padding:0 9px;border:0;border-radius:9px;background:var(--pe-button);color:var(--muted);font:11px 'Segoe UI',sans-serif;text-transform:none;letter-spacing:normal}
+.rms-one .pe-studio .pe-layer-btn.is-on,.rms-one .pe-studio .pe-tool-row .pe-pillbtn.is-active,.rms-one .pe-studio .pe-studio-save{background:var(--forge-active-button-bg)!important;color:var(--forge-active-button-fg)!important;border:0;box-shadow:none}
+.rms-one .pe-studio .pe-studio-save{height:31px;padding:0 10px;border-radius:20px;font:10px 'Segoe UI',sans-serif;white-space:nowrap}
+.rms-one .pe-studio .pe-slider-cell{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:4px 0!important;min-height:0!important;border:0!important;border-radius:0!important;background:transparent!important}
+.rms-one .pe-studio .pe-slider-label{grid-column:1;grid-row:1;font-size:10px;color:var(--muted)}
+.rms-one.ro-forge.ro-studio[data-studio-layout] .pe-studio .pe-slider-cell[data-layer="image"]{grid-template-columns:minmax(0,1fr) auto}
+.rms-one .pe-studio .pe-image-controls .pe-slider-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rms-one .pe-studio .pe-val{grid-column:2;grid-row:1;width:auto;font:9px 'Segoe UI',sans-serif;color:var(--txt)}
+.rms-one .pe-studio .pe-slider-cell input{grid-column:1 / -1;grid-row:2;background:var(--pe-selected);height:3px}
+.rms-one .pe-studio .pe-slider-cell input::-webkit-slider-thumb{width:11px;height:11px;background:var(--forge-compose-accent,var(--acc));box-shadow:none}
+.rms-one .pe-studio .pe-toggle-row{min-height:32px;margin-bottom:6px;padding:6px 8px;border:0;border-radius:9px;background:var(--pe-button);font:10px 'Segoe UI',sans-serif;color:var(--txt)}
+.rms-one .pe-studio .pe-toggle-row .tl{color:var(--txt);font:10px 'Segoe UI',sans-serif}
+.rms-one .pe-studio .pe-control-side{scrollbar-width:none}
+.rms-one .pe-studio .pe-control-side::-webkit-scrollbar{display:none;width:0;height:0}
+.rms-one .pe-studio .pe-select,.rms-one .pe-studio .pe-num{background:var(--pe-selected);color:var(--txt);border:0;border-radius:6px;font:10px 'Segoe UI',sans-serif}
+.rms-one .pe-studio .pe-select option{background:var(--pe-panel);color:var(--txt)}
+.rms-one .pe-studio .pe-toggle.on{background:var(--forge-active-button-bg)}
+.rms-one .pe-studio :is(.pe-studio-header,.pe-actions,.pe-control-actions){flex-wrap:wrap;gap:6px}
+.rms-one .pe-studio .pe-pillbtn:not(.pe-iconbtn):not([data-tool]){width:max-content;max-width:100%;min-width:min-content;flex:0 0 auto;height:auto;min-height:30px;white-space:normal;padding:7px 10px;overflow-wrap:anywhere}
+
+/* The header stays outside the clipped settings scroller. */
+.rms-one .pe-studio .pe-control-side>.pe-studio-header{position:relative;z-index:30;flex:0 0 auto;margin:0;padding:11px;border-radius:12px;background:linear-gradient(var(--pe-button),var(--pe-button)),var(--forge-compose-panel,var(--col,#191919))}
+
+.rms-one .pe-studio .pe-control-side{overflow:hidden!important}
+.rms-one .pe-studio .pe-settings-scroll{display:flex;flex-direction:column;flex:1 1 0;min-height:0;min-width:0;gap:14px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.rms-one .pe-studio .pe-settings-scroll::-webkit-scrollbar{display:none}
+
+/* Match the generation inspector's compact labels and value lists. */
+.rms-one.ro-forge .pe-studio .pe-setting-row{position:relative;box-sizing:border-box;min-height:40px;margin:0;padding:9px 0!important;border:0;border-bottom:1px solid #b6b6b619;border-radius:0;background:transparent;flex:0 0 auto}
+.rms-one.ro-forge .pe-studio .pe-setting-row .tl{display:flex;align-items:center;gap:8px;min-width:0;font:500 12px/18px 'Segoe UI',sans-serif;color:var(--txt)}
+.rms-one .pe-setting-row .tl i{color:var(--muted);flex-shrink:0}
+.rms-one.ro-forge .pe-studio .pe-setting-row :is(.pe-select,.pe-num){appearance:none;width:auto;min-width:58px;max-width:50%;height:22px;padding:0 14px 0 0;border:0;border-radius:0;background:transparent;text-align:right;text-align-last:right;font:400 12px/18px 'Segoe UI',sans-serif;color:var(--txt)}
+.rms-one .pe-setting-row:has(select)::after{content:'⌄';position:absolute;right:0;pointer-events:none;font:12px 'Segoe UI',sans-serif;color:var(--txt)}
+.rms-one.ro-forge .pe-studio .pe-setting-row select.is-on,.rms-one .pe-setting-row:has(select.is-on)::after{color:var(--forge-compose-accent,var(--acc))}
+.rms-one .pe-studio .pe-control-side .pe-layer-row{gap:0}
+.rms-one .pe-studio .pe-layer-group{margin:0;gap:0}
+.rms-one.ro-forge .pe-studio .ro-control-mode-switch{margin:0 0 14px;flex-shrink:0}
+.rms-one.ro-forge .pe-studio .ro-control-mode-button{justify-content:center;height:28px;border:0;background:transparent!important}
+.rms-one.ro-forge .pe-studio .ro-control-mode-button.is-active{background:var(--forge-active-button-bg)!important}
+.rms-one .pe-studio :is(.pe-pose-limit,.pe-image-controls>.pe-toggle-row){display:none!important}
+.rms-one.ro-forge.ro-studio[data-studio-layout] .pe-studio .pe-studio-modes .pe-tool-row{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:14px}
+.rms-one.ro-forge.ro-studio[data-studio-layout] .pe-studio :is(.pe-tool-row[hidden],.pe-tool-row [data-control-mode][hidden]){display:none!important}
+.rms-one .pe-studio .pe-control-side>.pe-studio-header{justify-content:flex-start}
+.rms-one .pe-studio .pe-header-actions{display:flex;align-items:center;gap:6px;margin-inline-start:auto;flex-shrink:0}
+.rms-one .pe-studio .pe-header-recompute:not([hidden]){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:30px;min-width:30px;max-width:30px;flex:0 0 30px;height:34px;min-height:34px;margin:0;padding:0;border:0;border-radius:10px;background:transparent;color:#a1a19e;box-shadow:none}
+.rms-one .pe-studio .pe-header-recompute :is(.ro-studio-glyph,svg){display:block;width:16px;height:16px}
+.rms-one .pe-studio .pe-header-recompute:hover{background:#303030;color:var(--acc)}

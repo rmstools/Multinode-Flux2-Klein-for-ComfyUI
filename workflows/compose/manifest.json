@@ -1,0 +1,125 @@
+{
+  "mode": "compose",
+  "label": "Compose",
+  "order": 5,
+  "workflow": "compose_bridge_workflow.json",
+  "needs": {
+    "compositor": true
+  },
+  "prompt": {
+    "field": "text"
+  },
+  "seed": {
+    "field": "seed"
+  },
+  "compositor": {
+    "field": "compositor_json"
+  },
+  "inputs": {
+    "steps": {
+      "field": "steps"
+    },
+    "context_area": {
+      "field": "context_area"
+    },
+    "resize_to": {
+      "field": "resize_to"
+    },
+    "save_metadata": {
+      "field": "save_metadata"
+    },
+    "diffusion_model": {
+      "field": "diffusion_model"
+    },
+    "clip": {
+      "field": "clip"
+    },
+    "vae": {
+      "field": "vae"
+    },
+    "lora_1": {
+      "field": "lora_1"
+    },
+    "lora_1_strength": {
+      "field": "lora_1_strength"
+    },
+    "lora_2": {
+      "field": "lora_2"
+    },
+    "lora_2_strength": {
+      "field": "lora_2_strength"
+    },
+    "lora_3": {
+      "field": "lora_3"
+    },
+    "lora_3_strength": {
+      "field": "lora_3_strength"
+    }
+  },
+  "output": {
+    "kind": "bridge"
+  },
+  "defaults": {
+    "steps": 3,
+    "context_area": 10,
+    "resize_to": 1024,
+    "save_metadata": true,
+    "compositor_rmbg": "RMBG-2.0",
+    "compositor_detector": "sam3.1_multiplex_fp16.safetensors",
+    "diffusion_model": "flux-2-klein-9b-int8-convrot.safetensors",
+    "clip": "qwen_3_8b_int8_convrot.safetensors",
+    "vae": "flux2-vae.safetensors",
+    "lora_1": "flux2_klein_rmsedit.safetensors",
+    "lora_1_strength": 1,
+    "lora_2": "flux2_klein_rmsharmonize.safetensors",
+    "lora_2_strength": 1,
+    "lora_3": "",
+    "lora_3_strength": 1
+  },
+  "models": {
+    "base": [
+      {
+        "key": "diffusion_model",
+        "label": "Diffusion model",
+        "source": "diffusion_models",
+        "bridge": "diffusion_model"
+      },
+      {
+        "key": "clip",
+        "label": "CLIP",
+        "source": "text_encoders",
+        "bridge": "clip"
+      },
+      {
+        "key": "vae",
+        "label": "VAE",
+        "source": "vae",
+        "bridge": "vae"
+      }
+    ],
+    "external": [
+      {
+        "key": "compositor_rmbg",
+        "label": "RMBG model",
+        "embedded_slot": "rmbg"
+      },
+      {
+        "key": "compositor_detector",
+        "label": "Detect model",
+        "embedded_slot": "detect"
+      }
+    ],
+    "loras": true,
+    "max_loras": 3,
+    "fixed_loras": [
+      {
+        "slot": 1,
+        "label": "rmsedit"
+      },
+      {
+        "slot": 2,
+        "label": "rmsharmonize"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "photo",
+    "label": "Photo",
+    "text": "Transform this 3D [TARGET] render into a highly realistic professional [TARGET] photograph. Preserve the exact room layout, camera angle, perspective, proportions, architecture, furniture placement, materials and design concept. Add natural photographic lighting, realistic global illumination, soft shadows, believable reflections and accurate texture detail. Premium real estate / [TARGET] design magazine photograph."
+  },
+  {
+    "id": "white_box",
+    "label": "White Box",
+    "text": "Transform this 3D interior render into a highly photorealistic monochrome white clay photograph. Preserve the exact room layout, camera angle, perspective, proportions, architecture, furniture placement, geometry and all existing objects.\nReplace all original colors and surface materials with neutral matte white and subtle shades of gray, creating a uniform white clay aesthetic. Maintain realistic surface depth, fine geometric details and natural material roughness.\nUse physically accurate natural daylight, realistic global illumination, soft indirect lighting, subtle ambient occlusion, natural contact shadows, believable light reflections and smooth tonal transitions.\nBright, softly illuminated interior with balanced grayscale tones, realistic photographic exposure and gentle contrast. The final image should look like a professional architectural photograph of a real full-scale monochromatic interior, not a computer-generated render.\nNo colors, no original material textures, no changes to geometry, no added or removed objects."
+  }
+]

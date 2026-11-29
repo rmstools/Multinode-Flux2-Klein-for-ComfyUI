@@ -1,0 +1,2422 @@
+{
+  "id": "d0b09957-41a4-4442-a45a-c1d23b104be2",
+  "revision": 0,
+  "last_node_id": 4477,
+  "last_link_id": 144,
+  "nodes": [
+    {
+      "id": 4427,
+      "type": "ReferenceLatent",
+      "pos": [
+        716.4386540000093,
+        410.38949000000014
+      ],
+      "size": [
+        204.134765625,
+        60
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 66
+        },
+        {
+          "name": "latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 67
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            83
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ReferenceLatent",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 4428,
+      "type": "ReferenceLatent",
+      "pos": [
+        488.4386540000077,
+        410.38949000000014
+      ],
+      "size": [
+        204.134765625,
+        60
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 68
+        },
+        {
+          "name": "latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 69
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            66
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ReferenceLatent",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 4432,
+      "type": "CLIPLoader",
+      "pos": [
+        -239.63265624999974,
+        410.38949000000014
+      ],
+      "size": [
+        346.3828125,
+        106
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": 74
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            105
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "qwen_3_8b_int8_convrot.safetensors",
+        "flux2",
+        "default"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 4434,
+      "type": "VAELoader",
+      "pos": [
+        -239.63265624999974,
+        571.38949
+      ],
+      "size": [
+        346.3828125,
+        60
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": 76
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            71,
+            73,
+            98
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ],
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 4437,
+      "type": "Flux2Scheduler",
+      "pos": [
+        983.9363282276373,
+        656.3113081818171
+      ],
+      "size": [
+        210,
+        106
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": 79
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 80
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 81
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            95
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Flux2Scheduler",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        4,
+        1024,
+        1024
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 4438,
+      "type": "CFGGuider",
+      "pos": [
+        983.9363282276373,
+        388.3113081818177
+      ],
+      "size": [
+        210,
+        98
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 82
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 83
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 84
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            93
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CFGGuider",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        1
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 4439,
+      "type": "KSamplerSelect",
+      "pos": [
+        983.9363282276373,
+        541.3113081818174
+      ],
+      "size": [
+        210,
+        60
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            94
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSamplerSelect",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "euler"
+      ]
+    },
+    {
+      "id": 4440,
+      "type": "SetLatentNoiseMask",
+      "pos": [
+        983.9363282276373,
+        817.3113081818171
+      ],
+      "size": [
+        210,
+        60
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 85
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 86
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            96
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SetLatentNoiseMask",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [],
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 4441,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        188.43865400000317,
+        553.38949
+      ],
+      "size": [
+        204.134765625,
+        26
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 87
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            136
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": "FS:negative_source",
+      "type": "ReferenceLatent",
+      "pos": [
+        484.68865400000766,
+        515.8894900000001
+      ],
+      "size": [
+        221.0455078125,
+        60
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 136
+        },
+        {
+          "name": "latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 137
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            138
+          ]
+        }
+      ],
+      "title": "Negative Source Reference",
+      "properties": {
+        "Node name for S&R": "ReferenceLatent",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 4444,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1218.9363282276397,
+        511.31130818181765
+      ],
+      "size": [
+        213,
+        106
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 92
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 93
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 94
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 95
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 96
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            97
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [],
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 4455,
+      "type": "CLIPTextEncode",
+      "pos": [
+        188.43865400000317,
+        410.38949000000014
+      ],
+      "size": [
+        275,
+        88
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 105
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 104
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            68,
+            87
+          ]
+        }
+      ],
+      "title": "CLIP Text Encode (Positive Prompt)",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": "FS:lora_2",
+      "type": "RMSOptionalLoraLoaderModelOnly",
+      "pos": [
+        488.4386540000077,
+        272.64193177310244
+      ],
+      "size": [
+        210,
+        78
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 124
+        },
+        {
+          "name": "lora_name",
+          "type": "*",
+          "link": 125
+        },
+        {
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": 123
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            127
+          ]
+        }
+      ],
+      "title": "LoRA 2",
+      "properties": {
+        "Node name for S&R": "RMSOptionalLoraLoaderModelOnly",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        1
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": "FS:lora_3",
+      "type": "RMSOptionalLoraLoaderModelOnly",
+      "pos": [
+        723.4386540000094,
+        272.64193177310244
+      ],
+      "size": [
+        210,
+        78
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 127
+        },
+        {
+          "name": "lora_name",
+          "type": "*",
+          "link": 128
+        },
+        {
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": 126
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            82
+          ]
+        }
+      ],
+      "title": "LoRA 3",
+      "properties": {
+        "Node name for S&R": "RMSOptionalLoraLoaderModelOnly",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        1
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": "FS:bridge_in",
+      "type": "RMSBridgeInput",
+      "pos": [
+        -799.4971015710323,
+        245.1790947444698
+      ],
+      "size": [
+        220,
+        474
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "diffusion_model",
+          "type": "*",
+          "links": [
+            75
+          ]
+        },
+        {
+          "name": "clip",
+          "type": "*",
+          "links": [
+            74
+          ]
+        },
+        {
+          "name": "vae",
+          "type": "*",
+          "links": [
+            76
+          ]
+        },
+        {
+          "name": "lora_1",
+          "type": "*",
+          "links": [
+            91
+          ]
+        },
+        {
+          "name": "lora_1_strength",
+          "type": "FLOAT",
+          "links": [
+            89
+          ]
+        },
+        {
+          "name": "lora_2",
+          "type": "*",
+          "links": [
+            125
+          ]
+        },
+        {
+          "name": "lora_2_strength",
+          "type": "FLOAT",
+          "links": [
+            123
+          ]
+        },
+        {
+          "name": "lora_3",
+          "type": "*",
+          "links": [
+            128
+          ]
+        },
+        {
+          "name": "lora_3_strength",
+          "type": "FLOAT",
+          "links": [
+            126
+          ]
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            110
+          ]
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": [
+            142
+          ]
+        },
+        {
+          "name": "mask_blend",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "reference_image",
+          "type": "IMAGE",
+          "links": [
+            143
+          ]
+        },
+        {
+          "label": "Use reference? (i2i/inpaint)",
+          "name": "has_reference",
+          "type": "BOOLEAN",
+          "links": []
+        },
+        {
+          "label": "Use painted mode? (compose)",
+          "name": "compositor_has_brush",
+          "type": "BOOLEAN",
+          "links": []
+        },
+        {
+          "label": "Use depth mode? (controlnet)",
+          "name": "use_depth_control",
+          "type": "BOOLEAN",
+          "links": []
+        },
+        {
+          "label": "prompt",
+          "name": "text",
+          "type": "STRING",
+          "links": [
+            104
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "links": [
+            106
+          ]
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "links": [
+            79
+          ]
+        },
+        {
+          "name": "save_metadata",
+          "type": "BOOLEAN",
+          "links": [
+            130
+          ]
+        },
+        {
+          "name": "context_area",
+          "type": "FLOAT",
+          "links": [
+            107
+          ]
+        },
+        {
+          "name": "resize_to",
+          "type": "INT",
+          "links": [
+            108,
+            109,
+            144
+          ]
+        },
+        {
+          "name": "final_resolution",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "FaceSwap Bridge Input",
+      "properties": {
+        "Node name for S&R": "RMSBridgeInput",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        },
+        "rms_bridge_version": 9
+      },
+      "widgets_values": [
+        "{\"text\": \"\", \"steps\": 3, \"seed\": 0, \"save_metadata\": true, \"mask_blend\": 0, \"context_area\": 3, \"image_file\": \"\", \"mask_file\": \"\", \"reference_file\": \"\", \"compositor_json\": \"{}\", \"scene_json\": \"{}\", \"diffusion_model\": \"flux-2-klein-9b-int8-convrot.safetensors\", \"clip\": \"qwen_3_8b_int8_convrot.safetensors\", \"vae\": \"flux2-vae.safetensors\", \"lora_1\": \"flux2_klein_bfs_head_v1_flux-klein_9b_step3500_rank128.safetensors\", \"lora_1_strength\": 1, \"lora_2\": \"\", \"lora_2_strength\": 1, \"lora_3\": \"\", \"lora_3_strength\": 1, \"control_pose_json\": \"{\\\"canvas_width\\\":512,\\\"canvas_height\\\":512,\\\"people\\\":[]}\", \"control_layers_json\": \"{\\\"image\\\":{\\\"v\\\":false,\\\"a\\\":0.25},\\\"skeleton\\\":{\\\"v\\\":false,\\\"a\\\":1},\\\"depth\\\":{\\\"v\\\":true,\\\"a\\\":1}}\", \"control_depth_cache\": \"\", \"control_skeleton_only\": false, \"resize_to\": 1024, \"width\": 1024, \"height\": 1024, \"final_resolution\": 4096, \"_bridge_version\": 9, \"mode\": \"faceswap\"}"
+      ],
+      "color": "#332922",
+      "bgcolor": "#593930"
+    },
+    {
+      "id": 4429,
+      "type": "VAEEncode",
+      "pos": [
+        571.4386540000087,
+        610.13949
+      ],
+      "size": [
+        140,
+        60
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 70
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 71
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            67,
+            139
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [],
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 4430,
+      "type": "VAEEncode",
+      "pos": [
+        324.68865400000595,
+        616.38949
+      ],
+      "size": [
+        140,
+        60
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 141
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 73
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            69,
+            85,
+            137
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [],
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": "FS:negative_reference",
+      "type": "ReferenceLatent",
+      "pos": [
+        712.6886540000093,
+        515.8894900000001
+      ],
+      "size": [
+        206.136328125,
+        60
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 138
+        },
+        {
+          "name": "latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 139
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            84
+          ]
+        }
+      ],
+      "title": "Negative Face Reference",
+      "properties": {
+        "Node name for S&R": "ReferenceLatent",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 4449,
+      "type": "RMSMultinodeResizeImage",
+      "pos": [
+        207.62206606242393,
+        809.7934092384298
+      ],
+      "size": [
+        263.120703125,
+        58
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 143
+        },
+        {
+          "name": "resize_to",
+          "type": "INT",
+          "link": 144,
+          "widget": {
+            "name": "resize_to"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            70
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RMSMultinodeResizeImage"
+      },
+      "widgets_values": [
+        1024
+      ],
+      "color": "#332922",
+      "bgcolor": "#593930",
+      "title": "Resize Reference by Longer Edge"
+    },
+    {
+      "id": "FS:bridge_out",
+      "type": "RMSBridgeOutput",
+      "pos": [
+        1935.2708661807808,
+        543.9174637654112
+      ],
+      "size": [
+        220,
+        78
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 129
+        },
+        {
+          "name": "save_metadata",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": 130
+        }
+      ],
+      "outputs": [],
+      "title": "FaceSwap Bridge Output",
+      "properties": {
+        "Node name for S&R": "RMSBridgeOutput",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "Multinode/faceswap/faceswap"
+      ],
+      "color": "#332922",
+      "bgcolor": "#593930"
+    },
+    {
+      "id": 4446,
+      "type": "VAEDecode",
+      "pos": [
+        1524.0304688526383,
+        511.2113081818174
+      ],
+      "size": [
+        257.01171875,
+        60
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 97
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 98
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            78
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [],
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 4433,
+      "type": "UNETLoader",
+      "pos": [
+        -239.63265624999974,
+        272.64193177310244
+      ],
+      "size": [
+        346.3828125,
+        82
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": 75
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            90
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "flux-2-klein-9b-int8-convrot.safetensors",
+        "default"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 4435,
+      "type": "RMSMultinodeInpaintStitch",
+      "pos": [
+        1524.0304688526383,
+        613.2113081818175
+      ],
+      "size": [
+        257.01171875,
+        182
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "stitcher",
+          "type": "STITCHER",
+          "link": 77
+        },
+        {
+          "name": "inpainted_image",
+          "type": "IMAGE",
+          "link": 78
+        },
+        {
+          "name": "stitch_mask_expand_pixels",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "stitch_mask_blend_pixels",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "use_paint_settings",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "source",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            129
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RMSMultinodeInpaintStitch",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        0,
+        0
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 4460,
+      "type": "RMSMultinodeInpaintCrop",
+      "pos": [
+        -239.63265624999974,
+        673.38949
+      ],
+      "size": [
+        346.3828125,
+        534
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 110
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 142
+        },
+        {
+          "name": "reference",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "mask_expand_pixels",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "mask_blend_pixels",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "context_from_mask_extend_factor",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": null
+        },
+        {
+          "name": "generation_overscan_pixels",
+          "shape": 7,
+          "type": "INT",
+          "link": null
+        },
+        {
+          "name": "use_paint_settings",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "output_target_width",
+          "type": "INT",
+          "widget": {
+            "name": "output_target_width"
+          },
+          "link": 108
+        },
+        {
+          "name": "output_target_height",
+          "type": "INT",
+          "widget": {
+            "name": "output_target_height"
+          },
+          "link": 109
+        },
+        {
+          "name": "context_area",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "context_area"
+          },
+          "link": 107
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stitcher",
+          "type": "STITCHER",
+          "links": [
+            77
+          ]
+        },
+        {
+          "name": "cropped_image",
+          "type": "IMAGE",
+          "links": [
+            132,
+            141
+          ]
+        },
+        {
+          "name": "cropped_mask",
+          "type": "MASK",
+          "links": [
+            86
+          ]
+        },
+        {
+          "name": "cropped_reference",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RMSMultinodeInpaintCrop",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "bilinear",
+        "bicubic",
+        false,
+        false,
+        0,
+        true,
+        1024,
+        1024,
+        "0",
+        "gpu (much faster)",
+        false,
+        0,
+        0,
+        3,
+        0
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 4443,
+      "type": "RMSOptionalLoraLoaderModelOnly",
+      "pos": [
+        188.43865400000317,
+        272.64193177310244
+      ],
+      "size": [
+        210,
+        78
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 90
+        },
+        {
+          "name": "lora_name",
+          "type": "*",
+          "link": 91
+        },
+        {
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": 89
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            124
+          ]
+        }
+      ],
+      "title": "LoRA 1",
+      "properties": {
+        "Node name for S&R": "RMSOptionalLoraLoaderModelOnly",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        1
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 4448,
+      "type": "GetImageSize",
+      "pos": [
+        781.8860748096683,
+        722.3524615465199
+      ],
+      "size": [
+        162.8169921875,
+        66
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 132
+        }
+      ],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            80
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            81
+          ]
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GetImageSize",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 4457,
+      "type": "RandomNoise",
+      "pos": [
+        983.9363282276373,
+        251.31130818181865
+      ],
+      "size": [
+        210,
+        82
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise_seed",
+          "type": "INT",
+          "widget": {
+            "name": "noise_seed"
+          },
+          "link": 106
+        }
+      ],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            92
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomNoise",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        0,
+        "randomize"
+      ]
+    }
+  ],
+  "links": [
+    [
+      66,
+      4428,
+      0,
+      4427,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      67,
+      4429,
+      0,
+      4427,
+      1,
+      "LATENT"
+    ],
+    [
+      68,
+      4455,
+      0,
+      4428,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      69,
+      4430,
+      0,
+      4428,
+      1,
+      "LATENT"
+    ],
+    [
+      70,
+      4449,
+      0,
+      4429,
+      0,
+      "IMAGE"
+    ],
+    [
+      71,
+      4434,
+      0,
+      4429,
+      1,
+      "VAE"
+    ],
+    [
+      73,
+      4434,
+      0,
+      4430,
+      1,
+      "VAE"
+    ],
+    [
+      74,
+      "FS:bridge_in",
+      1,
+      4432,
+      0,
+      "COMBO"
+    ],
+    [
+      75,
+      "FS:bridge_in",
+      0,
+      4433,
+      0,
+      "COMBO"
+    ],
+    [
+      76,
+      "FS:bridge_in",
+      2,
+      4434,
+      0,
+      "COMBO"
+    ],
+    [
+      77,
+      4460,
+      0,
+      4435,
+      0,
+      "STITCHER"
+    ],
+    [
+      78,
+      4446,
+      0,
+      4435,
+      1,
+      "IMAGE"
+    ],
+    [
+      79,
+      "FS:bridge_in",
+      18,
+      4437,
+      0,
+      "INT"
+    ],
+    [
+      80,
+      4448,
+      0,
+      4437,
+      1,
+      "INT"
+    ],
+    [
+      81,
+      4448,
+      1,
+      4437,
+      2,
+      "INT"
+    ],
+    [
+      82,
+      "FS:lora_3",
+      0,
+      4438,
+      0,
+      "MODEL"
+    ],
+    [
+      83,
+      4427,
+      0,
+      4438,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      84,
+      "FS:negative_reference",
+      0,
+      4438,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      85,
+      4430,
+      0,
+      4440,
+      0,
+      "LATENT"
+    ],
+    [
+      86,
+      4460,
+      2,
+      4440,
+      1,
+      "MASK"
+    ],
+    [
+      87,
+      4455,
+      0,
+      4441,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      89,
+      "FS:bridge_in",
+      4,
+      4443,
+      2,
+      "FLOAT"
+    ],
+    [
+      90,
+      4433,
+      0,
+      4443,
+      0,
+      "MODEL"
+    ],
+    [
+      91,
+      "FS:bridge_in",
+      3,
+      4443,
+      1,
+      "*"
+    ],
+    [
+      92,
+      4457,
+      0,
+      4444,
+      0,
+      "NOISE"
+    ],
+    [
+      93,
+      4438,
+      0,
+      4444,
+      1,
+      "GUIDER"
+    ],
+    [
+      94,
+      4439,
+      0,
+      4444,
+      2,
+      "SAMPLER"
+    ],
+    [
+      95,
+      4437,
+      0,
+      4444,
+      3,
+      "SIGMAS"
+    ],
+    [
+      96,
+      4440,
+      0,
+      4444,
+      4,
+      "LATENT"
+    ],
+    [
+      97,
+      4444,
+      0,
+      4446,
+      0,
+      "LATENT"
+    ],
+    [
+      98,
+      4434,
+      0,
+      4446,
+      1,
+      "VAE"
+    ],
+    [
+      104,
+      "FS:bridge_in",
+      16,
+      4455,
+      1,
+      "STRING"
+    ],
+    [
+      105,
+      4432,
+      0,
+      4455,
+      0,
+      "CLIP"
+    ],
+    [
+      106,
+      "FS:bridge_in",
+      17,
+      4457,
+      0,
+      "INT"
+    ],
+    [
+      107,
+      "FS:bridge_in",
+      20,
+      4460,
+      10,
+      "FLOAT"
+    ],
+    [
+      108,
+      "FS:bridge_in",
+      21,
+      4460,
+      8,
+      "INT"
+    ],
+    [
+      109,
+      "FS:bridge_in",
+      21,
+      4460,
+      9,
+      "INT"
+    ],
+    [
+      110,
+      "FS:bridge_in",
+      9,
+      4460,
+      0,
+      "IMAGE"
+    ],
+    [
+      123,
+      "FS:bridge_in",
+      6,
+      "FS:lora_2",
+      2,
+      "FLOAT"
+    ],
+    [
+      124,
+      4443,
+      0,
+      "FS:lora_2",
+      0,
+      "MODEL"
+    ],
+    [
+      125,
+      "FS:bridge_in",
+      5,
+      "FS:lora_2",
+      1,
+      "*"
+    ],
+    [
+      126,
+      "FS:bridge_in",
+      8,
+      "FS:lora_3",
+      2,
+      "FLOAT"
+    ],
+    [
+      127,
+      "FS:lora_2",
+      0,
+      "FS:lora_3",
+      0,
+      "MODEL"
+    ],
+    [
+      128,
+      "FS:bridge_in",
+      7,
+      "FS:lora_3",
+      1,
+      "*"
+    ],
+    [
+      129,
+      4435,
+      0,
+      "FS:bridge_out",
+      0,
+      "IMAGE"
+    ],
+    [
+      130,
+      "FS:bridge_in",
+      19,
+      "FS:bridge_out",
+      1,
+      "BOOLEAN"
+    ],
+    [
+      132,
+      4460,
+      1,
+      4448,
+      0,
+      "IMAGE"
+    ],
+    [
+      136,
+      4441,
+      0,
+      "FS:negative_source",
+      0,
+      "CONDITIONING"
+    ],
+    [
+      137,
+      4430,
+      0,
+      "FS:negative_source",
+      1,
+      "LATENT"
+    ],
+    [
+      138,
+      "FS:negative_source",
+      0,
+      "FS:negative_reference",
+      0,
+      "CONDITIONING"
+    ],
+    [
+      139,
+      4429,
+      0,
+      "FS:negative_reference",
+      1,
+      "LATENT"
+    ],
+    [
+      141,
+      4460,
+      1,
+      4430,
+      0,
+      "IMAGE"
+    ],
+    [
+      142,
+      "FS:bridge_in",
+      10,
+      "4460",
+      1,
+      "MASK"
+    ],
+    [
+      143,
+      "FS:bridge_in",
+      12,
+      "4449",
+      0,
+      "IMAGE"
+    ],
+    [
+      144,
+      "FS:bridge_in",
+      21,
+      4449,
+      1,
+      "INT"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ue_links": [],
+    "ds": {
+      "scale": 0.8264462809917354,
+      "offset": [
+        709.7066936505939,
+        8.550047003529983
+      ]
+    },
+    "frontendVersion": "1.45.21",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true,
+    "reroutes": [
+      {
+        "id": 5,
+        "pos": [
+          -222.6193121137147,
+          258.1120302497343
+        ],
+        "linkIds": [
+          75
+        ]
+      },
+      {
+        "id": 9,
+        "pos": [
+          -439.6859564008211,
+          67.44531882395346
+        ],
+        "linkIds": [
+          91
+        ]
+      },
+      {
+        "id": 10,
+        "parentId": 9,
+        "pos": [
+          153.78886308770356,
+          66.46389488416537
+        ],
+        "linkIds": [
+          91
+        ]
+      },
+      {
+        "id": 11,
+        "pos": [
+          -406.085922831486,
+          83.51197989573055
+        ],
+        "linkIds": [
+          89
+        ]
+      },
+      {
+        "id": 12,
+        "parentId": 11,
+        "pos": [
+          120.09537309746854,
+          82.63057274061056
+        ],
+        "linkIds": [
+          89
+        ]
+      },
+      {
+        "id": 13,
+        "pos": [
+          -309.15256711859456,
+          129.04531882395347
+        ],
+        "linkIds": [
+          125
+        ]
+      },
+      {
+        "id": 14,
+        "parentId": 13,
+        "pos": [
+          462.60212280059955,
+          126.48721702772019
+        ],
+        "linkIds": [
+          125
+        ]
+      },
+      {
+        "id": 15,
+        "pos": [
+          -276.8858556928134,
+          143.71199668039873
+        ],
+        "linkIds": [
+          123
+        ]
+      },
+      {
+        "id": 16,
+        "parentId": 15,
+        "pos": [
+          430.33554565216184,
+          142.62053917127508
+        ],
+        "linkIds": [
+          123
+        ]
+      },
+      {
+        "id": 17,
+        "pos": [
+          -184.485855692814,
+          181.8453188239533
+        ],
+        "linkIds": [
+          128
+        ]
+      },
+      {
+        "id": 18,
+        "parentId": 17,
+        "pos": [
+          710.4689013650562,
+          180.28725059705627
+        ],
+        "linkIds": [
+          128
+        ]
+      },
+      {
+        "id": 19,
+        "pos": [
+          -150.35249997992418,
+          198.91199668039857
+        ],
+        "linkIds": [
+          126
+        ]
+      },
+      {
+        "id": 20,
+        "parentId": 19,
+        "pos": [
+          682.6022570779463,
+          198.35389488416527
+        ],
+        "linkIds": [
+          126
+        ]
+      },
+      {
+        "id": 21,
+        "pos": [
+          -436.41693243531125,
+          1019.3196498873003
+        ],
+        "linkIds": [
+          109
+        ]
+      },
+      {
+        "id": 22,
+        "pos": [
+          -399.8749993636602,
+          994.9423348889813
+        ],
+        "linkIds": [
+          108
+        ]
+      },
+      {
+        "id": 23,
+        "pos": [
+          -351.68008701846725,
+          1161.4092209037544
+        ],
+        "linkIds": [
+          107
+        ]
+      },
+      {
+        "id": 25,
+        "pos": [
+          1414.6094195268088,
+          685.2569179838291
+        ],
+        "linkIds": [
+          77
+        ]
+      },
+      {
+        "id": 26,
+        "pos": [
+          -259.9089367586117,
+          278.5925759122485
+        ],
+        "linkIds": [
+          74
+        ]
+      },
+      {
+        "id": 28,
+        "pos": [
+          -302.4422924715023,
+          302.0592873380296
+        ],
+        "linkIds": [
+          76
+        ]
+      },
+      {
+        "id": 34,
+        "parentId": 36,
+        "pos": [
+          781.1753776818492,
+          706.6136652218055
+        ],
+        "linkIds": [
+          132
+        ]
+      },
+      {
+        "id": 36,
+        "pos": [
+          245.12869160497078,
+          707.100998919059
+        ],
+        "linkIds": [
+          132,
+          141
+        ]
+      },
+      {
+        "id": 37,
+        "pos": [
+          -48.36288810571979,
+          824.1572442279564
+        ],
+        "linkIds": [
+          143
+        ]
+      },
+      {
+        "id": 38,
+        "pos": [
+          134.52971189428052,
+          560.3728442279569
+        ],
+        "linkIds": [
+          104
+        ]
+      },
+      {
+        "id": 39,
+        "pos": [
+          -345.8402881057184,
+          436.9528442279577
+        ],
+        "linkIds": [
+          110
+        ]
+      }
+    ],
+    "pixaromaGroups": [],
+    "linkExtensions": [
+      {
+        "id": 74,
+        "parentId": 26
+      },
+      {
+        "id": 75,
+        "parentId": 5
+      },
+      {
+        "id": 76,
+        "parentId": 28
+      },
+      {
+        "id": 77,
+        "parentId": 25
+      },
+      {
+        "id": 89,
+        "parentId": 12
+      },
+      {
+        "id": 91,
+        "parentId": 10
+      },
+      {
+        "id": 104,
+        "parentId": 38
+      },
+      {
+        "id": 110,
+        "parentId": 39
+      },
+      {
+        "id": 123,
+        "parentId": 16
+      },
+      {
+        "id": 125,
+        "parentId": 14
+      },
+      {
+        "id": 126,
+        "parentId": 20
+      },
+      {
+        "id": 128,
+        "parentId": 18
+      },
+      {
+        "id": 132,
+        "parentId": 34
+      },
+      {
+        "id": 141,
+        "parentId": 36
+      },
+      {
+        "id": 143,
+        "parentId": 37
+      },
+      {
+        "id": 108,
+        "parentId": 22
+      },
+      {
+        "id": 109,
+        "parentId": 21
+      },
+      {
+        "id": 107,
+        "parentId": 23
+      }
+    ]
+  },
+  "version": 0.4
+}

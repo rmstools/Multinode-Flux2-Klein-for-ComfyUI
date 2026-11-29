@@ -1,0 +1,511 @@
+/* Approved Forge proportions. All surfaces inherit the selected material theme. */
+.rms-one.ro-forge { --ro-rail-width:44px; --ro-side-panel-width:296px; --ro-layout-gap:12px; --forge-bottom:172px; --forge-input-width:324px; --control-gap:8px; --btn-border:transparent; --btn-on-shadow:none; --btn-on-border:transparent; }
+/* Composite the original translucent material over its approved preview backdrop,
+   then an opaque base. ComfyUI can never participate in the theme's colors. */
+.rms-one.ro-forge { background-color:var(--forge-base,var(--card)); background-image:var(--forge-shell-image,none),linear-gradient(var(--card),var(--card)),var(--forge-backdrop,none); }
+.rms-one.ro-forge :is(.ro-work,.ro-forge-right) > .ro-side { background-image:var(--forge-prompt-image,none); }
+.rms-one.ro-forge .ro-head { min-height:50px; padding:10px 16px; border:0; background:transparent; }
+.rms-one.ro-forge .ro-shell { padding:0 12px 12px; gap:12px; }
+.rms-one.ro-forge .ro-rail { background:var(--forge-rail,var(--col)); border:0; border-radius:24px; padding:4px 0 8px; overflow:hidden; }
+/* Leave room inside the scroll clip for the first button and its hover outline. */
+.rms-one.ro-forge .ro-rail > .ro-rail-modes { gap:6px; padding:4px 0; scroll-padding-block:4px; }
+.rms-one.ro-forge .ro-rail .ro-rail-btn.ro-hover-lift { transform:none; }
+.rms-one.ro-forge .ro-rail .ro-rail-btn { width:36px; height:36px; flex-basis:36px; border-radius:50%; color:var(--muted); }
+.rms-one.ro-forge .ro-rail .ro-rail-btn.is-active { color:var(--acc); }
+.rms-one.ro-forge .ro-rail .ro-rail-btn.is-active::before { display:none; }
+.rms-one.ro-forge .ro-stack { gap:12px; min-width:0; }
+.rms-one.ro-forge .ro-work { position:relative; flex:1; min-height:0; gap:12px; padding:0; overflow:visible; }
+.rms-one.ro-forge .ro-view { order:0; min-width:0; border:0; border-radius:20px; background:var(--forge-viewport,var(--surf-deep)); padding:12px; overflow:hidden; }
+.rms-one.ro-forge .ro-side { order:1; width:var(--ro-side-panel-width); min-width:var(--ro-side-panel-width); padding:20px; border:0; border-radius:20px; background:var(--forge-prompt,var(--col)); color:var(--forge-prompt-text,var(--txt)); gap:12px; overflow:visible; }
+.rms-one.ro-forge .ro-side-prompt { display:flex; flex-direction:column; flex:1; min-height:0; margin:0; gap:10px; }
+.rms-one.ro-forge .ro-side-prompt-head { position:relative; min-height:22px; }
+.rms-one.ro-forge .ro-side-prompt .ro-prompt-lbl { color:inherit; font-size:11px; text-transform:none; letter-spacing:0; }
+.rms-one.ro-forge .ro-side-prompt-folder { display:none; }
+.rms-one.ro-forge .ro-prompt-mode-switch { margin:0; background:color-mix(in srgb,currentColor 7%,transparent); border:0; border-radius:8px; padding:3px; }
+.rms-one.ro-forge .ro-prompt-mode-btn { border:0; height:30px; min-width:0; padding:0 5px; color:inherit; font-size:10px; border-radius:7px; }
+.rms-one.ro-forge .ro-prompt-mode-btn.is-active { background:var(--card); color:var(--txt); box-shadow:none; }
+.rms-one.ro-forge .ro-target-row { display:flex; align-items:center; padding:0 9px; background:color-mix(in srgb,currentColor 7%,transparent); border-radius:8px; }
+.rms-one.ro-forge .ro-target-input { min-width:0; background:transparent; border:0; color:inherit; height:32px; }
+.rms-one.ro-forge .ro-side-prompt textarea { flex:1; min-height:60px; height:auto; width:100%; padding:4px 0; resize:none; border:0; border-radius:0; background:transparent; color:inherit; font:13px/1.75 var(--sans); box-shadow:none; }
+.rms-one.ro-forge .ro-gen-wrap { padding:0; border:0; background:transparent; display:flex; gap:8px; }
+.rms-one.ro-forge .ro-gen-wrap .ro-generate { flex:1; }
+.rms-one.ro-forge .ro-stop-generate:disabled { display:none; }
+.rms-one.ro-forge .ro-generate { min-height:38px; border:0; border-radius:999px; background:var(--card); color:var(--txt); box-shadow:none; }
+.rms-one.ro-forge .ro-mode-settings-toggle { display:none; }
+.rms-one.ro-forge .ro-forge-bottom { display:grid; grid-template-columns:minmax(0,1fr) var(--ro-side-panel-width); grid-template-rows:minmax(0,1fr); gap:0; height:var(--forge-bottom); min-height:0; flex:0 0 var(--forge-bottom); background:var(--col); border-radius:20px; overflow:visible; }
+.rms-one.ro-forge .ro-forge-bottom.has-inputs { grid-template-columns:var(--forge-input-width) minmax(0,1fr) var(--ro-side-panel-width); }
+.rms-one.ro-forge .ro-forge-inputs { padding:8px 14px; min-width:0; background:var(--col); border-radius:20px; margin-right:12px; }
+.rms-one.ro-forge .ro-forge-inputs[hidden] { display:none; }
+.rms-one.ro-forge .ro-uploads { height:100%; margin:0; gap:12px; align-items:center; }
+.rms-one.ro-forge .ro-slot-wrap { flex:1; min-width:0; max-width:144px; height:100%; align-items:center; justify-content:center; gap:6px; }
+.rms-one.ro-forge .ro-slot { width:min(100%,calc(var(--forge-bottom) - 36px)); height:auto; flex:0 0 auto; aspect-ratio:1; border:0; border-radius:12px; background:var(--surf); }
+.rms-one.ro-forge .ro-slot-cap { position:static; order:-1; flex:0 0 auto; width:100%; color:var(--txt); font:10px/14px var(--sans); letter-spacing:0; text-transform:none; text-shadow:none; }
+.rms-one.ro-forge .ro-slot-size-cap { display:none; }
+.rms-one.ro-forge .ro-forge-settings { min-width:0; min-height:0; padding:16px; overflow:visible; }
+.rms-one.ro-forge .ro-side-scroll { height:100%; min-width:0; padding:0; overflow:visible; }
+.rms-one.ro-forge .ro-mode-settings-content { display:flex; gap:16px; height:100%; min-height:0; overflow:visible; }
+.rms-one.ro-forge .ro-forge-controls { flex:1; min-width:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(2,1fr); grid-auto-flow:row; gap:12px 16px; align-items:center; }
+.rms-one.ro-forge .ro-forge-controls:not(.ro-forge-mode-controls) > :nth-child(3) { grid-column:3; grid-row:1; }
+.rms-one.ro-forge .ro-forge-controls:not(.ro-forge-mode-controls) > :nth-child(4) { grid-column:1; grid-row:2; }
+.rms-one.ro-forge .ro-block { margin:0; min-width:0; }
+.rms-one.ro-forge .ro-label, .rms-one.ro-forge .ro-format-trigger-label, .rms-one.ro-forge .ro-models-label { display:flex; align-items:center; gap:6px; margin:0 0 6px; color:var(--txt); font:10px var(--sans); text-transform:none; letter-spacing:0; }
+.rms-one.ro-forge .ro-label > span:first-child { display:flex; align-items:center; gap:6px; }
+.rms-one.ro-forge .ro-label i, .rms-one.ro-forge .ro-format-trigger-label i, .rms-one.ro-forge .ro-models-label i { color:var(--acc); }
+.rms-one.ro-forge .ro-label .v { font-size:9px; color:var(--muted); }
+.rms-one.ro-forge .ro-seg { height:32px; padding:3px; border:0; border-radius:8px; background:var(--surf); gap:3px; }
+.rms-one.ro-forge .ro-seg .ro-chip { min-height:0; height:26px; padding:0 3px; border:0; border-radius:6px; background:transparent; color:var(--muted); font-size:10px; box-shadow:none; }
+.rms-one.ro-forge .ro-seg .ro-chip.is-active { background:var(--surf-hi); color:var(--txt); box-shadow:none; }
+.rms-one.ro-forge .ro-range { height:32px; margin:0; padding:0; background:transparent; accent-color:var(--acc); }
+.rms-one.ro-forge .ro-range::-webkit-slider-runnable-track { height:3px; background:var(--range-track); border:0; }
+.rms-one.ro-forge .ro-range::-webkit-slider-thumb { background:var(--acc); width:14px; height:14px; margin-top:-5.5px; border:0; box-shadow:none; }
+.rms-one.ro-forge .ro-generation-pickers { flex:0 0 calc(25% - 12px); min-width:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,1fr); gap:12px 8px; margin:0; align-items:center; }
+.rms-one.ro-forge .ro-format-picker, .rms-one.ro-forge .ro-models { position:relative; min-width:0; margin:0; border:0; padding:0; background:transparent; overflow:visible; }
+.rms-one.ro-forge .ro-format-trigger, .rms-one.ro-forge .ro-models-head { display:flex; align-items:center; height:32px; min-height:32px; padding:0 10px; gap:6px; border:0; border-radius:8px; background:var(--surf); color:var(--txt); font:10px var(--sans); }
+.rms-one.ro-forge .ro-format-trigger-value, .rms-one.ro-forge .ro-model-value { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:10px var(--sans); }
+.rms-one.ro-forge .ro-format-trigger::after { opacity:.5; }
+.rms-one.ro-forge .ro-format-menu, .rms-one.ro-forge .ro-models-body, .rms-one.ro-forge .ro-forge-popup { position:absolute; z-index:200; bottom:100%; top:auto; right:0; left:auto; width:250px; max-height:min(500px,65vh); padding:14px; border:0; border-radius:14px; background:var(--col); color:var(--txt); box-shadow:0 12px 32px #0003; overflow:auto; transform:none; }
+.rms-one.ro-forge .ro-models-body { width:340px; }
+.rms-one.ro-forge .ro-format-option { border:0; min-height:28px; border-radius:7px; background:var(--surf); color:var(--txt); font-size:10px; }
+.rms-one.ro-forge .ro-format-option.is-active { background:var(--surf-hi); color:var(--txt); }
+.rms-one.ro-forge .ro-forge-cards { min-width:0; min-height:0; padding:16px 16px 14px 0; display:flex; flex-direction:column; gap:4px; }
+.rms-one.ro-forge .ro-forge-card-head { display:flex; align-items:center; gap:4px; min-height:22px; flex:0 0 22px; }
+.rms-one.ro-forge .ro-forge-card-head .ro-forge-caption { margin-right:auto; white-space:nowrap; }
+.rms-one.ro-forge .ro-forge-card-head .ro-rail-card-type { display:flex; flex:0 0 auto; gap:3px; }
+.rms-one.ro-forge .ro-forge-card-head .ro-card-type-btn { border:0; background:transparent; color:var(--muted); border-radius:6px; }
+.rms-one.ro-forge .ro-forge-card-head .ro-card-type-btn.is-active { background:var(--surf-hi); color:var(--acc); }
+.rms-one.ro-forge .ro-forge-card-view { position:relative; }
+.rms-one.ro-forge .ro-forge-card-view .ro-forge-icon { width:24px; height:22px; color:var(--muted); }
+.rms-one.ro-forge .ro-forge-card-view .ro-forge-popup { top:auto; bottom:100%; width:170px; }
+.rms-one.ro-forge .ro-rail-card-type { flex-direction:row; width:auto; height:22px; flex:0 0 22px; justify-content:flex-start; }
+.rms-one.ro-forge .ro-card-type-btn { width:24px; height:22px; flex:0 0 24px; }
+.rms-one.ro-forge .ro-action-chip.ro-hover-lift { transform:none; }
+.rms-one.ro-forge .ro-format-pickers.ro-format-pickers-up .ro-format-menu { bottom:100%; }
+.rms-one.ro-forge .ro-forge-caption { font-size:10px; }
+.rms-one.ro-forge .ro-dock { flex:1; min-height:0; padding:0; margin:0; border:0; background:transparent; display:flex; flex-direction:column; overflow:hidden; }
+.rms-one.ro-forge .ro-action-chips { display:flex; flex-direction:column; gap:6px; padding:0 5px 0 0; overflow:auto; min-height:0; width:100%; }
+.rms-one.ro-forge .ro-action-chip { position:relative; flex:0 0 28px; flex-direction:row; width:100%; min-width:0; height:28px; padding:0 10px; display:flex; align-items:center; justify-content:flex-start; gap:8px; border:0; border-radius:7px; background:var(--surf); color:var(--txt); box-shadow:none; }
+.rms-one.ro-forge .ro-action-chip.is-active { background:var(--surf-hi); color:var(--txt); box-shadow:none; }
+.rms-one.ro-forge .ro-action-card-preview { position:static; width:16px; height:18px; flex:0 0 16px; background:transparent; }
+.rms-one.ro-forge .ro-action-card-preview svg { width:16px; height:16px; }
+.rms-one.ro-forge .ro-action-custom-label { position:static; display:block; width:auto; min-height:0; padding:0; max-width:46%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:left; font:10px var(--sans); background:none; color:inherit; }
+.rms-one.ro-forge .ro-action-description { margin-left:auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted); font:9px var(--sans); }
+.rms-one.ro-forge .ro-action-delete { position:static; margin-left:2px; flex:0 0 12px; }
+.rms-one.ro-forge[data-card-view=list] .ro-action-chip { height:32px; min-height:32px; flex-basis:32px; }
+.rms-one.ro-forge[data-card-view=grid] .ro-action-chips { display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:48px; }
+.rms-one.ro-forge[data-card-view=grid] .ro-action-chip { height:48px; flex-wrap:wrap; gap:3px; }
+.rms-one.ro-forge[data-card-view=grid] .ro-action-description { width:100%; margin:0; }
+.rms-one.ro-forge[data-card-view=tiles] .ro-action-chips { display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:68px; }
+.rms-one.ro-forge[data-card-view=tiles] .ro-action-chip { height:68px; flex-direction:column; justify-content:center; padding:5px; gap:4px; }
+.rms-one.ro-forge[data-card-view=tiles] .ro-action-custom-label { max-width:100%; }
+.rms-one.ro-forge[data-card-view=tiles] .ro-action-description { display:none; }
+.rms-one.ro-forge .ro-bottom { flex:0 0 18px; min-height:18px; padding:0 5px; border:0; background:transparent; }
+.rms-one.ro-forge .ro-recent { position:absolute; top:0; bottom:0; right:calc(var(--ro-side-panel-width) + 12px); z-index:100; box-shadow:0 8px 24px #0004; }
+.rms-one.ro-forge .ro-mode-workflow-open { width:28px; min-width:28px; min-height:28px; margin-left:8px; padding:4px; border:0; background:transparent; color:var(--acc); }
+.rms-one.ro-forge .ro-forge-appearance, .rms-one.ro-forge .ro-forge-save { position:relative; }
+.rms-one.ro-forge .ro-forge-save[hidden] { display:none; }
+.rms-one.ro-forge .ro-forge-icon { display:flex; align-items:center; justify-content:center; width:26px; height:26px; padding:0; border:0; border-radius:6px; color:inherit; background:transparent; cursor:pointer; }
+.rms-one.ro-forge .ro-forge-popup { display:none; top:100%; bottom:auto; gap:10px; }
+.rms-one.ro-forge .ro-settings-theme .ro-theme-tiles { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 16px; }
+.rms-one.ro-forge .ro-settings-theme .ro-theme-tile { display:inline-flex; align-items:center; justify-content:flex-start; gap:7px; width:auto; min-width:0; height:30px; min-height:30px; aspect-ratio:auto; padding:0 10px; border:1px solid var(--drawer-border, #ffffff18); border-radius:16px; background:var(--drawer-control-bg, #ffffff08) !important; color:var(--drawer-fg, #e8e9e3); box-shadow:none !important; cursor:pointer; transform:none; }
+.rms-one.ro-forge .ro-settings-theme .ro-theme-tile::before { content:""; display:block; position:static; flex:0 0 13px; width:13px; height:13px; border-radius:50%; background:var(--theme-preview); box-shadow:inset 0 0 0 1px #ffffff25; }
+.rms-one.ro-forge .ro-settings-theme .ro-theme-tile::after { display:none; }
+.rms-one.ro-forge .ro-settings-theme .ro-theme-tile.is-active { background:#d9decf !important; color:#22291f; border-color:transparent; }
+.rms-one.ro-forge .ro-settings-theme .ro-theme-tile-label { position:static; display:block; padding:0; font:10px var(--sans); text-transform:none; letter-spacing:0; background:none; color:inherit; white-space:nowrap; }
+.rms-one.ro-forge .ro-settings-theme .ro-theme-template-new::before { display:none; }
+.rms-one.ro-forge .ro-settings-theme .ro-theme-template-plus { font:16px var(--sans); transform:none; }
+.rms-one.ro-forge .is-open > .ro-forge-popup { display:flex; flex-direction:column; }
+.rms-one.ro-forge .ro-forge-compare { position:absolute; top:8px; right:8px; display:flex; gap:4px; z-index:25; padding:4px; border-radius:20px; background:var(--card); }
+.rms-one.ro-forge .ro-forge-compare button { border:0; border-radius:16px; color:var(--muted); background:transparent; font:9px var(--sans); padding:5px 9px; }
+.rms-one.ro-forge .ro-forge-compare button.is-active { background:var(--surf-hi); color:var(--txt); }
+.rms-one.ro-forge .ro-forge-compare button[hidden] { display:none; }
+.rms-one.ro-forge .ro-forge-compare { max-width:calc(100% - 16px); flex-wrap:wrap; justify-content:flex-end; align-items:center; }
+.rms-one.ro-forge .ro-forge-compare .ro-viewport-actions { position:static; flex-direction:row; align-items:center; gap:4px; padding:0; z-index:auto; }
+.rms-one.ro-forge .ro-forge-compare .ro-viewport-action { display:inline-flex; justify-content:center; align-items:center; gap:3px; width:auto; min-width:0; height:auto; min-height:0; padding:5px 9px; border:0; border-radius:16px; font:9px var(--sans); color:var(--muted); background:transparent; backdrop-filter:none; box-shadow:none; }
+.rms-one.ro-forge .ro-forge-compare .ro-viewport-action.is-active { background:var(--surf-hi); color:var(--txt); }
+.rms-one.ro-forge .ro-forge-compare .ro-viewport-count { position:static; min-width:0; font:inherit; color:inherit; }
+.rms-one.ro-forge.ro-editor-open .ro-forge-compare, .rms-one.ro-forge.ro-technical-viewport-fullscreen .ro-forge-compare { display:none; }
+/* Every sampler uses Inpaint's three columns, with Steps at column 3 / row 2. */
+.rms-one.ro-forge .ro-forge-mode-controls > * { min-width:0; margin:0 !important; }
+.rms-one.ro-forge .ro-forge-presets .ro-format-trigger-label { position:relative; overflow:visible; }
+.rms-one.ro-forge .ro-forge-presets .ro-format-trigger-value { margin-left:auto; color:var(--muted); font-size:9px; }
+.rms-one.ro-forge .ro-forge-picker-more { position:relative; flex:0 0 auto; }
+.rms-one.ro-forge .ro-forge-picker-more > .ro-format-trigger { width:18px; height:16px; min-height:0; padding:0; justify-content:center; background:transparent; color:var(--acc); }
+.rms-one.ro-forge .ro-forge-picker-more > .ro-format-trigger::after { display:none; }
+.rms-one.ro-forge .ro-forge-extra { position:relative; }
+.rms-one.ro-forge .ro-forge-extra > .ro-forge-popup { display:none; width:320px; top:auto; bottom:100%; }
+.rms-one.ro-forge .ro-forge-extra.is-open > .ro-forge-popup { display:grid; gap:12px; }
+.rms-one.ro-forge .ro-forge-extra > .ro-format-trigger { width:100%; }
+.rms-one.ro-forge .ro-forge-extensions { margin:0; }
+.rms-one.ro-forge .ro-forge-extensions .ro-op-anchor-controls { padding:0; gap:12px; border:0; background:transparent; }
+.rms-one.ro-forge .ro-forge-extensions .ro-op-slider-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); height:60px; gap:4px 12px; }
+.rms-one.ro-forge .ro-forge-extensions .ro-op-slider { min-width:0; grid-template-columns:12px minmax(0,1fr) 28px; }
+.rms-one.ro-forge .ro-forge-extensions .ro-op-anchor { width:54px; height:48px; grid-template-columns:repeat(3,16px); grid-template-rows:repeat(3,14px); gap:2px; }
+.rms-one.ro-forge .ro-forge-extensions .ro-op-anchor-cell { font-size:10px; }
+.rms-one.ro-forge .ro-forge-extensions .ro-op-cap { margin:0 0 2px; font-size:9px; }
+
+.rms-one.ro-forge .ro-action-card-preview.is-vector { display:flex; align-items:center; justify-content:center; color:var(--acc); }
+.rms-one.ro-forge .ro-action-card-preview .ro-action-card-ph { font-size:14px !important; }
+.rms-one.ro-forge.ro-editor-fullscreen .ro-forge-bottom, .rms-one.ro-forge.ro-technical-viewport-fullscreen .ro-forge-bottom { display:none; }
+@container (max-width:1250px) {
+  .rms-one.ro-forge .ro-forge-bottom { --forge-input-width:220px; }
+  .rms-one.ro-forge .ro-forge-inputs { padding:10px; display:flex; align-items:center; }
+  .rms-one.ro-forge .ro-uploads { height:auto; width:100%; gap:8px; }
+  .rms-one.ro-forge .ro-slot-wrap { height:auto; }
+  .rms-one.ro-forge .ro-forge-settings { padding:12px; }
+  .rms-one.ro-forge .ro-forge-cards { padding-top:14px; }
+  .rms-one.ro-forge .ro-mode-settings-content { gap:10px; }
+  .rms-one.ro-forge .ro-forge-controls { gap:10px 8px; }
+  .rms-one.ro-forge .ro-generation-pickers { flex-basis:calc(25% - 6.5px); }
+}
+@container (max-width:1000px) {
+  .rms-one.ro-forge .ro-side { --ro-side-panel-width:220px; padding:14px; }
+  .rms-one.ro-forge .ro-forge-bottom { --ro-side-panel-width:220px; --forge-input-width:150px; }
+  .rms-one.ro-forge .ro-forge-settings { overflow:auto; }
+  .rms-one.ro-forge .ro-mode-settings-content { min-width:540px; }
+}
+
+.rms-one.ro-forge .ro-forge-presets > .ro-seg { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.rms-one.ro-forge .ro-forge-mode-controls > .ro-block:not(.ro-forge-extra) { min-height:52px; }
+
+.rms-one.ro-forge .ro-forge-picker-more > .ro-format-menu { left:0; right:auto; }
+
+/* Outpaint keeps the anchor beside Feather, leaving both extension columns clear. */
+.rms-one.ro-forge .ro-forge-feather-anchor { display:grid; grid-template-columns:60px minmax(0,1fr); grid-template-rows:minmax(0,1fr); height:54px; gap:12px; align-items:center; min-width:0; }
+.rms-one.ro-forge .ro-forge-feather-anchor .ro-op-anchorbox { padding:0; border:0; background:transparent; gap:0; transform:translateY(11px); }
+.rms-one.ro-forge .ro-forge-feather-anchor .ro-op-anchor { width:60px; height:60px; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); gap:2px; }
+.rms-one.ro-forge .ro-forge-feather-anchor .ro-op-anchor-cell { font-size:10px; }
+.rms-one.ro-forge .ro-forge-extensions .ro-op-anchor-controls { grid-template-columns:minmax(0,1fr); }
+
+.rms-one.ro-forge .ro-forge-editor-actions > .ro-seg { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:3px !important; margin:0 !important; }
+.rms-one.ro-forge .ro-forge-editor-actions .ro-btn.ro-chip { min-height:26px !important; height:26px; padding:0 3px; font-weight:600 !important; white-space:nowrap; animation:none; }
+
+.rms-one.ro-forge .ro-forge-editor-actions > .ro-label { height:16px; justify-content:flex-start; }
+
+.rms-one.ro-forge .ro-forge-control-actions { height:100%; align-self:stretch; gap:16px !important; }
+.rms-one.ro-forge .ro-forge-control-actions > .ro-btn { height:100%; min-height:0 !important; border-radius:12px; }
+
+.rms-one.ro-forge .ro-forge-detector-panel { display:grid; grid-template-columns:minmax(68px,.8fr) minmax(158px,1.6fr) minmax(78px,.9fr); gap:12px; align-self:stretch; min-width:0; }
+.rms-one.ro-forge .ro-control-editor-actions { display:grid; grid-template-columns:minmax(0,1fr) !important; grid-template-rows:repeat(2,1fr); align-items:center; gap:12px !important; margin:0 !important; }
+.rms-one.ro-forge .ro-control-editor-actions .ro-btn { height:32px; min-height:32px !important; border:0; border-radius:8px; padding:0 5px; font:600 10px var(--sans); }
+.rms-one.ro-forge .ro-control-detectors { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,1fr); gap:12px 6px; align-items:center; min-width:0; }
+.rms-one.ro-forge .ro-control-detector-toggle { display:block; min-width:0; color:var(--txt); font:10px var(--sans); cursor:pointer; }
+.rms-one.ro-forge .ro-control-detector-toggle input { appearance:none; flex:0 0 26px; width:26px; height:14px; margin:0; background:var(--range-track); border-radius:10px; position:relative; cursor:pointer; }
+.rms-one.ro-forge .ro-control-detector-toggle input::after { content:''; position:absolute; top:2px; left:2px; width:10px; height:10px; border-radius:50%; background:var(--txt); }
+.rms-one.ro-forge .ro-control-detector-toggle input:checked { background:var(--acc); }
+.rms-one.ro-forge .ro-control-detector-toggle input:checked::after { left:14px; }
+.rms-one.ro-forge .ro-control-detector-toggle input:focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+.rms-one.ro-forge .ro-control-detector-options { display:grid; grid-template-rows:repeat(2,1fr); align-items:center; gap:12px; min-width:0; }
+.rms-one.ro-forge .ro-control-detector-value { width:100%; box-sizing:border-box; height:32px; border:0; border-radius:8px; padding:0 8px; background:var(--surf); color:var(--txt); font:10px var(--sans); }
+
+@media (max-width:1500px) {
+  .rms-one.ro-forge[data-forge-mode="controlnet"],
+  .rms-one.ro-forge[data-forge-mode="room_3d"] { --forge-input-width:200px; }
+}
+
+.rms-one.ro-forge .ro-control-toggle-surface { display:flex; align-items:center; justify-content:center; height:32px; border-radius:8px; background:var(--surf); }
+.rms-one.ro-forge .ro-control-action-field { min-width:0; }
+.rms-one.ro-forge .ro-forge-detector-panel .ro-label { display:block; height:14px; line-height:14px; margin:0 0 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+.rms-one.ro-forge .ro-control-detectors .ro-format-trigger-label { height:14px; line-height:14px; margin:0 0 6px; }
+.rms-one.ro-forge .ro-control-detectors .ro-format-trigger { width:100%; }
+
+/* One horizontal gutter across the bottom settings, including nested groups. */
+.rms-one.ro-forge .ro-forge-bottom { --forge-settings-gap:12px; }
+.rms-one.ro-forge .ro-forge-settings { padding-right:var(--forge-settings-gap); }
+.rms-one.ro-forge .ro-mode-settings-content,
+.rms-one.ro-forge .ro-forge-controls,
+.rms-one.ro-forge .ro-generation-pickers,
+.rms-one.ro-forge .ro-forge-detector-panel,
+.rms-one.ro-forge .ro-control-detectors { column-gap:var(--forge-settings-gap); }
+.rms-one.ro-forge .ro-generation-pickers { flex-basis:calc(25% - 9px); }
+.rms-one.ro-forge .ro-forge-detector-panel { grid-template-columns:minmax(54px,.8fr) minmax(132px,1.6fr) minmax(70px,.9fr); }
+
+.rms-one.ro-forge .ro-forge-room-project-panel { display:grid; grid-template-columns:minmax(70px,.8fr) minmax(0,5fr); column-gap:var(--forge-settings-gap); align-self:stretch; min-width:0; }
+.rms-one.ro-forge .ro-room-project-controls { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:repeat(2,1fr); gap:12px var(--forge-settings-gap); align-items:center; min-width:0; }
+.rms-one.ro-forge .ro-room-project-field { position:relative; min-width:0; }
+.rms-one.ro-forge .ro-room-project-field .ro-label,
+.rms-one.ro-forge .ro-room-editor-actions .ro-label { display:block; height:14px; line-height:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rms-one.ro-forge .ro-room-project-button,
+.rms-one.ro-forge .ro-room-project-value { display:block; box-sizing:border-box; width:100%; height:32px; min-width:0; padding:0 6px; border:0; border-radius:8px; background:var(--surf); color:var(--txt); font:10px var(--sans); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer; }
+.rms-one.ro-forge .ro-room-project-button:hover { background:var(--surf-hi); }
+.rms-one.ro-forge .ro-room-project-button:disabled { opacity:.4; cursor:default; }
+.rms-one.ro-forge .ro-room-project-field > .ro-forge-popup { top:auto; bottom:100%; width:160px; }
+.rms-one.ro-forge .ro-room-project-controls > input[hidden] { display:none; }
+
+/* Room has no upload column: give that space to projects, not to the common controls. */
+.rms-one.ro-forge[data-forge-mode="room_3d"] .ro-generation-pickers { flex-basis:calc((100% - var(--forge-input-width) - 36px) / 4); }
+.rms-one.ro-forge[data-forge-mode="room_3d"] .ro-forge-controls { grid-template-columns:repeat(2,minmax(0,1fr)) calc((100% - var(--forge-input-width) - 24px) / 3); }
+
+.rms-one.ro-forge .ro-control-detector-options .ro-format-trigger-label { height:14px; line-height:14px; margin:0 0 6px; }
+.rms-one .ro-control-mode-switch { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; padding:3px; margin:0 0 8px; border-radius:8px; background:color-mix(in srgb,var(--txt) 5%,transparent); }
+.rms-one .ro-control-mode-button { display:flex; align-items:center; justify-content:center; gap:7px; min-width:0; height:28px; padding:0 8px; border:0; border-radius:6px; background:transparent; color:var(--muted2); font:11px 'Segoe UI',sans-serif; cursor:pointer; }
+.rms-one .ro-control-mode-button.is-active { background:var(--forge-active-button-bg,var(--surf)); color:var(--forge-active-button-fg,var(--acc)); }
+.rms-one .ro-control-mode-button:disabled { cursor:wait; }
+.rms-one .ro-control-mode-button:focus-visible { outline:1px solid var(--acc); outline-offset:1px; }
+.rms-one.ro-forge .ro-control-detector-options .ro-format-trigger { width:100%; }
+/* Image dimensions use the same glass pill as the editor viewport controls. */
+.rms-one.ro-forge .ro-stage-badge,
+.rms-one.ro-forge .ro-preview-cap,
+.rms-one.ro-forge .ro-control-cap.ro-source-size-cap,
+.rms-one.ro-forge .ro-control-cap.ro-final-size-cap,
+.rms-one.ro-forge .rms-ic-canvas-dimensions-badge {
+  box-sizing:border-box; height:39px; min-height:39px; padding:0 12px!important; gap:6px;
+  background:color-mix(in srgb,var(--col,#353735) 85%,transparent)!important;
+  border:1px solid color-mix(in srgb,var(--txt,#eee9df) 13%,transparent)!important;
+  border-radius:24px!important; box-shadow:none!important;
+  backdrop-filter:blur(24px)!important; -webkit-backdrop-filter:blur(24px)!important;
+  color:var(--muted)!important; font:10px/37px 'Segoe UI',sans-serif!important;
+  letter-spacing:normal!important; text-transform:none!important;
+}
+.rms-one.ro-forge .ro-forge-appearance{display:flex;align-items:center;gap:2px}
+.rms-one.ro-forge .ro-forge-theme-list{display:flex;flex-direction:column;gap:3px;max-height:min(440px,65vh);overflow:auto}
+.rms-one.ro-forge .ro-forge-theme-option{display:flex;align-items:center;gap:9px;width:100%;min-height:32px;padding:6px 9px;border:0;border-radius:8px;background:transparent;color:var(--txt);font:11px 'Segoe UI',sans-serif;text-align:left;cursor:pointer}
+.rms-one.ro-forge .ro-forge-theme-option:hover,
+.rms-one.ro-forge .ro-forge-theme-option:focus-visible,
+.rms-one.ro-forge .ro-forge-theme-option[aria-selected="true"]{background:var(--surf-hi);outline:none}
+.rms-one.ro-forge .ro-forge-theme-swatch{width:14px;height:14px;border-radius:50%;flex:0 0 14px;border:1px solid #ffffff26}
+.rms-one.ro-forge .ro-head:has(.ro-forge-appearance.is-open){z-index:100}
+/* Match the editor's viewport HUD: 14px side / 15px top including the 12px view inset. */
+.rms-one.ro-forge .ro-stage-badge{left:2px;top:3px}
+.rms-one.ro-forge .ro-forge-compare{top:15px;right:14px;gap:7px;padding:4px 6px;height:39px;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--txt) 13%,transparent);border-radius:24px;background:color-mix(in srgb,var(--col) 85%,transparent);backdrop-filter:blur(24px);box-shadow:none;flex-wrap:nowrap}
+.rms-one.ro-forge .ro-forge-compare .ro-viewport-actions{gap:5px}
+.rms-one.ro-forge .ro-forge-compare .ro-viewport-action{position:relative;width:29px;min-width:29px;height:29px;min-height:29px;padding:0;border-radius:50%;font:10px 'Segoe UI',sans-serif}
+.rms-one.ro-forge .ro-forge-compare .ro-viewport-action svg{width:16px;height:16px}
+.rms-one.ro-forge .ro-forge-compare .ro-viewport-count{position:absolute;right:1px;bottom:0;min-width:9px;border-radius:4px;background:var(--col);font:8px/10px 'Segoe UI',sans-serif}
+
+/* Material themes use the same separate viewport and side-panel layout. */
+.rms-one.ro-forge.ro-compose-material:not(.ro-compose-studio-open) .ro-view,
+.rms-one.ro-forge.ro-compose-material.ro-compose-studio-open .rms-ic-studio .rms-ic-viewport{background-color:var(--card)!important;background-image:var(--forge-viewport-image)!important;box-shadow:none;border-radius:20px!important}
+.rms-one.ro-forge.ro-compose-material :is(.ro-work,.ro-forge-right)>.ro-side{--txt:var(--forge-compose-text);--txt-hi:var(--forge-compose-text);--txt-2:var(--forge-compose-text);--muted:var(--forge-compose-muted);--muted2:var(--forge-compose-muted);--col:var(--forge-compose-panel);--acc:var(--forge-compose-accent);background-color:var(--forge-compose-panel);color:var(--forge-compose-text)}
+/* One scroll container: keep every theme reachable inside the node/window. */
+.rms-one.ro-forge .ro-forge-appearance .ro-forge-popup{max-height:var(--theme-menu-height,60vh);box-sizing:border-box;overflow:hidden;flex-direction:column}
+.rms-one.ro-forge .ro-forge-theme-list{min-height:0;max-height:none;overflow-y:auto;flex:1 1 auto;padding-bottom:4px;scroll-padding:4px}
+.rms-one.ro-forge .ro-forge-theme-option{flex-shrink:0}
+
+/* Do not leave an empty pill in modes without viewport actions. */
+.rms-one.ro-forge .ro-forge-compare:not(:has(.ro-viewport-actions.show)):not(:has(>button:not([hidden]))){display:none}
+
+/* Match viewport controls to the outside size pill, not the Edit panel material. */
+.rms-one.ro-forge .rms-ic-studio .rms-ic-viewport-status,
+.rms-one.ro-forge .rms-ic-studio .cs-viewport-actions{
+ --cs-panel:color-mix(in srgb,var(--col) 85%,transparent);--cs-muted:var(--muted);--cs-text:var(--txt);--cs-line:color-mix(in srgb,var(--txt) 13%,transparent);
+ background:var(--cs-panel)!important;color:var(--muted)!important;border-color:var(--cs-line)!important;
+}
+.rms-one.ro-forge .ro-stage-badge{pointer-events:auto}
+.rms-one.ro-forge .ro-stage-fullscreen{display:grid;place-items:center;width:29px;height:29px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;flex:0 0 29px}
+.rms-one.ro-forge .ro-stage-fullscreen:hover{background:color-mix(in srgb,var(--txt) 13%,transparent)}
+.rms-one.ro-forge.ro-main-viewport-fullscreen :is(.ro-work,.ro-forge-right)>.ro-side,
+.rms-one.ro-forge.ro-main-viewport-fullscreen .ro-dock,
+.rms-one.ro-forge.ro-main-viewport-fullscreen .ro-bottom{display:none!important}
+
+.rms-one.ro-forge .ro-control-cap:has(.ro-stage-fullscreen){display:flex;align-items:center;pointer-events:auto}
+
+/* Resolve at the theme root so prompt-specific colors cannot alter this match. */
+.rms-one.ro-forge{--forge-active-button-bg:var(--surf-hi);--forge-active-button-fg:var(--txt)}
+.rms-one.ro-forge .ro-generate:not(:disabled),
+.rms-one.ro-forge .ro-prompt-mode-btn.is-active{background:var(--forge-active-button-bg);color:var(--forge-active-button-fg)}
+
+/* One editor entry point, aligned with Compose Save / Close. */
+.rms-one.ro-forge .ro-side-prompt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:31px}
+.rms-one.ro-forge .ro-prompt-edit{height:31px;padding:0 12px;border:0;border-radius:20px;background:var(--forge-active-button-bg);color:var(--forge-active-button-fg);font:10px 'Segoe UI',sans-serif;white-space:nowrap;cursor:pointer;margin-left:auto}
+.rms-one.ro-forge .ro-prompt-edit[hidden]{display:none}
+.rms-one.ro-forge .ro-prompt-edit:disabled{opacity:.4;cursor:default}
+.rms-one.ro-forge .ro-editor-action{display:none!important}
+.rms-one.ro-forge .ro-target-row .ro-forge-save{flex:0 0 auto;margin-left:auto}
+.rms-one.ro-forge .ro-target-row .ro-forge-save>.ro-forge-icon{color:inherit}
+.rms-one.ro-forge .ro-target-row .ro-forge-save>.ro-forge-popup{z-index:210}
+
+.rms-one.ro-forge .ro-forge-editor-actions>.ro-seg{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+
+.rms-one.ro-forge .ro-forge-compare .ro-viewport-action:not(.is-active),
+.rms-one.ro-forge .ro-stage-fullscreen:not(.is-active){background:color-mix(in srgb,var(--txt) 9%,transparent)}
+.rms-one.ro-forge .ro-forge-compare .ro-viewport-action:not(.ro-hover-lift),
+.rms-one.ro-forge .ro-stage-fullscreen:not(.ro-hover-lift){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--txt) 14%,transparent)}
+
+/* Mirror Edit's size/status pill: 14px/15px from the viewport, 29px control. */
+.rms-one.ro-forge .ro-control-cap:has(.ro-stage-fullscreen){left:2px;top:3px}
+.rms-one.ro-forge .ro-stage-badge:has(.ro-stage-fullscreen),
+.rms-one.ro-forge .ro-control-cap:has(.ro-stage-fullscreen){padding:0 6px 0 12px!important;gap:7px}
+.rms-one.ro-forge .ro-stage-fullscreen{margin-left:1px}
+.rms-one.ro-forge .ro-stage-fullscreen .ph-light{font-size:16px!important;width:16px;height:16px;display:grid;place-items:center}
+
+/* One size/fullscreen pill anchored to the outer viewport, not either split cell. */
+.rms-one.ro-forge .ro-view{position:relative}
+.rms-one.ro-forge:not(.ro-editor-open) .ro-view>.ro-stage-badge{display:flex!important;left:14px;top:15px;z-index:30}
+.rms-one.ro-forge.ro-editor-open .ro-view>.ro-stage-badge{display:none!important}
+.rms-one.ro-forge .ro-view .ro-control-cap.ro-source-size-cap,
+.rms-one.ro-forge .ro-view .ro-control-cap.ro-final-size-cap,
+.rms-one.ro-forge .ro-view .ro-preview-status{display:none!important}
+
+/* Prompt cards sit below the prompt, outside the settings surface. */
+.rms-one.ro-forge .ro-forge-bottom{background:transparent;border-radius:0}
+.rms-one.ro-forge .ro-forge-settings{background:var(--col);border-radius:20px;margin-right:12px}
+.rms-one.ro-forge .ro-forge-cards{padding:0;background:transparent;gap:5px}
+.rms-one.ro-forge .ro-forge-cards .ro-action-chips{padding:0;gap:5px;scrollbar-width:none}
+.rms-one.ro-forge .ro-forge-cards .ro-action-chips::-webkit-scrollbar{display:none}
+.rms-one.ro-forge .ro-forge-cards .ro-action-chip{border:0;box-shadow:none;background:color-mix(in srgb,var(--forge-prompt,var(--txt)) 60%,var(--col));color:var(--txt);border-radius:9px}
+.rms-one.ro-forge .ro-forge-cards .ro-action-chip.is-active{background:color-mix(in srgb,var(--acc) 17%,var(--col));color:var(--txt);border:0;box-shadow:none}
+.rms-one.ro-forge[data-card-view=list] .ro-forge-cards .ro-action-chip{height:38px;min-height:38px;flex-basis:38px;padding:4px 7px;gap:8px}
+.rms-one.ro-forge[data-card-view=list] .ro-forge-cards .ro-action-card-preview{width:28px;height:28px;flex:0 0 28px;border-radius:5px;background:#0000000d;overflow:hidden}
+.rms-one.ro-forge[data-card-view=list] .ro-forge-cards .ro-action-custom-label{max-width:46%;flex-shrink:0}
+.rms-one.ro-forge .ro-forge-cards .ro-action-description{color:inherit;opacity:.6;font-size:8px}
+
+/* Prompt and templates share the viewport-height column above generation settings. */
+.rms-one.ro-forge .ro-stack{display:grid;grid-template-columns:minmax(0,1fr) var(--ro-side-panel-width);grid-template-rows:minmax(0,1fr) var(--forge-bottom) auto;gap:12px}
+.rms-one.ro-forge .ro-work{grid-column:1;grid-row:1;min-width:0}
+.rms-one.ro-forge .ro-forge-right{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0}
+.rms-one.ro-forge .ro-forge-right>.ro-side{order:0;padding:18px;flex:1;min-height:0;width:100%;min-width:0;box-sizing:border-box}
+.rms-one.ro-forge .ro-forge-right>.ro-forge-cards{position:relative;order:1;flex:0 1 auto;max-height:111px;min-height:0}
+.rms-one.ro-forge .ro-forge-right .ro-dock{flex:0 1 auto;min-height:0}
+.rms-one.ro-forge .ro-forge-bottom{grid-column:1 / -1;grid-row:2;grid-template-columns:minmax(0,1fr);height:auto;min-width:0}
+.rms-one.ro-forge .ro-forge-bottom.has-inputs{grid-template-columns:var(--forge-input-width) minmax(0,1fr)}
+.rms-one.ro-forge .ro-forge-settings{margin-right:0}
+.rms-one.ro-forge .ro-bottom{grid-column:1 / -1;grid-row:3}
+.rms-one.ro-forge .ro-recent{right:0}
+/* Editors replace the prompt column without changing the generation row. */
+.rms-one.ro-forge:is(.ro-compose-studio-open,.ro-control-studio-open,.ro-room-studio-open) .ro-forge-right{display:none!important}
+.rms-one.ro-forge:is(.ro-compose-studio-open,.ro-control-studio-open,.ro-room-studio-open) .ro-work{grid-column:1 / -1}
+.rms-one.ro-forge:is(.ro-editor-fullscreen,.ro-technical-viewport-fullscreen,.ro-main-viewport-fullscreen) .ro-forge-right{display:none!important}
+.rms-one.ro-forge:is(.ro-editor-fullscreen,.ro-technical-viewport-fullscreen,.ro-main-viewport-fullscreen) .ro-stack{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.rms-one.ro-forge:is(.ro-editor-fullscreen,.ro-technical-viewport-fullscreen,.ro-main-viewport-fullscreen) .ro-forge-bottom{display:none!important}
+
+.rms-one.ro-forge:is(.ro-compose-studio-open,.ro-control-studio-open,.ro-room-studio-open) .ro-forge-right>.ro-side{display:none!important}
+
+/* Clay reference: compact card bank inside the viewport-height right column. */
+.rms-one.ro-forge[data-card-view=list] .ro-forge-right .ro-action-chip{height:33.667px;min-height:33.667px;flex-basis:33.667px;padding:3px 7px;gap:9px}
+.rms-one.ro-forge[data-card-view=list] .ro-forge-right .ro-action-card-preview{width:27px;height:27px;flex-basis:27px}
+.rms-one.ro-forge[data-card-view=list] .ro-forge-right .ro-action-custom-label{font-size:9px}
+.rms-one.ro-forge .ro-forge-right .ro-action-description{font-size:7px}
+.rms-one.ro-forge .ro-forge-right .ro-forge-card-head{position:absolute;right:0;bottom:100%;z-index:30;min-height:22px;margin-bottom:2px;border-radius:7px;background:var(--col);opacity:0;pointer-events:none}
+.rms-one.ro-forge .ro-forge-right .ro-forge-card-head .ro-forge-caption{display:none}
+.rms-one.ro-forge .ro-forge-right .ro-forge-cards:is(:hover,:focus-within) .ro-forge-card-head{opacity:1;pointer-events:auto}
+
+/* Three complete rows; override the legacy single-card strip height. */
+.rms-one.ro-forge[data-card-view=list] .ro-forge-right>.ro-forge-cards{flex:0 0 112px;height:112px;min-height:112px;max-height:112px}
+.rms-one.ro-forge[data-card-view=list] .ro-forge-right .ro-dock{flex:1 1 0;height:100%;min-height:0;align-items:stretch}
+.rms-one.ro-forge[data-card-view=list] .ro-forge-right .ro-action-chips{flex:1 1 0;height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;align-items:stretch}
+.rms-one.ro-forge[data-card-view=list] .ro-forge-right .ro-action-chip{box-sizing:border-box;flex:0 0 34px;height:34px;min-height:34px}
+
+.rms-one.ro-forge .ro-room-editor-actions{display:none!important}
+.rms-one.ro-forge .ro-forge-room-project-panel{grid-template-columns:minmax(0,1fr)}
+.rms-one .ro-room-clear-confirm{position:absolute;right:0;top:calc(100% + 8px);width:240px;padding:12px;box-sizing:border-box;border-radius:12px;background:var(--col);color:var(--txt);box-shadow:0 8px 24px #0004;z-index:100}
+.rms-one .ro-room-clear-confirm[hidden]{display:none}
+.rms-one .ro-room-clear-confirm .ro-label{margin-bottom:10px;white-space:normal}
+.rms-one .ro-room-clear-confirm .ro-seg{display:grid;grid-template-columns:1fr 1fr}
+.rms-one .ro-viewport-clear-room{width:auto!important;padding:0 8px!important;font-size:10px}
+
+.rms-one .ro-paint-canvas-outline{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;border:1px solid color-mix(in srgb,var(--txt) 30%,transparent);background:color-mix(in srgb,var(--txt) 3%,transparent);pointer-events:none}
+.rms-one .ro-paint-canvas-outline[hidden]{display:none}
+
+/* Paint canvas controls stay visible beside Size, Ratio and Snap. */
+.rms-one.ro-forge .ro-forge-paint-canvas{margin:0;min-width:0}
+.rms-one.ro-forge .ro-forge-paint-canvas>.ro-op-preview{display:none}
+.rms-one.ro-forge .ro-forge-paint-canvas .ro-op-anchor-controls{border:0;padding:10px;background:var(--surf);gap:10px;border-radius:8px;min-width:0}
+.rms-one.ro-forge .ro-forge-paint-canvas .ro-op-slider-grid{gap:8px;min-width:0}
+.rms-one.ro-forge .ro-forge-paint-canvas .ro-op-slider{grid-template-columns:12px minmax(0,1fr) 26px;min-width:0}
+.rms-one.ro-forge .ro-forge-paint-canvas .ro-op-anchor{width:60px;height:60px;grid-template-columns:repeat(3,18px);grid-template-rows:repeat(3,18px);gap:3px}
+
+.rms-one.ro-forge .ro-forge-paint-canvas .ro-op-anchor-controls{padding:0;background:transparent;border:0;border-radius:0;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+.rms-one.ro-forge .ro-forge-paint-canvas .ro-op-slider-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px 12px;padding:0;background:transparent;border:0}
+.rms-one.ro-forge .ro-forge-paint-canvas .ro-op-anchorbox>.ro-op-cap{display:none}
+
+/* Shared generation column follows the width and edges of the preset cards. */
+.rms-one.ro-forge .ro-forge-settings{padding-right:0}
+.rms-one.ro-forge[data-forge-mode] .ro-generation-pickers{flex:0 0 var(--ro-side-panel-width);width:var(--ro-side-panel-width);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));column-gap:8px}
+.rms-one.ro-forge .ro-generation-pickers>[data-generation-setting="seed"]{grid-column:1;grid-row:1}
+.rms-one.ro-forge .ro-generation-pickers>[data-generation-setting="batch"]{grid-column:2;grid-row:1}
+.rms-one.ro-forge .ro-generation-pickers>[data-generation-setting="metadata"]{grid-column:3;grid-row:1}
+.rms-one.ro-forge .ro-generation-pickers>.ro-models{grid-column:1 / -1;grid-row:2;width:100%}
+.rms-one.ro-forge .ro-generation-pickers .ro-format-trigger{padding-left:6px;padding-right:16px}
+.rms-one.ro-forge .ro-generation-pickers .ro-format-trigger-label{letter-spacing:normal}
+
+.rms-one.ro-forge .ro-forge-t2i-sliders{margin:0;background:transparent;border:0;padding:0;min-width:0}
+.rms-one.ro-forge .ro-forge-t2i-sliders>.ro-op-slider-grid{padding:0;background:transparent;border:0}
+.rms-one.ro-forge .ro-forge-t2i-sliders .ro-op-slider-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rms-one.ro-forge .ro-forge-t2i-sliders .ro-op-slider{grid-template-columns:16px minmax(0,1fr) 36px;min-width:0}
+
+/* Give round slider thumbs enough vertical space so they are never clipped. */
+.rms-one.ro-forge .ro-forge-settings input[type=range]{appearance:none;-webkit-appearance:none;height:20px;min-height:20px;padding:0;margin:0;background:transparent;border:0;overflow:visible}
+.rms-one.ro-forge .ro-forge-settings input[type=range]::-webkit-slider-runnable-track{height:4px;border:0;border-radius:999px;background:var(--range-track)}
+.rms-one.ro-forge .ro-forge-settings input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;box-sizing:border-box;width:14px;height:14px;margin-top:-5px;border:0;border-radius:50%;clip-path:none;background:var(--acc);box-shadow:none}
+.rms-one.ro-forge .ro-forge-settings input[type=range]::-moz-range-track{height:4px;border:0;border-radius:999px;background:var(--range-track)}
+.rms-one.ro-forge .ro-forge-settings input[type=range]::-moz-range-thumb{box-sizing:border-box;width:14px;height:14px;border:0;border-radius:50%;clip-path:none;background:var(--acc);box-shadow:none}
+
+.rms-one .ro-compose-clear-trigger{position:relative;overflow:visible}
+.rms-one .ro-compose-clear-confirm{top:auto;bottom:calc(100% + 8px);font-weight:normal;cursor:default}
+
+.rms-one.ro-forge .ro-forge-paint-canvas>.ro-op-anchor-controls{display:none}
+.rms-one.ro-forge .ro-forge-paint-canvas>.ro-paint-dimensions{display:block;padding:0;border:0;background:transparent}
+.rms-one.ro-forge .ro-paint-dimensions .ro-op-slider-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rms-one.ro-forge .ro-paint-dimensions .ro-op-slider{grid-template-columns:16px minmax(0,1fr) 36px}
+
+/* Main settings use plain labels; only the generation block keeps its icons. */
+.rms-one.ro-forge .ro-forge-controls :is(.ro-label,.ro-format-trigger-label)>:is(i,svg){display:none}
+.rms-one.ro-forge .ro-forge-controls .ro-forge-presets .ro-format-trigger-label>.ro-format-trigger-value{display:none}
+.rms-one.ro-forge .ro-forge-controls .ro-forge-picker-more>.ro-format-trigger{width:auto;height:auto;min-height:0;padding:0;color:var(--txt);font:10px var(--sans);border:0;background:transparent;box-shadow:none}
+
+/* Hide the retired caption in already-mounted canvas previews as well. */
+.rms-one .ro-paint-canvas-outline>.ro-paint-canvas-size{display:none!important}
+
+.rms-one.ro-forge .ro-outpaint-dimensions>.ro-op-anchor-controls,.rms-one.ro-forge .ro-outpaint-dimensions>.ro-op-slider-grid:not(.ro-outpaint-total-sliders){display:none}
+.rms-one.ro-forge .ro-outpaint-dimensions>.ro-outpaint-total-sliders{display:block;height:auto;padding:0;border:0;background:transparent}
+.rms-one.ro-forge .ro-outpaint-total-sliders .ro-op-slider-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rms-one.ro-forge .ro-outpaint-total-sliders .ro-op-slider{grid-template-columns:16px minmax(0,1fr) 40px}
+.rms-one.ro-forge .ro-outpaint-anchor-slot{display:flex;align-items:center;justify-content:center}
+.rms-one.ro-forge .ro-outpaint-anchor-slot .ro-op-anchorbox{padding:0;border:0;background:transparent}
+
+/* A shared 40px field keeps every bottom-row track on the same baseline. */
+.rms-one.ro-forge .ro-forge-controls .ro-block:has(>.ro-range){height:40px;box-sizing:border-box}
+.rms-one.ro-forge .ro-forge-controls .ro-block:has(>.ro-range)>.ro-label{height:14px;line-height:14px;margin-bottom:6px}
+.rms-one.ro-forge .ro-forge-t2i-sliders>.ro-op-slider-grid,
+.rms-one.ro-forge .ro-forge-paint-canvas>.ro-paint-dimensions,
+.rms-one.ro-forge .ro-outpaint-dimensions>.ro-outpaint-total-sliders{height:40px;box-sizing:border-box;padding:20px 0 0}
+.rms-one.ro-forge .ro-forge-controls .ro-forge-feather-slider{display:grid;grid-template-columns:minmax(0,1fr) 40px;grid-template-rows:14px 20px;gap:6px 4px}
+.rms-one.ro-forge .ro-forge-controls .ro-forge-feather-slider>.ro-label{grid-column:1 / -1;grid-row:1;margin:0!important}
+.rms-one.ro-forge .ro-forge-feather-slider>.ro-range{grid-column:1;grid-row:2;min-width:0}
+.rms-one.ro-forge .ro-forge-feather-slider>.v{grid-column:2;grid-row:2;align-self:center;color:var(--acc);font:700 8px var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+
+/* Anchor both Outpaint slider fields to the same bottom edge of their grid row. */
+.rms-one.ro-forge[data-forge-mode="outpaint"] .ro-forge-controls>.ro-outpaint-dimensions,
+.rms-one.ro-forge[data-forge-mode="outpaint"] .ro-forge-controls>.ro-forge-feather-slider{align-self:end;height:40px;min-height:40px;max-height:40px;margin:0;box-sizing:border-box}
+.rms-one.ro-forge[data-forge-mode="outpaint"] .ro-outpaint-total-sliders .ro-op-slider-pair,
+.rms-one.ro-forge[data-forge-mode="outpaint"] .ro-outpaint-total-sliders .ro-op-slider{height:20px;min-height:0}
+.rms-one.ro-forge[data-forge-mode="outpaint"] .ro-forge-feather-slider>.ro-range{align-self:center;display:block;height:20px;margin:0}
+
+/* One continuous settings surface, with two compact upload slots. */
+.rms-one.ro-forge .ro-forge-bottom{--forge-input-width:236px;background:var(--col);border-radius:20px}
+.rms-one.ro-forge .ro-forge-inputs{padding:16px;margin:0;border:0;border-radius:0;background:transparent}
+.rms-one.ro-forge .ro-forge-settings{background:transparent;border-radius:0}
+.rms-one.ro-forge .ro-forge-inputs .ro-uploads{justify-content:center;gap:12px}
+.rms-one.ro-forge .ro-forge-inputs .ro-slot-wrap{flex:0 0 96px;width:96px;max-width:96px;gap:8px}
+.rms-one.ro-forge .ro-forge-inputs .ro-slot{width:96px;height:96px;min-width:96px;flex:0 0 96px;border-radius:10px}
+.rms-one.ro-forge .ro-forge-inputs .ro-slot-cap{color:var(--muted)}
+
+/* Persistent card controls and two complete rows beneath Prompt. */
+.rms-one.ro-forge .ro-forge-right .ro-forge-card-head{position:relative;inset:auto;align-self:center;justify-content:center;flex:0 0 30px;min-height:30px;height:30px;box-sizing:border-box;width:max-content;margin:0;padding:3px;gap:3px;background:var(--surf);border-radius:8px;opacity:1;pointer-events:auto}
+.rms-one.ro-forge .ro-forge-card-head .ro-rail-card-type{height:24px;gap:3px;flex:0 0 auto}
+.rms-one.ro-forge .ro-forge-card-head :is(.ro-card-type-btn,.ro-forge-icon){display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:30px;height:24px;min-width:30px;min-height:24px;flex:0 0 30px;padding:0;border:0;border-radius:5px;background:transparent;color:var(--muted)}
+.rms-one.ro-forge .ro-forge-card-head :is(.ro-card-type-btn,.ro-forge-icon):is(:hover,.is-active),.rms-one.ro-forge .ro-forge-card-head .is-open>.ro-forge-icon{background:var(--surf-hi);color:var(--acc)}
+.rms-one.ro-forge .ro-forge-card-head :is(svg,i){width:18px;height:18px;font-size:18px;line-height:18px}
+.rms-one.ro-forge .ro-forge-right>.ro-forge-cards{gap:8px;flex:0 0 175px;height:175px;min-height:175px;max-height:175px}
+.rms-one.ro-forge[data-card-view=list] .ro-forge-right>.ro-forge-cards{flex:0 0 150px;height:150px;min-height:150px;max-height:150px}
+.rms-one.ro-forge[data-card-view=grid] .ro-forge-right>.ro-forge-cards{flex:0 0 139px;height:139px;min-height:139px;max-height:139px}
+.rms-one.ro-forge .ro-forge-right .ro-forge-cards .ro-dock{flex:1 1 0;height:auto;min-height:0}
+.rms-one.ro-forge .ro-forge-right .ro-forge-cards .ro-action-chips{flex:1 1 0;height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;align-content:start}
+.rms-one.ro-forge[data-card-view=grid] .ro-forge-cards .ro-action-chips{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:48px;gap:5px}
+.rms-one.ro-forge[data-card-view=grid] .ro-forge-cards .ro-action-chip{box-sizing:border-box;height:48px;min-height:48px;padding:5px 7px;column-gap:4px;row-gap:2px;align-content:center}
+.rms-one.ro-forge[data-card-view=grid] .ro-forge-cards .ro-action-custom-label{flex:1;max-width:none;font-size:9px;min-width:0}
+
+.rms-one.ro-forge .ro-forge-cards .ro-action-chip.ro-action-empty{display:flex;align-items:center;justify-content:center;background:var(--surf);color:var(--muted);font:20px var(--sans);cursor:pointer;pointer-events:auto;opacity:.65}
+.rms-one.ro-forge .ro-forge-cards .ro-action-chip.ro-action-empty:hover{opacity:1;background:var(--surf-hi);color:var(--acc)}
+.rms-one.ro-forge[data-card-view=list] .ro-action-empty{display:none!important}
+
+.rms-one.ro-forge .ro-forge-card-head .ro-forge-custom-prompt{flex:0 0 auto;width:auto;height:24px;min-height:24px;padding:0 9px;border:0;border-radius:5px;background:transparent;color:var(--muted);font:10px var(--sans);cursor:pointer}
+.rms-one.ro-forge .ro-forge-card-head .ro-forge-custom-prompt:is(:hover,.is-active){background:var(--surf-hi);color:var(--acc)}
+
+.rms-one.ro-forge .ro-side-prompt-head>.ro-target-row{flex:1;min-width:0;margin:0}
+.rms-one.ro-forge .ro-forge-card-head .ro-forge-save{flex:0 0 auto}
+.rms-one.ro-forge .ro-forge-card-head .ro-forge-save>.ro-forge-popup{top:auto;bottom:calc(100% + 6px);z-index:210}
+
+/* Override Phosphor inline sizes only in the card toolbar. */
+.rms-one.ro-forge .ro-forge-card-head i.ph-light{display:block;flex:0 0 18px;width:18px;height:18px;font-size:18px!important;line-height:18px;text-align:center}

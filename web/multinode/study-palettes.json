@@ -1,0 +1,857 @@
+{
+  "cobalt": {
+    "accent": "#b6c69b",
+    "active": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(143, 163, 103, 0.45)",
+      "color": "rgb(53, 69, 32)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(rgba(143, 163, 103, 0.5), rgba(143, 163, 103, 0.68))",
+      "shadow": "rgba(255, 255, 255, 0.64) 0px 2px 4px 0px inset, rgba(255, 255, 255, 0.41) 0px -4px 5px 0px inset, rgba(67, 88, 37, 0.4) 1px 5px 7px -4px"
+    },
+    "assets": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(41, 49, 35)",
+      "color": "rgb(41, 49, 35)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "button": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(122, 127, 114)",
+      "color": "rgb(122, 127, 114)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(rgba(252, 252, 244, 0.19), rgba(188, 196, 172, 0.15))",
+      "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.067) 0px 2px 4px 0px"
+    },
+    "cards": {
+      "background": "rgb(214, 217, 208)",
+      "border": "rgba(255, 255, 255, 0.533)",
+      "color": "rgb(46, 49, 41)",
+      "filter": "blur(18px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.667) 0px 1px 0px 0px inset"
+    },
+    "generate": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(143, 163, 103, 0.45)",
+      "color": "rgb(53, 69, 32)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(rgba(143, 163, 103, 0.5), rgba(143, 163, 103, 0.68))",
+      "shadow": "rgba(255, 255, 255, 0.64) 0px 2px 4px 0px inset, rgba(255, 255, 255, 0.41) 0px -4px 5px 0px inset, rgba(67, 88, 37, 0.4) 1px 9px 10px -5px"
+    },
+    "headline": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(46, 49, 41)",
+      "color": "rgb(46, 49, 41)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "id": "cobalt",
+    "muted": "#7a7f72",
+    "prompt": {
+      "background": "rgb(243, 244, 242)",
+      "border": "rgba(255, 255, 255, 0.533)",
+      "color": "rgb(46, 49, 41)",
+      "filter": "blur(24px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.075) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.133) 0px 10px 24px 0px"
+    },
+    "rail": {
+      "background": "rgb(243, 244, 242)",
+      "border": "rgba(255, 255, 255, 0.69)",
+      "color": "rgb(46, 49, 41)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.753) 0px 1px 2px 0px inset, rgba(37, 42, 37, 0.19) 0px 5px 12px -6px"
+    },
+    "shell": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(241, 243, 237)",
+      "color": "rgb(46, 49, 41)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(140deg, rgb(230, 232, 227), rgb(186, 191, 178))",
+      "shadow": "rgba(255, 255, 255, 0.26) 0px 0px 0px 4px inset"
+    },
+    "viewport": {
+      "background": "rgb(22, 25, 18)",
+      "border": "rgb(37, 41, 30)",
+      "color": "rgb(46, 49, 41)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(81, 89, 69, 0.17) 0px 15px 20px 0px"
+    }
+  },
+  "dune": {
+    "accent": "#d4a474",
+    "active": {
+      "background": "rgb(212, 164, 116)",
+      "border": "rgb(212, 164, 116)",
+      "color": "rgb(32, 35, 27)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.133) 0px 3px 5px 0px"
+    },
+    "assets": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(46, 38, 27)",
+      "color": "rgb(46, 38, 27)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "button": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(255, 255, 255, 0.19)",
+      "color": "rgb(180, 166, 141)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(rgba(252, 252, 244, 0.19), rgba(188, 196, 172, 0.15))",
+      "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.133) 0px 3px 5px 0px"
+    },
+    "cards": {
+      "background": "rgb(24, 23, 16)",
+      "border": "rgba(216, 188, 150, 0.16)",
+      "color": "rgb(231, 219, 197)",
+      "filter": "blur(18px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.075) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.067) 0px 10px 20px 0px"
+    },
+    "generate": {
+      "background": "rgb(41, 37, 28)",
+      "border": "rgb(239, 228, 207)",
+      "color": "rgb(239, 228, 207)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.133) 0px 6px 14px 0px"
+    },
+    "headline": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(53, 44, 32)",
+      "color": "rgb(53, 44, 32)",
+      "filter": "none",
+      "font": "Georgia, serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "id": "dune",
+    "muted": "#b4a68d",
+    "prompt": {
+      "background": "rgb(224, 209, 181)",
+      "border": "rgba(62, 46, 26, 0.22)",
+      "color": "rgb(53, 44, 32)",
+      "filter": "blur(24px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.075) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.133) 0px 10px 24px 0px"
+    },
+    "rail": {
+      "background": "rgba(22, 21, 15, 0.95)",
+      "border": "rgba(216, 188, 150, 0.16)",
+      "color": "rgb(231, 219, 197)",
+      "filter": "blur(24px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.075) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.133) 0px 10px 24px 0px"
+    },
+    "shell": {
+      "background": "rgb(80, 67, 51)",
+      "border": "rgba(216, 188, 150, 0.16)",
+      "color": "rgb(231, 219, 197)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(0, 0, 0, 0.133) 0px 28px 65px 0px"
+    },
+    "viewport": {
+      "background": "rgba(227, 208, 171, 0.094)",
+      "border": "rgba(245, 220, 173, 0.19)",
+      "color": "rgb(231, 219, 197)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.027) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.067) 0px 12px 24px 0px"
+    }
+  },
+  "monolith": {
+    "accent": "#f1eedf",
+    "active": {
+      "background": "rgb(241, 238, 223)",
+      "border": "rgb(241, 238, 223)",
+      "color": "rgb(32, 35, 27)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "assets": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(220, 227, 203)",
+      "color": "rgb(220, 227, 203)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "button": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(255, 255, 255, 0.19)",
+      "color": "rgb(141, 143, 128)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(rgba(252, 252, 244, 0.19), rgba(188, 196, 172, 0.15))",
+      "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.133) 0px 3px 5px 0px"
+    },
+    "cards": {
+      "background": "rgb(23, 26, 20)",
+      "border": "rgba(216, 215, 197, 0.098)",
+      "color": "rgb(230, 228, 217)",
+      "filter": "blur(18px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "generate": {
+      "background": "rgb(27, 39, 19)",
+      "border": "rgb(240, 243, 229)",
+      "color": "rgb(240, 243, 229)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "headline": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(28, 36, 22)",
+      "color": "rgb(28, 36, 22)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "id": "monolith",
+    "muted": "#8d8f80",
+    "prompt": {
+      "background": "rgb(220, 223, 206)",
+      "border": "rgba(40, 58, 24, 0.208)",
+      "color": "rgb(28, 36, 22)",
+      "filter": "blur(24px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "rail": {
+      "background": "rgb(17, 22, 15)",
+      "border": "rgba(216, 215, 197, 0.098)",
+      "color": "rgb(230, 228, 217)",
+      "filter": "blur(24px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "shell": {
+      "background": "rgb(11, 15, 9)",
+      "border": "rgba(216, 215, 197, 0.098)",
+      "color": "rgb(230, 228, 217)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(0, 0, 0, 0.133) 0px 28px 65px 0px"
+    },
+    "viewport": {
+      "background": "rgb(14, 18, 13)",
+      "border": "rgba(216, 215, 197, 0.098)",
+      "color": "rgb(230, 228, 217)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    }
+  },
+  "pearl": {
+    "accent": "#b7beac",
+    "active": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(105, 111, 98, 0.48)",
+      "color": "rgb(248, 249, 244)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(150deg, rgb(183, 187, 177), rgb(133, 140, 126))",
+      "shadow": "rgba(255, 255, 255, 0.79) 0px 1px 2px 0px inset, rgba(239, 242, 231, 0.53) 0px -2px 3px 0px inset, rgba(105, 111, 98, 0.5) 1px 6px 7px -3px"
+    },
+    "assets": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(51, 56, 44)",
+      "color": "rgb(51, 56, 44)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "button": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(105, 111, 98, 0.28)",
+      "color": "rgb(69, 75, 57)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(rgba(242, 244, 236, 0.6), rgba(201, 208, 188, 0.58))",
+      "shadow": "rgba(255, 255, 255, 0.85) 0px 1px 2px 0px inset, rgba(255, 255, 255, 0.68) 0px -2px 3px 0px inset, rgba(105, 111, 98, 0.42) 1px 6px 7px -3px"
+    },
+    "cards": {
+      "background": "rgb(40, 43, 34)",
+      "border": "rgba(179, 183, 172, 0.208)",
+      "color": "rgb(50, 53, 45)",
+      "filter": "blur(18px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.133) 0px 1px 0px 0px inset, rgba(115, 121, 104, 0.24) 0px 16px 24px 0px"
+    },
+    "generate": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(201, 208, 188, 0.45)",
+      "color": "rgb(69, 75, 57)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(rgba(242, 244, 236, 0.6), rgba(201, 208, 188, 0.58))",
+      "shadow": "rgba(255, 255, 255, 0.64) 0px 2px 4px 0px inset, rgba(255, 255, 255, 0.41) 0px -4px 5px 0px inset, rgba(105, 111, 98, 0.4) 1px 9px 10px -5px"
+    },
+    "headline": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(50, 53, 45)",
+      "color": "rgb(50, 53, 45)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "id": "pearl",
+    "muted": "#81857b",
+    "prompt": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(255, 255, 255, 0.66)",
+      "color": "rgb(50, 53, 45)",
+      "filter": "blur(30px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(135deg, rgba(242, 244, 239, 0.65), rgba(210, 213, 206, 0.525))",
+      "shadow": "rgba(255, 255, 255, 0.667) 0px 2px 3px 0px inset, rgba(106, 113, 95, 0.11) 0px -1px 3px 0px inset, rgba(102, 108, 93, 0.14) 0px 18px 30px 0px"
+    },
+    "rail": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(105, 111, 98, 0.3)",
+      "color": "rgb(50, 53, 45)",
+      "filter": "blur(5px) saturate(1.05)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(125deg, rgba(255, 255, 255, 0.208), rgba(201, 208, 188, 0.16) 65%, rgba(255, 255, 255, 0.23))",
+      "shadow": "rgba(255, 255, 255, 0.72) 0px 2px 3px 0px inset, rgba(255, 255, 255, 0.7) 0px -3px 4px 0px inset, rgba(105, 111, 98, 0.34) 2px 8px 14px -5px"
+    },
+    "shell": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(252, 253, 250, 0.69)",
+      "color": "rgb(50, 53, 45)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "radial-gradient(at 15% 5%, rgb(245, 245, 239), rgb(192, 195, 188) 70%, rgb(145, 150, 137))",
+      "shadow": "rgba(255, 255, 255, 0.196) 0px 0px 0px 5px inset"
+    },
+    "viewport": {
+      "background": "rgba(107, 111, 99, 0.376)",
+      "border": "rgba(251, 253, 249, 0.46)",
+      "color": "rgb(50, 53, 45)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.4) 0px 1px 3px 0px inset, rgba(84, 90, 75, 0.17) 0px 18px 30px 0px"
+    }
+  },
+  "ember": {
+    "accent": "#e6b67e",
+    "active": {
+      "background": "rgb(230, 182, 126)",
+      "border": "rgb(230, 182, 126)",
+      "color": "rgb(32, 35, 27)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.133) 0px 3px 5px 0px"
+    },
+    "assets": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 223, 199)",
+      "color": "rgb(240, 223, 199)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "button": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(255, 255, 255, 0.19)",
+      "color": "rgb(184, 164, 140)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(rgba(252, 252, 244, 0.19), rgba(188, 196, 172, 0.15))",
+      "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.133) 0px 3px 5px 0px"
+    },
+    "cards": {
+      "background": "rgb(216, 189, 146)",
+      "border": "rgba(255, 255, 255, 0.267)",
+      "color": "rgb(53, 38, 22)",
+      "filter": "blur(18px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.075) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.067) 0px 10px 20px 0px"
+    },
+    "generate": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(61, 39, 16)",
+      "color": "rgb(61, 39, 16)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(rgb(232, 199, 154), rgb(188, 139, 81))",
+      "shadow": "rgba(255, 239, 209, 0.55) 0px 2px 4px 0px inset, rgba(0, 0, 0, 0.2) 0px 10px 20px 0px"
+    },
+    "headline": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(234, 223, 202)",
+      "color": "rgb(234, 223, 202)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "id": "ember",
+    "muted": "#b8a48c",
+    "prompt": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(244, 215, 163, 0.29)",
+      "color": "rgb(234, 223, 202)",
+      "filter": "blur(30px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(120deg, rgba(226, 202, 161, 0.447), rgba(60, 43, 22, 0.67))",
+      "shadow": "rgba(255, 230, 197, 0.3) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.2) 0px 12px 24px 0px"
+    },
+    "rail": {
+      "background": "rgba(35, 25, 14, 0.82)",
+      "border": "rgba(223, 180, 123, 0.208)",
+      "color": "rgb(234, 223, 202)",
+      "filter": "blur(24px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(239, 217, 180, 0.19) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.267) 0px 10px 20px 0px"
+    },
+    "shell": {
+      "background": "rgb(32, 25, 16)",
+      "border": "rgba(232, 198, 153, 0.22)",
+      "color": "rgb(234, 223, 202)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(0, 0, 0, 0.133) 0px 28px 65px 0px"
+    },
+    "viewport": {
+      "background": "rgba(16, 13, 8, 0.85)",
+      "border": "rgba(225, 194, 145, 0.17)",
+      "color": "rgb(234, 223, 202)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.027) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.067) 0px 12px 24px 0px"
+    }
+  },
+  "carbon": {
+    "accent": "#d7ddc3",
+    "active": {
+      "background": "rgb(215, 221, 195)",
+      "border": "rgb(215, 221, 195)",
+      "color": "rgb(32, 35, 27)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.133) 0px 3px 5px 0px"
+    },
+    "assets": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(231, 233, 223)",
+      "color": "rgb(231, 233, 223)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "button": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(255, 255, 255, 0.19)",
+      "color": "rgb(155, 158, 144)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(rgba(252, 252, 244, 0.19), rgba(188, 196, 172, 0.15))",
+      "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.133) 0px 3px 5px 0px"
+    },
+    "cards": {
+      "background": "rgba(34, 38, 30, 0.875)",
+      "border": "rgba(214, 221, 189, 0.086)",
+      "color": "rgb(229, 230, 222)",
+      "filter": "blur(18px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.075) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.067) 0px 10px 20px 0px"
+    },
+    "generate": {
+      "background": "rgb(215, 221, 195)",
+      "border": "rgb(32, 38, 28)",
+      "color": "rgb(32, 38, 28)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.133) 0px 6px 14px 0px"
+    },
+    "headline": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(229, 230, 222)",
+      "color": "rgb(229, 230, 222)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "id": "carbon",
+    "muted": "#9b9e90",
+    "prompt": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(214, 221, 189, 0.086)",
+      "color": "rgb(229, 230, 222)",
+      "filter": "blur(24px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(145deg, rgba(51, 56, 42, 0.86), rgb(21, 27, 18))",
+      "shadow": "rgba(224, 231, 201, 0.16) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.2) 0px 20px 35px 0px"
+    },
+    "rail": {
+      "background": "rgba(34, 38, 30, 0.875)",
+      "border": "rgba(214, 221, 189, 0.086)",
+      "color": "rgb(229, 230, 222)",
+      "filter": "blur(24px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.075) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.133) 0px 10px 24px 0px"
+    },
+    "shell": {
+      "background": "rgb(18, 22, 15)",
+      "border": "rgba(214, 221, 189, 0.086)",
+      "color": "rgb(229, 230, 222)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(0, 0, 0, 0.133) 0px 28px 65px 0px"
+    },
+    "viewport": {
+      "background": "rgb(14, 18, 13)",
+      "border": "rgba(214, 221, 189, 0.086)",
+      "color": "rgb(229, 230, 222)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.027) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.067) 0px 12px 24px 0px"
+    }
+  },
+  "ivory": {
+    "accent": "#d8d2bc",
+    "active": {
+      "background": "rgb(24, 32, 19)",
+      "border": "rgb(216, 210, 188)",
+      "color": "rgb(226, 231, 212)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.133) 0px 3px 5px 0px"
+    },
+    "assets": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(36, 41, 31)",
+      "color": "rgb(36, 41, 31)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "button": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(255, 255, 255, 0.19)",
+      "color": "rgb(115, 119, 110)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(rgba(252, 252, 244, 0.19), rgba(188, 196, 172, 0.15))",
+      "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.133) 0px 3px 5px 0px"
+    },
+    "cards": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(35, 39, 34)",
+      "color": "rgb(35, 39, 34)",
+      "filter": "blur(18px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "generate": {
+      "background": "rgb(231, 226, 210)",
+      "border": "rgb(38, 48, 32)",
+      "color": "rgb(38, 48, 32)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.133) 0px 6px 14px 0px"
+    },
+    "headline": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 239, 229)",
+      "color": "rgb(240, 239, 229)",
+      "filter": "none",
+      "font": "Georgia, serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "id": "ivory",
+    "muted": "#73776e",
+    "prompt": {
+      "background": "rgb(21, 26, 20)",
+      "border": "rgb(0, 0, 0)",
+      "color": "rgb(240, 239, 229)",
+      "filter": "blur(24px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(31, 40, 26, 0.208) 0px 15px 28px 0px"
+    },
+    "rail": {
+      "background": "rgb(249, 248, 241)",
+      "border": "rgb(255, 255, 255)",
+      "color": "rgb(35, 39, 34)",
+      "filter": "blur(24px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(94, 109, 72, 0.12) 0px 12px 24px 0px"
+    },
+    "shell": {
+      "background": "rgb(220, 222, 211)",
+      "border": "rgba(67, 75, 51, 0.125)",
+      "color": "rgb(35, 39, 34)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(0, 0, 0, 0.133) 0px 28px 65px 0px"
+    },
+    "viewport": {
+      "background": "rgb(166, 173, 160)",
+      "border": "rgba(255, 255, 255, 0.6)",
+      "color": "rgb(35, 39, 34)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.027) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.067) 0px 12px 24px 0px"
+    }
+  },
+  "moss": {
+    "accent": "#d7ef72",
+    "active": {
+      "background": "rgb(215, 239, 114)",
+      "border": "rgb(215, 239, 114)",
+      "color": "rgb(32, 35, 27)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.133) 0px 3px 5px 0px"
+    },
+    "assets": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(231, 238, 219)",
+      "color": "rgb(231, 238, 219)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "button": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(255, 255, 255, 0.19)",
+      "color": "rgb(192, 202, 180)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(rgba(252, 252, 244, 0.19), rgba(188, 196, 172, 0.15))",
+      "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.133) 0px 3px 5px 0px"
+    },
+    "cards": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(237, 240, 225)",
+      "color": "rgb(237, 240, 225)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "generate": {
+      "background": "rgb(215, 239, 114)",
+      "border": "rgb(32, 38, 28)",
+      "color": "rgb(32, 38, 28)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.133) 0px 6px 14px 0px"
+    },
+    "headline": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(237, 240, 225)",
+      "color": "rgb(237, 240, 225)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "id": "moss",
+    "muted": "#c0cab4",
+    "prompt": {
+      "background": "rgba(18, 28, 15, 0.93)",
+      "border": "rgba(224, 232, 204, 0.17)",
+      "color": "rgb(237, 240, 225)",
+      "filter": "blur(24px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.075) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.133) 0px 10px 24px 0px"
+    },
+    "rail": {
+      "background": "rgba(26, 37, 22, 0.66)",
+      "border": "rgba(224, 232, 204, 0.17)",
+      "color": "rgb(237, 240, 225)",
+      "filter": "blur(24px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.075) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.133) 0px 10px 24px 0px"
+    },
+    "shell": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(224, 232, 204, 0.17)",
+      "color": "rgb(237, 240, 225)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "radial-gradient(at 10% 10%, rgb(135, 151, 122), rgb(64, 80, 57))",
+      "shadow": "rgba(0, 0, 0, 0.133) 0px 28px 65px 0px"
+    },
+    "viewport": {
+      "background": "rgba(189, 203, 181, 0.106)",
+      "border": "rgba(221, 232, 198, 0.3)",
+      "color": "rgb(237, 240, 225)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.027) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.067) 0px 12px 24px 0px"
+    }
+  },
+  "amber": {
+    "accent": "#be854d",
+    "active": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(255, 222, 171, 0.467)",
+      "color": "rgb(255, 244, 222)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(rgb(219, 169, 118), rgb(148, 93, 45))",
+      "shadow": "rgba(255, 229, 187, 0.667) 0px 2px 3px 0px inset, rgba(72, 38, 17, 0.19) 0px -3px 6px 0px inset, rgba(45, 21, 13, 0.333) 0px 5px 13px 0px"
+    },
+    "assets": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(53, 39, 23)",
+      "color": "rgb(53, 39, 23)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "button": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(255, 255, 255, 0.19)",
+      "color": "rgb(238, 224, 203)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(rgba(252, 252, 244, 0.19), rgba(188, 196, 172, 0.15))",
+      "shadow": "rgba(255, 255, 255, 0.5) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.133) 0px 3px 5px 0px"
+    },
+    "cards": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(210, 190, 168, 0.227)",
+      "color": "rgb(60, 37, 23)",
+      "filter": "blur(18px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(130deg, rgba(27, 23, 17, 0.85), rgba(61, 44, 27, 0.8))",
+      "shadow": "rgba(255, 255, 255, 0.075) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.067) 0px 10px 20px 0px"
+    },
+    "generate": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(255, 221, 162, 0.3)",
+      "color": "rgb(255, 241, 217)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(rgb(197, 138, 82), rgb(152, 96, 53))",
+      "shadow": "rgba(255, 227, 185, 0.6) 0px 1px 3px 0px inset, rgba(87, 55, 25, 0.2) 0px 10px 18px 0px"
+    },
+    "headline": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(60, 37, 23)",
+      "color": "rgb(60, 37, 23)",
+      "filter": "none",
+      "font": "Georgia, serif",
+      "image": "none",
+      "shadow": "none"
+    },
+    "id": "amber",
+    "muted": "#765a44",
+    "prompt": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(255, 255, 255, 0.44)",
+      "color": "rgb(60, 37, 23)",
+      "filter": "blur(32px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(135deg, rgba(248, 231, 211, 0.7), rgba(212, 183, 149, 0.63))",
+      "shadow": "rgba(255, 255, 255, 0.6) 0px 1px 2px 0px inset, rgba(89, 50, 20, 0.1) 0px -1px 0px 0px inset, rgba(45, 26, 12, 0.19) 0px 18px 25px 0px"
+    },
+    "rail": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgba(255, 255, 255, 0.44)",
+      "color": "rgb(238, 238, 238)",
+      "filter": "blur(32px)",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "linear-gradient(130deg, rgba(218, 196, 168, 0.42), rgba(61, 46, 36, 0.5))",
+      "shadow": "rgba(255, 255, 255, 0.6) 0px 1px 2px 0px inset, rgba(89, 50, 20, 0.1) 0px -1px 0px 0px inset, rgba(45, 26, 12, 0.19) 0px 18px 25px 0px"
+    },
+    "shell": {
+      "background": "rgb(141, 122, 97)",
+      "border": "rgba(255, 255, 255, 0.44)",
+      "color": "rgb(60, 37, 23)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(0, 0, 0, 0.133) 0px 28px 65px 0px"
+    },
+    "viewport": {
+      "background": "rgba(35, 24, 15, 0.38)",
+      "border": "rgba(234, 211, 182, 0.27)",
+      "color": "rgb(224, 201, 172)",
+      "filter": "none",
+      "font": "\"Segoe UI\", Arial, sans-serif",
+      "image": "none",
+      "shadow": "rgba(255, 255, 255, 0.027) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.067) 0px 12px 24px 0px"
+    }
+  }
+}

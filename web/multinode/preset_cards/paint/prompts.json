@@ -1,0 +1,22 @@
+[
+  {
+    "id": "transform",
+    "label": "Transform",
+    "text": "Transform the drawn selected area into a realistic photo-quality result, fully integrated with the original scene, matching perspective, lighting, scale, materials, shadows, and overall photographic realism."
+  },
+  {
+    "id": "render",
+    "label": "Render",
+    "text": "Render the complete painted viewport as [TARGET]. Preserve the full canvas layout, silhouettes, placement and perspective; replace rough painted marks with coherent detailed content."
+  },
+  {
+    "id": "island",
+    "label": "Island",
+    "text": "Transform the painted composition into a detailed, photorealistic island seen from a high aerial bird's-eye view. Treat the outer painted silhouette as the intended coastline and preserve its overall shape, proportions, orientation, and placement. Use the internal painted colors and shapes as guidance for beaches, vegetation, rocks, hills, lagoons, shallow water, deep water, and other terrain features. Create coherent elevation, realistic shoreline transitions, ocean depth, waves, natural textures, sunlight, shadows, and atmospheric detail. Do not introduce unrelated landmasses or change the fundamental layout of the drawing."
+  },
+  {
+    "id": "logo",
+    "label": "Logo",
+    "text": "Transform the painted drawing into a polished, professional logo. Preserve the core concept, recognizable silhouette, proportions, alignment, negative space, visual hierarchy, and color relationships from the drawing. Replace rough brush marks with clean vector-like contours, controlled curves, precise geometry, balanced spacing, consistent line weight, and a deliberate graphic finish. Keep the result bold, memorable, scalable, and clearly readable at small sizes. Do not invent additional words, letters, symbols, or decorative elements that are not supported by the drawing."
+  }
+]

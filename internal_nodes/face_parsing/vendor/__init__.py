@@ -1,0 +1,1 @@
+﻿# Vendored minimal SegFace package for RMS Human Parts.

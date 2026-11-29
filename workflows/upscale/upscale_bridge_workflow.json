@@ -1,0 +1,208 @@
+{
+  "UP:bridge_in": {
+    "inputs": {
+      "params_json": "{\"text\": \"\", \"steps\": 4, \"seed\": 0, \"save_metadata\": true, \"mask_blend\": 64, \"context_area\": 1.5, \"image_file\": \"\", \"mask_file\": \"\", \"reference_file\": \"\", \"compositor_json\": \"{}\", \"scene_json\": \"{}\", \"diffusion_model\": \"seedvr2_7b_int8_convrot.safetensors\", \"clip\": \"\", \"vae\": \"seedvr2_ema_vae_fp16.safetensors\", \"lora_1\": \"\", \"lora_1_strength\": 1, \"lora_2\": \"\", \"lora_2_strength\": 1, \"lora_3\": \"\", \"lora_3_strength\": 1, \"control_pose_json\": \"{\\\"canvas_width\\\":512,\\\"canvas_height\\\":512,\\\"people\\\":[]}\", \"control_layers_json\": \"{\\\"image\\\":{\\\"v\\\":false,\\\"a\\\":0.25},\\\"skeleton\\\":{\\\"v\\\":false,\\\"a\\\":1},\\\"depth\\\":{\\\"v\\\":true,\\\"a\\\":1}}\", \"control_depth_cache\": \"\", \"control_skeleton_only\": false, \"resize_to\": 512, \"width\": 1024, \"height\": 1024, \"final_resolution\": 4096, \"_bridge_version\": 9, \"mode\": \"upscale\"}"
+    },
+    "class_type": "RMSBridgeInput",
+    "_meta": {
+      "title": "Bridge Input"
+    }
+  },
+  "UP:tile_size": {
+    "inputs": {
+      "value": 1280
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Encode/Decode Tile Size"
+    }
+  },
+  "UP:tile_overlap": {
+    "inputs": {
+      "value": 128
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Encode/Decode Tile Overlap"
+    }
+  },
+  "UP:scale": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "largest_size": [
+        "UP:bridge_in",
+        21
+      ],
+      "image": [
+        "UP:bridge_in",
+        9
+      ]
+    },
+    "class_type": "ImageScaleToMaxDimension",
+    "_meta": {
+      "title": "Scale Image to Max Dimension"
+    }
+  },
+  "UP:dit": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": [
+        "UP:bridge_in",
+        0
+      ],
+      "weight_dtype": "default"
+    }
+  },
+  "UP:vae": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": [
+        "UP:bridge_in",
+        2
+      ]
+    }
+  },
+  "UP:preprocess": {
+    "class_type": "SeedVR2Preprocess",
+    "inputs": {
+      "resized_images": [
+        "UP:target",
+        0
+      ]
+    }
+  },
+  "UP:encode": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "UP:preprocess",
+        0
+      ],
+      "vae": [
+        "UP:vae",
+        0
+      ],
+      "tile_size": [
+        "UP:tile_size",
+        0
+      ],
+      "overlap": [
+        "UP:tile_overlap",
+        0
+      ],
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "UP:conditioning": {
+    "class_type": "SeedVR2Conditioning",
+    "inputs": {
+      "model": [
+        "UP:dit",
+        0
+      ],
+      "vae_conditioning": [
+        "UP:encode",
+        0
+      ]
+    }
+  },
+  "UP:sampler": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "UP:dit",
+        0
+      ],
+      "seed": [
+        "UP:bridge_in",
+        17
+      ],
+      "steps": 1,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "positive": [
+        "UP:conditioning",
+        0
+      ],
+      "negative": [
+        "UP:conditioning",
+        1
+      ],
+      "latent_image": [
+        "UP:encode",
+        0
+      ],
+      "denoise": 1.0
+    }
+  },
+  "UP:decode": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "UP:sampler",
+        0
+      ],
+      "vae": [
+        "UP:vae",
+        0
+      ],
+      "tile_size": [
+        "UP:tile_size",
+        0
+      ],
+      "overlap": [
+        "UP:tile_overlap",
+        0
+      ],
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "UP:upscaler": {
+    "class_type": "SeedVR2PostProcessing",
+    "inputs": {
+      "images": [
+        "UP:decode",
+        0
+      ],
+      "original_resized_images": [
+        "UP:target",
+        0
+      ],
+      "color_correction_method": "lab"
+    }
+  },
+  "UP:target": {
+    "class_type": "ImageScaleToMaxDimension",
+    "inputs": {
+      "image": [
+        "UP:scale",
+        0
+      ],
+      "upscale_method": "bicubic",
+      "largest_size": [
+        "UP:bridge_in",
+        22
+      ]
+    }
+  },
+  "UP:bridge_out": {
+    "inputs": {
+      "filename_prefix": "Multinode/upscale/upscale",
+      "images": [
+        "UP:upscaler",
+        0
+      ],
+      "save_metadata": [
+        "UP:bridge_in",
+        19
+      ]
+    },
+    "class_type": "RMSBridgeOutput",
+    "_meta": {
+      "title": "Bridge Output"
+    }
+  }
+}

@@ -1,0 +1,93 @@
+/* V9 generation inspector. The original controls still own every value. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings [data-settings-section="generation"]>.ro-settings-grid{gap:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-settings-grid>.ro-generation-row{position:relative;display:block;min-height:var(--settings-row-height);padding:0;grid-template-rows:none;border-bottom:1px solid #2b2b2b}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-generation-row>.ro-label,
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-generation-row>.ro-format-trigger-label{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-generation-choice{display:grid;grid-template-columns:17px minmax(0,1fr) auto;gap:9px;align-items:center;box-sizing:border-box;width:calc(100% + 16px);height:calc(var(--settings-row-height) - 9px);min-height:0;margin:4px -8px;padding:2px 8px;border:0;border-radius:var(--studio-control-radius,16px);background:transparent;text-align:left;cursor:pointer;box-shadow:none}
+.ro-generation-copy{display:flex;flex-direction:column;min-width:0}
+.rms-one .ro-generation-label{font:400 12px/18px 'Segoe UI',sans-serif;color:#c7c7c4;letter-spacing:normal;text-transform:none}
+.rms-one .ro-generation-note{font:400 10.5px/15px 'Segoe UI',sans-serif;color:#8d8d8a;margin-top:3px}
+.rms-one .ro-generation-value{font:400 12px/18px 'Segoe UI',sans-serif;color:#b6b6b6;white-space:nowrap}
+.rms-one .ro-generation-visual{display:flex;align-items:center;justify-content:center;width:17px;height:18px;color:var(--acc);opacity:1}
+.rms-one .ro-generation-visual>svg,.rms-one .ro-generation-visual>.ro-studio-glyph,.rms-one .ro-generation-visual>.ro-studio-glyph>svg{width:17px;height:17px}
+.rms-one .ro-generation-visual>.ph-light{font-size:17px!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings select.ro-select.ro-generation-select{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-generation-choice:is(:hover,[aria-expanded=true]){background:#232323}
+.rms-one .ro-generation-choice:is(:hover,[aria-expanded=true]) :is(.ro-generation-label,.ro-generation-value){color:var(--acc)}
+.rms-one .ro-generation-choice:focus-visible{outline:1px solid var(--acc);outline-offset:-1px}
+.rms-one .ro-generation-choice:disabled{opacity:.45;cursor:default}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-generation-row .ro-format-seed-edit{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-generation-row.ro-seed-manual .ro-format-seed-edit{display:block;position:absolute;left:26px;bottom:7px;width:calc(100% - 105px);padding:0;border:0;z-index:2}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-generation-row.ro-seed-manual .ro-format-seed-edit input{height:19px;min-height:19px;padding:0;font:400 11px/19px 'Segoe UI',sans-serif;text-align:left;color:#b6b6b6!important}
+.rms-one .ro-seed-manual .ro-generation-note{visibility:hidden}
+.rms-one .ro-generation-switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-generation-switches>.ro-generation-switch-field{display:flex;align-items:center;justify-content:space-between;gap:4px;height:var(--settings-row-height);min-height:0;padding:0;border:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-generation-switch-field>.ro-001-setting-select{display:none}
+.rms-one .ro-generation-switch{display:flex;align-items:center;justify-content:center;min-height:28px;min-width:28px;padding:0;border:0;background:none;cursor:pointer}
+.rms-one .ro-generation-switch .ro-studio-switch-track{pointer-events:none}
+.rms-one .ro-generation-switch[aria-checked=true] .ro-studio-switch-track{background:color-mix(in srgb,var(--acc) 45%,#444)}
+.rms-one .ro-generation-switch .ro-studio-switch-track{width:23px;height:13px;flex:0 0 23px}
+.rms-one .ro-generation-switch .ro-studio-switch-track:before{width:9px;height:9px}
+.rms-one .ro-generation-switch[aria-checked=true] .ro-studio-switch-track:before{transform:translateX(10px);background:var(--acc)}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-setting-caption>.ro-setting-icon{color:var(--acc);font-size:17px!important;width:17px;flex:0 0 17px;opacity:1}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-models-inline{padding-top:0;border-top:1px solid #2b2b2b}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-models-inline .ro-001-model-toggle{display:flex;gap:7px;width:calc(100% + 16px);height:calc(var(--settings-row-height) - 9px);margin:4px -8px;padding:2px 8px;font-weight:400;text-align:left;align-items:center}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-001-model-toggle:after{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-001-model-toggle>.ro-setting-icon{color:var(--acc);font-size:17px!important;opacity:1;flex:none}
+.rms-one .ro-generation-model-value{min-width:0;max-width:58%;margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 11px/18px 'Segoe UI',sans-serif;color:#b6b6b6}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-models-loras:not(.ro-001-models-open)>.ro-lora-enabled{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-models-loras.ro-001-models-open>.ro-lora-enabled{position:static;display:block;margin:0 0 5px auto;max-width:80px;color:#b6b6b6!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings{gap:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-studio-inspector-head{min-height:34px;padding:0;margin-bottom:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-side-scroll{margin:0 -8px;padding:0 10px 2px 8px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-side-scroll:has(.ro-control-mode-switch){margin:0 -12px;padding:0 14px 2px 12px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings .ro-control-mode-switch{margin:12px -14px 8px -12px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-forge-settings>.ro-gen-wrap{margin-top:12px}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-studio-inspector-head>.ro-open-edit-center:not([hidden]){height:34px;min-height:34px!important;margin:0;padding:0 12px!important;gap:6px;border-radius:12px;background:#404040!important;color:#b9b9b6!important;font:500 12px/18px 'Segoe UI',sans-serif}
+
+/* Both actions occupy the right uploader column, including inside shadow roots. */
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]{--001-editor-action-width:calc((var(--001-inspector-width,312px) - 24px) / 2)}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-open-edit-center,.ro-compositor-save-btn,.pe-studio-save,.ro-room-save-btn):not([hidden]){display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;flex:0 0 var(--001-editor-action-width)!important;width:var(--001-editor-action-width)!important;min-width:var(--001-editor-action-width)!important;max-width:var(--001-editor-action-width)!important;height:34px!important;min-height:34px!important;margin:0!important;padding:0 10px!important;border:0!important;border-radius:12px!important;background:#404040!important;color:#b9b9b6!important;font:500 12px/14px 'Segoe UI',sans-serif!important;white-space:normal!important;transform:none!important;box-shadow:none!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-mask-editor-tools,.pe-studio .pe-control-side,.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-toolbar-2){padding:20px 8px!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-studio-inspector-head>.ro-open-edit-center:not([hidden]){margin-right:-12px!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"]:is(.ro-mask-editor-open,.ro-compose-studio-open,.ro-control-studio-open).ro-has-editor-inputs :is(.ro-mask-editor-tools,.pe-studio .pe-control-side,.rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-toolbar-2){margin-top:128px!important;height:calc(100% - 128px)!important;padding:20px 8px!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-mask-editor-header,.pe-control-side>.pe-studio-header,.rms-ic-toolbar-2>.cs-settings-header){width:100%;height:34px;min-height:34px;box-sizing:border-box;padding:0;background:none;border-radius:0;flex-wrap:nowrap}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .rms-ic-root.rms-ic-embedded.rms-ic-studio .rms-ic-toolbar-2>.cs-settings-header{padding:0;background:none;border-radius:0}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-compositor-actions>.ro-compositor-add-btn:not([hidden]){width:24px!important;min-width:24px!important;max-width:24px!important;flex:0 0 24px!important;padding:0!important;background:none!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-compositor-add-btn>span{display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .rms-ic-studio .ro-compositor-add-btn svg{display:block!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-studio-inspector-head>.ro-open-edit-center:not([hidden]):hover{background:#4c4c4c!important;color:#c7c7c4!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-studio-inspector-head,.ro-compositor-actions)>.ro-viewport-clear-room:not([hidden]){width:30px!important;min-width:30px!important;max-width:30px!important;flex:0 0 30px!important;height:34px!important;min-height:34px!important;margin:0;padding:0!important;background:transparent!important;color:#a1a19e!important;border-radius:10px!important}
+.rms-one :is(.ro-studio-inspector-head,.ro-compositor-actions)>.ro-viewport-clear-room>span:not(.ro-studio-glyph){display:none}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] .ro-viewport-clear-room :is(.ro-studio-glyph,svg){width:16px!important;height:16px!important}
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-studio-inspector-head,.ro-compositor-actions)>.ro-viewport-clear-room:not([hidden]):hover{background:#303030!important;color:var(--acc)!important}
+@container rms-generation (max-width:240px){
+ .rms-one .ro-generation-label{font-size:12px}
+ .rms-one .ro-generation-switches{gap:6px}
+}
+
+/* Top-layer menu stays clear of clipped panels and scaled ComfyUI nodes. */
+.ro-generation-menu:popover-open{position:fixed;inset:auto;margin:0;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(12px * var(--menu-scale));border:1px solid #444;border-radius:calc(13px * var(--menu-scale));background:#242424;color:#c7c7c4;box-shadow:0 18px 55px #0008;font:400 calc(12px * var(--menu-scale))/1.5 'Segoe UI',sans-serif;overflow:hidden}
+.ro-generation-menu>header{display:flex;align-items:center;justify-content:space-between;flex:none;gap:10px;padding:0 0 calc(8px * var(--menu-scale))}
+.ro-generation-menu>header>button{display:flex;align-items:center;justify-content:center;width:calc(23px * var(--menu-scale));height:calc(23px * var(--menu-scale));padding:0;border:0;border-radius:50%;background:#333;color:#aaa;font:inherit;cursor:pointer}
+.ro-generation-options{display:flex;flex-direction:column;gap:calc(3px * var(--menu-scale));overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#555 transparent}
+.ro-generation-menu .ro-generation-option{display:flex;align-items:center;flex:none;gap:calc(12px * var(--menu-scale));min-height:calc(35px * var(--menu-scale));padding:calc(5px * var(--menu-scale)) calc(9px * var(--menu-scale));border:0;border-radius:calc(8px * var(--menu-scale));background:transparent;color:#c7c7c4;text-align:left;font:inherit;cursor:pointer}
+.ro-generation-menu .ro-generation-option:hover{background:#383838}
+.ro-generation-menu .ro-generation-option[aria-selected=true]{background:#303030;color:var(--menu-accent)}
+.ro-generation-menu .ro-generation-option:focus-visible,.ro-generation-menu>header>button:focus-visible{outline:1px solid var(--menu-accent);outline-offset:-1px}
+.ro-generation-menu .ro-generation-option:disabled{opacity:.4;cursor:default}
+.ro-generation-menu .ro-generation-option-note{margin-left:auto;color:#929292;font-size:calc(10.5px * var(--menu-scale))}
+.ro-generation-menu .ro-generation-option-check{margin-left:auto;color:var(--menu-accent)}
+.ro-generation-menu .ro-generation-visual{display:flex;align-items:center;justify-content:center;width:calc(26px * var(--menu-scale));height:calc(24px * var(--menu-scale));flex:none;color:var(--menu-accent)}
+.ro-generation-menu .ro-generation-visual>svg{width:100%;height:100%}
+@layer rms-ui-typography {
+ .rms-one[data-ui-language] .ro-generation-menu button{font-weight:400!important}
+}
+
+.rms-one.ro-forge.ro-studio.ro-study-material[data-studio-layout="001"] :is(.ro-mask-editor-header,.pe-control-side>.pe-studio-header,.rms-ic-toolbar-2>.cs-settings-header)>strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 11px/16px 'Segoe UI',sans-serif}
+
+/* Advisory only: preserve every resolution option and its existing action. */
+.rms-one .ro-generation-choice .ro-generation-value[data-memory-level=elevated],
+.ro-generation-menu .ro-generation-option-value[data-memory-level=elevated]{color:#d7ba78}
+.rms-one .ro-generation-choice .ro-generation-value[data-memory-level=high],
+.ro-generation-menu .ro-generation-option-value[data-memory-level=high]{color:#e29386}

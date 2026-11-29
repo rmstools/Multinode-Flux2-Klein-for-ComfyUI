@@ -1,0 +1,41 @@
+[
+  {
+    "id": "refine",
+    "label": "Refine",
+    "text": "Refine and perfect the existing interior image into a flawless, high-end professional interior photograph. Preserve the exact architecture, geometry, camera angle, perspective, composition, furniture placement, materials, colors, and especially the existing lighting exactly as in the original image. Carefully improve all small details: object edges, joints, seams, corners, material transitions, wall-to-floor and wall-to-ceiling connections, furniture contact points, panel junctions, trim, glazing, cabinetry, and all minor architectural intersections. Add and refine realistic contact shadows, soft cast shadows, ambient occlusion, reflections, and subtle depth where physically necessary, so every object feels naturally grounded and correctly integrated into the scene. Remove all visual imperfections, rough edges, masking artifacts, inconsistent textures, unnatural intersections, broken lines, halos, distorted details, and small compositing errors. Make all surfaces, materials, textures, and connections clean, precise, realistic, and harmonious. Very important: DO NOT change, redesign, enhance, relight, rebalance, recolor, brighten, darken, or reinterpret the existing lighting. Preserve the original light direction, intensity, color temperature, exposure, highlights, shadows, and overall lighting atmosphere exactly as they are. The final image must look seamless, highly realistic, polished, harmonious, and photographically perfect, as if captured as a finished luxury interior by a top architectural photographer."
+  },
+  {
+    "id": "remove",
+    "label": "Remove",
+    "text": "Remove [TARGET] completely from the image, including its visible fragments, shadows and reflections. Reconstruct the revealed background naturally, matching the surrounding geometry, perspective, materials, lighting and texture. Preserve all unrelated subjects and details, the original camera angle and composition. Do not add replacement objects or leave visible traces of the removed subject."
+  },
+  {
+    "id": "add",
+    "label": "Add",
+    "text": "Add [TARGET] to the image. Use realistic materials, correct scale, perspective, lighting and contact shadows that match the scene. Integrate the new content seamlessly with the surrounding photographic style, focus and grain. Preserve the original camera angle, composition and all existing subjects and details."
+  },
+  {
+    "id": "replace",
+    "label": "Replace",
+    "text": "Replace [TARGET_IN] in the image with [TARGET_OUT]. Preserve the original composition, camera angle, perspective, subject position and scale, lighting direction, exposure, shadows, reflections, focus, grain and overall photographic style. Match the replacement naturally to the surrounding scene with correct depth and contact shadows. Preserve all unrelated subjects and details. Leave no visible seams, halos or warping.",
+    "referenceText": "Replace [TARGET_IN] in the source image with the corresponding object from the reference image. Use the reference to match the replacement object's design, materials, colors and details. Preserve the original composition, camera angle, perspective, subject position and scale, lighting direction, exposure, shadows, reflections, focus, grain and overall photographic style. Match the replacement naturally to the surrounding scene with correct depth and contact shadows. Preserve all unrelated subjects and details. Leave no visible seams, halos or warping."
+  },
+  {
+    "id": "relight_night_street",
+    "label": "Relight Night",
+    "icon": "moon-stars",
+    "text": "relighting night this photo.Soft natural lighting, low contrast, lifted shadows, preserved shadow details, gentle tonal transitions, neutral color grading."
+  },
+  {
+    "id": "relight_night",
+    "label": "Relight Night Interior",
+    "image": "relight_night.jpg",
+    "text": "Relight the input image as a warm, intimate, cozy nighttime interior while strictly preserving the original composition, camera angle, perspective, geometry, objects, materials, textures, and colors. Change only the lighting.\n\nCreate a softly illuminated night atmosphere that feels warm, inviting, and comfortable rather than dark. The whole scene should remain readable, with gentle light present throughout the space. Avoid crushed blacks, blocked shadows, overly dark areas, blown highlights, and burnt-out light sources. Keep the exposure balanced and controlled, with visible detail in both darker and brighter areas.\n\nUse layered lighting with subtle ambient fill and small warm directional spotlights. Let these spot-like lights create soft focused pools and beams of light on the foreground floor, nearby surfaces, furniture, and selected interior objects, so the foreground clearly receives warm light accents as well. Distribute these accents naturally across different parts of the room to create depth, intimacy, and уютная atmosphere, while keeping the effect nuanced and not theatrical.\n\nIf the image is an interior scene with visible windows, keep the exterior softly readable as well, with a subtle neutral-to-slightly bluish night ambience outside, without heavy blue glow or pure black darkness.\n\nKeep the result photorealistic, atmospheric, cinematic, warm, intimate, and cozy. Do not redesign, add, remove, move, recolor, or alter any objects or materials."
+  },
+  {
+    "id": "relight_sunset",
+    "label": "Relight Sunset",
+    "icon": "sun-horizon",
+    "text": "Relight the exact same scene with soft, natural evening sunset lighting. Gentle low-angle sunlight coming from the [TARGET], casting subtle, soft shadows in the opposite direction. Delicate warm sunlight blended with cool ambient skylight, creating a calm, balanced atmosphere. Soft contrast, muted natural colors, low saturation, gentle shadows without deep blacks or harsh highlights. The image should look like an authentic, unedited iPhone photograph with realistic exposure, natural white balance, and subtle smartphone HDR. No cinematic grading, no dramatic lighting, no oversaturated colors, no artificial glow, no AI-generated look. Strictly preserve the original geometry, materials, objects, textures, and camera composition. Change only the lighting and atmosphere."
+  }
+]

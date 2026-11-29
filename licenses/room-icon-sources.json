@@ -1,0 +1,131 @@
+{
+  "adaptations": "Whitespace normalized; root dimensions removed; accessibility and CSS class added; filled icons inherit currentColor; square viewBoxes center and scale glyph bounds consistently. Path geometry unchanged.",
+  "icons": [
+    {
+      "tool": "draw",
+      "name": "mdi-wall",
+      "url": "https://raw.githubusercontent.com/Templarian/MaterialDesign-SVG/9e04201d4557e729822fb57f62a316c3dea1d4a8/svg/wall.svg",
+      "license": "Apache-2.0",
+      "sha256": "d3ef975ff863a4ce7b33994ebf55ab5d910009a9b3ce129b7ac9b580b6c5cba9"
+    },
+    {
+      "tool": "floor",
+      "name": "tabler-box-align-bottom",
+      "url": "https://raw.githubusercontent.com/tabler/tabler-icons/a4ce1404bc6d24d3c365afe7b258d6bf6f48d62d/icons/outline/box-align-bottom.svg",
+      "license": "MIT",
+      "sha256": "fe297c4e599f962811311f91299e73c0ec16f86bec591843c204ea8ef2670a24"
+    },
+    {
+      "tool": "ceiling",
+      "name": "tabler-box-align-top",
+      "url": "https://raw.githubusercontent.com/tabler/tabler-icons/a4ce1404bc6d24d3c365afe7b258d6bf6f48d62d/icons/outline/box-align-top.svg",
+      "license": "MIT",
+      "sha256": "1064d2c11955b8f08119bb4753ed6accdcf0beb54f723532b5b43db1c5617904"
+    },
+    {
+      "tool": "window",
+      "name": "mdi-window-closed-variant",
+      "url": "https://raw.githubusercontent.com/Templarian/MaterialDesign-SVG/9e04201d4557e729822fb57f62a316c3dea1d4a8/svg/window-closed-variant.svg",
+      "license": "Apache-2.0",
+      "sha256": "00f8e15ce153430891f1fbc02973c6748d0210f530a19198dc0653881f359cc3"
+    },
+    {
+      "tool": "door",
+      "name": "mdi-door-open",
+      "url": "https://raw.githubusercontent.com/Templarian/MaterialDesign-SVG/9e04201d4557e729822fb57f62a316c3dea1d4a8/svg/door-open.svg",
+      "license": "Apache-2.0",
+      "sha256": "c2f1adf746fea44396161bf0eb97f453608222fcd02d55a94223f16b12d17af6"
+    },
+    {
+      "tool": "hole",
+      "name": "tabler-door",
+      "url": "https://raw.githubusercontent.com/tabler/tabler-icons/a4ce1404bc6d24d3c365afe7b258d6bf6f48d62d/icons/outline/door.svg",
+      "license": "MIT",
+      "sha256": "858faa8b1cf768c96d0f6cb7c3f168de0b28be21de1bf50e992b799932f6a3f5"
+    },
+    {
+      "tool": "chair",
+      "name": "material-chair_alt",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/737e3324305806514d7909874fa1818ae1808232/symbols/web/chair_alt/materialsymbolsoutlined/chair_alt_24px.svg",
+      "license": "Apache-2.0",
+      "sha256": "512c44b4e0b19920be410f4a6e78089d08ce43b20de58007bddc334ad877535c"
+    },
+    {
+      "tool": "armchair",
+      "name": "tabler-armchair",
+      "url": "https://raw.githubusercontent.com/tabler/tabler-icons/a4ce1404bc6d24d3c365afe7b258d6bf6f48d62d/icons/outline/armchair.svg",
+      "license": "MIT",
+      "sha256": "853eb459649ba18497e0247d8a6db963da8ea4bc317ea76ea5cf26be3e3e70f7"
+    },
+    {
+      "tool": "cabinet",
+      "name": "material-dresser",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/737e3324305806514d7909874fa1818ae1808232/symbols/web/dresser/materialsymbolsoutlined/dresser_24px.svg",
+      "license": "Apache-2.0",
+      "sha256": "8f46eeee9bd2bb35806d8a7d3fb70915c21424a302cd689196d8dc4a7bc8585c"
+    },
+    {
+      "tool": "shelf",
+      "name": "material-shelves",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/737e3324305806514d7909874fa1818ae1808232/symbols/web/shelves/materialsymbolsoutlined/shelves_24px.svg",
+      "license": "Apache-2.0",
+      "sha256": "d74fb5e03033579a09bc7bb0ff8065cd79831b8f6252c66ce4a50a89083b21ae"
+    },
+    {
+      "tool": "table",
+      "name": "material-table_restaurant",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/737e3324305806514d7909874fa1818ae1808232/symbols/web/table_restaurant/materialsymbolsoutlined/table_restaurant_24px.svg",
+      "license": "Apache-2.0",
+      "sha256": "b5f278cdc3eb265f3607b25a96f7195de95622b848b37a7922cfe8b1da2e4857"
+    },
+    {
+      "tool": "coffeeTable",
+      "name": "mdi-table-furniture",
+      "url": "https://raw.githubusercontent.com/Templarian/MaterialDesign-SVG/9e04201d4557e729822fb57f62a316c3dea1d4a8/svg/table-furniture.svg",
+      "license": "Apache-2.0",
+      "sha256": "fc3e4a3cc5c11bd40ac99e0f8ae089784bdb2373a76c7a8c091fb8427c268737"
+    },
+    {
+      "tool": "sofa",
+      "name": "tabler-sofa",
+      "url": "https://raw.githubusercontent.com/tabler/tabler-icons/a4ce1404bc6d24d3c365afe7b258d6bf6f48d62d/icons/outline/sofa.svg",
+      "license": "MIT",
+      "sha256": "bff7310a0d44997e3114e142ddee4b155ec72d247ea214db395c01080a1e6593"
+    },
+    {
+      "tool": "bed",
+      "name": "mdi-bed-double-outline",
+      "url": "https://raw.githubusercontent.com/Templarian/MaterialDesign-SVG/9e04201d4557e729822fb57f62a316c3dea1d4a8/svg/bed-double-outline.svg",
+      "license": "Apache-2.0",
+      "sha256": "abd35caebcf60110cfc61e6f9f55134b0f32b7c194474ef1432d8f1c22e6fc59"
+    },
+    {
+      "tool": "kitchen",
+      "name": "material-countertops",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/737e3324305806514d7909874fa1818ae1808232/symbols/web/countertops/materialsymbolsoutlined/countertops_24px.svg",
+      "license": "Apache-2.0",
+      "sha256": "62ab6ec322af57a083aa9c08940962893042f4efb92baee1034e420ffd93231b"
+    },
+    {
+      "tool": "box",
+      "name": "tabler-cube",
+      "url": "https://raw.githubusercontent.com/tabler/tabler-icons/a4ce1404bc6d24d3c365afe7b258d6bf6f48d62d/icons/outline/cube.svg",
+      "license": "MIT",
+      "sha256": "c4a7861461d49cd1d60538f68f206b884580d9de32fc68fac6f1b7e23994781f"
+    },
+    {
+      "tool": "cylinder",
+      "name": "mdi-cylinder",
+      "url": "https://raw.githubusercontent.com/Templarian/MaterialDesign-SVG/9e04201d4557e729822fb57f62a316c3dea1d4a8/svg/cylinder.svg",
+      "license": "Apache-2.0",
+      "sha256": "bac136731009dc358b1a8ccda67760bdbea1f6119e59a5eaa3ad043666e8b2fe"
+    },
+    {
+      "tool": "wardrobe",
+      "name": "mdi-wardrobe",
+      "url": "https://raw.githubusercontent.com/Templarian/MaterialDesign-SVG/9e04201d4557e729822fb57f62a316c3dea1d4a8/svg/wardrobe.svg",
+      "license": "Apache-2.0",
+      "sha256": "ca07fdd32f3054150dd280dd4f2ef79171dc3f4333c9fb7d6bb473ba8d719d40"
+    }
+  ]
+}

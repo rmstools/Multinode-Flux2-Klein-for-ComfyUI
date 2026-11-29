@@ -1,0 +1,11 @@
+# Direct dependency used by the bundled editors at import time.
+# Torch, Pillow, NumPy and aiohttp are supplied by ComfyUI itself.
+opencv-python
+onnxruntime
+# System statistics shown by the toolbar.
+psutil
+nvidia-ml-py
+# Root certificates for verified GitHub updates on fresh Windows Portable installs.
+certifi
+# GGUF reader; the inference adapter is bundled, no external custom-node pack.
+gguf>=0.13.0

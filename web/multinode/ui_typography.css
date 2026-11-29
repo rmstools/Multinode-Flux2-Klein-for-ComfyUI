@@ -1,0 +1,51 @@
+/* Segoe UI interface; the approved load toolbar uses Consolas from the mockup. */
+@font-face {
+  font-family: "RMS Oxanium";
+  src: url("./vendor/oxanium/Oxanium.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  /* Match Segoe UI line metrics so centered numeric glyphs share its baseline. */
+  ascent-override: 108%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+/* A named important layer also covers editor controls with inline/important fonts.
+   Exclusions preserve icon glyphs and user-selected artwork typography. */
+@layer rms-ui-typography {
+  [data-ui-language],
+  [data-ui-language] :not(:where(
+    .rms-ic-inline-text-editor, .rms-ic-inline-text-editor *,
+    .rms-ic-text-font, .rms-ic-text-font *,
+    .cs-font-picker, .cs-font-picker *,
+    i, svg, svg *,
+    .ph, .ph-light, .ph-thin, .ph-fill, .ph-bold, .ph-duotone,
+    .rms-ic-phosphor
+  )) {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+  }
+
+  [data-ui-language] :is(
+    input[type="number"], input[inputmode="numeric"], input[inputmode="decimal"],
+    .ro-name, .ro-name b, .ro-run-timer, .ro-stat-value, .ro-dep-bytes, .ro-viewport-image-size,
+    .ro-studio-inspector-head > strong, .ro-forge-caption, .ro-settings-section-title, .ro-dep-group,
+    .ro-label > .v, .ro-op-slider > span, .ro-forge-feather-slider > .v,
+    .ro-forge-settings .ro-setting-numeric, .ro-forge-settings .ro-format-seed-edit input,
+    .ro-lora-strength, .rms-ic-tool-value, .rp-pct, .pe-val
+  ) {
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rms-one[data-ui-language] .ro-head .ro-stats-toolbar :is(.ro-stat-label, .ro-stat-value) {
+    font-family: Consolas, monospace !important;
+  }
+
+  [data-ui-language] :is(
+    button, .ro-btn, .ro-chip, .ro-dep-name, .ro-deps-head, .ro-ov-title,
+    .ro-section-title, .ro-studio-ambient-toggle, .ro-model-group-title, .ro-action-custom-label
+  ) {
+    font-weight: 500 !important;
+  }
+}

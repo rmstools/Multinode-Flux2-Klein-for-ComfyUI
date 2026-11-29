@@ -1,0 +1,17 @@
+[
+  {
+    "id": "harmonize",
+    "label": "Harmonize",
+    "text": "rmsharmonize, Organically integrate the [TARGET] into the scene. Preserve the existing composition, object placement, and surroundings."
+  },
+  {
+    "id": "replace",
+    "label": "Replace",
+    "text": "rmsedit, replace the white area with [TARGET]. Fill the entire white area exactly to its outline. Keep everything outside it unchanged."
+  },
+  {
+    "id": "fill",
+    "label": "Fill",
+    "text": "rmsedit, replace the white area with a natural continuation of the surrounding scene. Fill the entire white area exactly to its outline. Keep everything outside it unchanged."
+  }
+]

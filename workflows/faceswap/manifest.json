@@ -1,0 +1,127 @@
+{
+  "mode": "faceswap",
+  "label": "Face Swap",
+  "order": 7,
+  "workflow": "faceswap_bridge_workflow.json",
+  "needs": {
+    "image": true,
+    "reference": true,
+    "mask": true,
+    "brush": true
+  },
+  "prompt": {
+    "field": "text"
+  },
+  "seed": {
+    "field": "seed"
+  },
+  "image": {
+    "field": "image_file"
+  },
+  "mask": {
+    "field": "mask_file"
+  },
+  "reference": {
+    "field": "reference_file"
+  },
+  "inputs": {
+    "steps": {
+      "field": "steps"
+    },
+    "save_metadata": {
+      "field": "save_metadata"
+    },
+    "diffusion_model": {
+      "field": "diffusion_model"
+    },
+    "clip": {
+      "field": "clip"
+    },
+    "vae": {
+      "field": "vae"
+    },
+    "context_area": {
+      "field": "context_area"
+    },
+    "resize_to": {
+      "field": "resize_to"
+    },
+    "lora_1": {
+      "field": "lora_1"
+    },
+    "lora_1_strength": {
+      "field": "lora_1_strength"
+    },
+    "lora_2": {
+      "field": "lora_2"
+    },
+    "lora_2_strength": {
+      "field": "lora_2_strength"
+    },
+    "lora_3": {
+      "field": "lora_3"
+    },
+    "lora_3_strength": {
+      "field": "lora_3_strength"
+    }
+  },
+  "output": {
+    "kind": "bridge"
+  },
+  "defaults": {
+    "steps": 3,
+    "save_metadata": true,
+    "diffusion_model": "flux-2-klein-9b-int8-convrot.safetensors",
+    "clip": "qwen_3_8b_int8_convrot.safetensors",
+    "vae": "flux2-vae.safetensors",
+    "face_detector": "YOLOv8-M Face — Balanced",
+    "face_detail_detector": "SegFace Swin-B LaPa 512 — Face Detail",
+    "context_area": 3,
+    "resize_to": 1024,
+    "mask_blend": 0,
+    "face_mask_expand": 0,
+    "lora_1": "flux2_klein_bfs_head_v1_flux-klein_9b_step3500_rank128.safetensors",
+    "lora_1_strength": 1,
+    "lora_2": "",
+    "lora_2_strength": 1,
+    "lora_3": "",
+    "lora_3_strength": 1,
+    "face_mask_mode": "auto"
+  },
+  "models": {
+    "base": [
+      {
+        "key": "diffusion_model",
+        "label": "Diffusion model",
+        "source": "diffusion_models",
+        "bridge": "diffusion_model"
+      },
+      {
+        "key": "clip",
+        "label": "CLIP",
+        "source": "text_encoders",
+        "bridge": "clip"
+      },
+      {
+        "key": "vae",
+        "label": "VAE",
+        "source": "vae",
+        "bridge": "vae"
+      }
+    ],
+    "external": [
+      {
+        "key": "face_detector",
+        "label": "Face BBox detector",
+        "availability": "faceswap:face_detector"
+      },
+      {
+        "key": "face_detail_detector",
+        "label": "Detailed face detector",
+        "availability": "faceswap:detailed_face_detector"
+      }
+    ],
+    "loras": true,
+    "max_loras": 3
+  }
+}

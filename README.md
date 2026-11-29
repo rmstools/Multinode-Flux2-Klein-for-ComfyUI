@@ -10,6 +10,12 @@ A lot of time went into development and hands-on testing, from the main tools to
 
 https://github.com/user-attachments/assets/4ea40d96-3d65-479e-b111-f474eda6c89b
 
+## Tutorial / Видеоинструкция
+
+[![Multinode for ComfyUI — COMFYUI MADE SIMPLE](https://img.youtube.com/vi/SMUIZzsc0MQ/maxresdefault.jpg)](https://youtu.be/SMUIZzsc0MQ)
+
+[▶ Watch on YouTube / Смотреть на YouTube](https://youtu.be/SMUIZzsc0MQ)
+
 [Installation](#installation) · [First launch](#first-launch) · [Requirements](#requirements) · [Community](https://t.me/rmstools_group)
 
 ## What's inside

@@ -24,7 +24,9 @@ function sharedClient(api, target) {
     });
     if (!response.ok) {
       let data; try { data = await response.json(); } catch {}
-      throw Error(data?.error || say('Restart ComfyUI to enable updates.', 'Перезапустите ComfyUI для включения обновлений.'));
+      throw Error(data?.error || (response.status === 404
+        ? say('Restart ComfyUI to enable updates.', 'Перезапустите ComfyUI для включения обновлений.')
+        : say('Update request failed (HTTP ', 'Ошибка запроса обновлений (HTTP ') + response.status + say('). See the ComfyUI console for details.', '). Подробности в консоли ComfyUI.')));
     }
     const data = await response.json();
     return comfy ? {...data, checking:data.busy && data.operation?.action === 'check',
@@ -34,6 +36,7 @@ function sharedClient(api, target) {
   const refresh = async () => {
     if (acting) return;
     if (flight) return flight;
+    clearTimeout(timer);
     flight = (async () => {
       try {
         state = await request('state'); error = '';
@@ -60,6 +63,7 @@ function sharedClient(api, target) {
     return flight;
   };
   const client = {
+    refresh,
     subscribe(listener) {
       disposed = false; listeners.add(listener); listener(state, error);
       if (listeners.size === 1) { clearTimeout(timer); void refresh(); }
@@ -113,7 +117,10 @@ export function mountUpdateControl({root, button, api, saveWorkflow}) {
     panel.querySelectorAll('[data-update-tab]').forEach(tab=>{tab.setAttribute('aria-selected',String(tab.dataset.updateTab===selected));tab.disabled=saving;});
     content.append(make('h3','ro-ov-title',comfy ? say('ComfyUI updates','Обновления ComfyUI') : say('Multinode updates','Обновления Multinode')));
     content.append(make('p','ro-update-version',current?.current
-      ? say('Installed: ','Установлено: ')+current.current : say('Development copy','Копия разработки')));
+      ? say('Installed: ','Установлено: ')+current.current
+      : current ? say('Installed version unavailable.','Не удалось определить установленную версию.')
+      : failure ? say('Update status unavailable.','Не удалось загрузить статус обновлений.')
+      : say('Loading update status…','Загрузка статуса обновлений…')));
     if (restorePending && (!current?.canRestore || current?.busy || otherBusy)) restorePending=false;
     if (restorePending) {
       const restoreVersion=comfy ? current.backup?.version : null;
@@ -157,9 +164,11 @@ export function mountUpdateControl({root, button, api, saveWorkflow}) {
     const showStatus = names[phase] && (!successful || observedOperation);
     if (showStatus) content.append(make('p','ro-update-status',say(...names[phase])));
     if (message) content.append(make('p','ro-update-error',message));
-    if (!current?.supported) content.append(make('p','',current?.reason || (comfy ? say('ComfyUI updates require Windows Portable.','Обновление ComfyUI доступно в Windows Portable.') : say(
+    if (!current?.supported) {
+      if (current) content.append(make('p','',current.reason || (comfy ? say('ComfyUI updates require Windows Portable.','Обновление ComfyUI доступно в Windows Portable.') : say(
       'Internal updates support release packages and official Git clones in Windows Portable. Custom development copies are protected.',
       'Обновление поддерживает пакеты выпусков и официальные Git-копии в Windows Portable. Собственные копии разработки защищены.'))));
+    }
     else if (available) {
       content.append(make('h4','',say('Available: ','Доступно: ')+current.release.version));
       if (!comfy) content.append(make('pre','ro-update-notes',current.release.notes || say('Maintenance release.','Исправления и улучшения.')));
@@ -196,7 +205,8 @@ export function mountUpdateControl({root, button, api, saveWorkflow}) {
     const actions=make('div','ro-update-actions');content.append(actions);
     if (comfy) actions.classList.add('ro-update-comfy-actions');
     const add = (action, text, fn, disabled=false) => { const b=make('button','ro-btn',text); b.type='button'; b.disabled=disabled || otherBusy; b.onclick=fn; b.dataset.updateAction=action; actions.append(b); return b; };
-    if (!available || !comfy) add('check',current?.checking ? say('Checking…','Проверка…') : say('Check for updates','Проверить обновления'),()=>client.action({action:'check'}),!current?.supported || current?.busy || current?.checking || saving);
+    if (!current) add('retry',say('Retry','Повторить'),()=>client.refresh(),!failure || saving);
+    else if (!available || !comfy) add('check',current?.checking ? say('Checking…','Проверка…') : say('Check for updates','Проверить обновления'),()=>client.action({action:'check'}),!current?.supported || current?.busy || current?.checking || saving);
     if (available && !current?.recoveryRequired) add('update',saving ? say('Saving…','Сохранение…') : say('Update','Обновить'),()=>run('update'),current?.busy || current?.checking || saving).classList.add('ro-update-install');
     if (current?.canRestore && !current?.busy) add('restore',say('Restore previous version','Вернуть предыдущую версию'),()=>{restorePending=true;render();},saving);
     if (comfy && current?.supported) {

@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 from aiohttp import web
 import psutil
-from . import core, launch
+from . import core, launch, workflows
 
 TERMINAL = {'complete', 'restored', 'rolled_back', 'error'}
 AUTO_CHECK_INTERVAL = 30 * 60
@@ -52,7 +52,7 @@ class Service:
         self.reason = ''
         self.current = None
         try:
-            self.current = core.installation(self.node)
+            self.current = core.installation(self.node, base=self.comfy.parent)
             if os.name != 'nt' or Path(sys.executable).resolve() != self.comfy.parent / 'python_embeded/python.exe':
                 raise ValueError('Internal updates currently support Windows Portable only.')
         except (OSError, ValueError, KeyError, TypeError) as error:
@@ -69,7 +69,7 @@ class Service:
             return True
         if self.supported and (self.home / 'operation.lock').exists():
             try:
-                with core.lock(self.home):
+                with core.lock(self.home, base=self.comfy.parent):
                     pass
             except RuntimeError:
                 return True  # Also recognizes a worker from before the server restart.
@@ -94,12 +94,13 @@ class Service:
                    if user_root is not None else {})}
 
     def preference_path(self, user_root):
-        return core.plain(Path(user_root) / 'RMS_Multinode/update-preferences.json')
+        return Path(user_root) / 'RMS_Multinode/update-preferences.json'
 
     def save_preference(self, user_root, value):
         if user_root is None or type(value) is not bool:
             raise ValueError('A profile and a boolean workflow preference are required.')
-        core.write(self.preference_path(user_root), {'useBundledWorkflows': value})
+        base = workflows.profile_base(user_root, self.comfy.parent)
+        core.write(core.plain(self.preference_path(user_root), base=base), {'useBundledWorkflows': value})
 
     async def check(self, force=False):
         if not self.supported or self.checking or self.busy():
@@ -112,9 +113,9 @@ class Service:
             return
         self.checking = True
         try:
-            core.write(self.home / 'check.json', {'at': time.time()})
+            core.write(core.plain(self.home / 'check.json', base=self.comfy.parent), {'at': time.time()})
             self.release = await asyncio.to_thread(core.Feed(self.current['repository'], self.test_origin).latest, self.current['version'])
-            core.write(self.home / 'release.json', self.release)
+            core.write(core.plain(self.home / 'release.json', base=self.comfy.parent), self.release)
             self.error = ''
         except (OSError, ValueError, KeyError, TypeError) as error:
             self.error = 'Could not check updates: ' + str(error)
@@ -122,11 +123,11 @@ class Service:
             self.checking = False
 
     def prepare_runtime(self):
-        core.plain(self.home).mkdir(parents=True, exist_ok=True)
-        runtime = core.plain(self.home / 'runtime')
+        core.plain(self.home, base=self.comfy.parent).mkdir(parents=True, exist_ok=True)
+        runtime = core.plain(self.home / 'runtime', base=self.comfy.parent)
         runtime.mkdir(exist_ok=True)
         for name in ('core.py', 'worker.py', 'packages.py', 'progress.py', 'credentials.py', 'launch.py', 'workflows.py', 'git_install.py'):
-            core.copy_atomic(Path(__file__).with_name(name), runtime / name)
+            core.copy_atomic(Path(__file__).with_name(name), runtime / name, base=self.comfy.parent)
         # Launch outside the replaced node; no dependency on RMS Helper or Setup EXE.
         script = '@echo off\r\n"%~dp0..\\..\\python_embeded\\python.exe" -s "%~dp0runtime\\worker.py" "%~dp0job.json" --recover\r\npause\r\n'
         (self.home / 'Restore Multinode.bat').write_text(script, encoding='utf-8')
@@ -157,7 +158,7 @@ class Service:
             self.preparing = True
             try:
                 # Same lock as Helper's core updater; never change Python concurrently.
-                with core.lock(self.home.parent):
+                with core.lock(self.home.parent, base=self.comfy.parent):
                     runtime = await asyncio.to_thread(self.prepare_runtime)
                 original = getattr(sys, 'orig_argv', [sys.executable, *sys.argv])
                 job = {'action': action, 'node': str(self.node), 'comfy': str(self.comfy), 'home': str(self.home),
@@ -168,7 +169,8 @@ class Service:
                        'release': self.release, 'test_origin': self.test_origin}
                 if action == 'update' and 'useBundledWorkflows' in data:
                     self.save_preference(user_root, use_bundled)
-                    job.update(use_bundled_workflows=use_bundled, user_root=str(core.plain(user_root)))
+                    job.update(use_bundled_workflows=use_bundled,
+                               user_root=str(core.plain(user_root, base=workflows.profile_base(user_root, self.comfy.parent))))
                 if action == 'restore':
                     point = pending or core.read(self.home / 'last-good.json')
                     if not point:

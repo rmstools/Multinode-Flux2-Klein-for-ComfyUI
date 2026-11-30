@@ -175,7 +175,9 @@ def operation_lock(home):
 def release_info():
     # The stock --stable script selects the highest numeric Git tag, which can
     # be newer than the release with downloadable Portable archives.
-    with tempfile.TemporaryDirectory(prefix='rms-stable-tags-') as folder:
+    # A redirected TEMP can be a shared/RAM drive without per-user ownership.
+    local = os.environ.get('LOCALAPPDATA') if os.name == 'nt' else None
+    with tempfile.TemporaryDirectory(prefix='rms-stable-tags-', dir=local) as folder:
         repo = pygit2.init_repository(folder, bare=True)
         connect_timeout, server_timeout = pygit2.settings.server_connect_timeout, pygit2.settings.server_timeout
         try:

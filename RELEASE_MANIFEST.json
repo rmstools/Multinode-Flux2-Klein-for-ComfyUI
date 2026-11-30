@@ -1,6 +1,40 @@
 {
   "format": "rms-multinode-release-v1",
+  "product": "RMS_Multinode",
+  "update_protocol": 1,
+  "version": "1.0.1",
+  "repository": "rmstools/Multinode-Flux2-Klein-for-ComfyUI",
   "files": [
+    {
+      "path": "COPYRIGHT",
+      "bytes": 1021,
+      "sha256": "06b66d63668ef2e43a61a025877d172fa9fa124581183c129687e7ee35a40cda"
+    },
+    {
+      "path": "Install_Dependencies.bat",
+      "bytes": 2675,
+      "sha256": "38554d01b1a8d51c18fa2de3d1f58b83abb6dbda371cbdbb5d84cfc826f0fc75"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 35823,
+      "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
+    },
+    {
+      "path": "MODEL_LICENSES.md",
+      "bytes": 3604,
+      "sha256": "27aadfebc932bac2f8e2e350ee29e8c729ae7d7d8da9692120d43793bc239e91"
+    },
+    {
+      "path": "README.md",
+      "bytes": 23727,
+      "sha256": "12079f12fc40b236e3c5c9d85e9ed3dbf0b94f27c865c858b994a7b1864344d6"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 8198,
+      "sha256": "7d2b603bbedf2405f25e4779d8eaff1d438c9e61cc975ba64f1dda8878ce1e54"
+    },
     {
       "path": "__init__.py",
       "bytes": 39627,
@@ -22,19 +56,9 @@
       "sha256": "9539183d8c6f90bbf8ec25ecad93780e298dbc84290a1665232be3f4cdf48768"
     },
     {
-      "path": "COPYRIGHT",
-      "bytes": 1021,
-      "sha256": "06b66d63668ef2e43a61a025877d172fa9fa124581183c129687e7ee35a40cda"
-    },
-    {
       "path": "dependencies.py",
       "bytes": 36481,
       "sha256": "8da58c38a42c3ba279799e37b5f7eaef344bbc5b168ca2afa9ff7f0470d0aa59"
-    },
-    {
-      "path": "Install_Dependencies.bat",
-      "bytes": 2675,
-      "sha256": "38554d01b1a8d51c18fa2de3d1f58b83abb6dbda371cbdbb5d84cfc826f0fc75"
     },
     {
       "path": "internal_nodes/__init__.py",
@@ -297,16 +321,6 @@
       "sha256": "ad768cd9adf2dda28e8aa731367885ec2b7bc2cae7d02996d4d811ae44ce1720"
     },
     {
-      "path": "LICENSE",
-      "bytes": 35823,
-      "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
-    },
-    {
-      "path": "licenses/bootstrap-icons-LICENSE.txt",
-      "bytes": 1093,
-      "sha256": "0fb3e11bd57e896c5a512afd64864d28a37de45d19835016c87ca1ad19ead969"
-    },
-    {
       "path": "licenses/ComfyUI-GGUF-Apache-2.0.txt",
       "bytes": 11357,
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
@@ -315,6 +329,31 @@
       "path": "licenses/ConvNeXt-MIT.txt",
       "bytes": 1088,
       "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "licenses/OpenPose-Studio-MIT.txt",
+      "bytes": 1067,
+      "sha256": "355b8fef4e71e7f504e2599ce910bfdbf9edc9413ec3dd7be5b664bcc86e621b"
+    },
+    {
+      "path": "licenses/RMS-MIT.txt",
+      "bytes": 1060,
+      "sha256": "4ed97869ac11858321516663ec5705c8a9214e102f9a1b797b5856a4792ccdb2"
+    },
+    {
+      "path": "licenses/SegFace-MIT.txt",
+      "bytes": 1071,
+      "sha256": "5878cf47e23b000cbb1b6c7a3b9538a012a5e24085bd2e7281e3fda211cafa7a"
+    },
+    {
+      "path": "licenses/Segment-Anything-Apache-2.0.txt",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "licenses/bootstrap-icons-LICENSE.txt",
+      "bytes": 1093,
+      "sha256": "0fb3e11bd57e896c5a512afd64864d28a37de45d19835016c87ca1ad19ead969"
     },
     {
       "path": "licenses/face-parsing-sources.json",
@@ -357,29 +396,9 @@
       "sha256": "f3bc8715bad84b26396bb42d2abd11f919cf58163be158eab79ecbaabf84cdf2"
     },
     {
-      "path": "licenses/OpenPose-Studio-MIT.txt",
-      "bytes": 1067,
-      "sha256": "355b8fef4e71e7f504e2599ce910bfdbf9edc9413ec3dd7be5b664bcc86e621b"
-    },
-    {
-      "path": "licenses/RMS-MIT.txt",
-      "bytes": 1060,
-      "sha256": "4ed97869ac11858321516663ec5705c8a9214e102f9a1b797b5856a4792ccdb2"
-    },
-    {
       "path": "licenses/room-icon-sources.json",
       "bytes": 6425,
       "sha256": "b280bf0df7d44e5be5fdc129be84eff14a02226999a4e71d8991a37c10eb15c8"
-    },
-    {
-      "path": "licenses/SegFace-MIT.txt",
-      "bytes": 1071,
-      "sha256": "5878cf47e23b000cbb1b6c7a3b9538a012a5e24085bd2e7281e3fda211cafa7a"
-    },
-    {
-      "path": "licenses/Segment-Anything-Apache-2.0.txt",
-      "bytes": 11357,
-      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
     },
     {
       "path": "licenses/sources/README.md",
@@ -410,16 +429,6 @@
       "path": "model_dependencies.json",
       "bytes": 11552,
       "sha256": "3a3582982997503853765db9dcf41250c861844710266e1a85bbfca130ebdb0c"
-    },
-    {
-      "path": "MODEL_LICENSES.md",
-      "bytes": 3604,
-      "sha256": "27aadfebc932bac2f8e2e350ee29e8c729ae7d7d8da9692120d43793bc239e91"
-    },
-    {
-      "path": "README.md",
-      "bytes": 22268,
-      "sha256": "70ed6caa92944c260c286adfb4ec4fb266708fc594f5456f819af97e4c5d2f8f"
     },
     {
       "path": "registry.py",
@@ -478,8 +487,8 @@
     },
     {
       "path": "rms_launch/comfy_update/update_worker.py",
-      "bytes": 30204,
-      "sha256": "70ec4347010959b9d59283bb4d6417b4a6f6b3a48b68ec74a27bedd29466d7f3"
+      "bytes": 30367,
+      "sha256": "71e800819c5de0b404bca5931af5901340b5841555c82d01078951453d6f652d"
     },
     {
       "path": "rms_launch/comfy_update/windows-git.cfg",
@@ -553,8 +562,8 @@
     },
     {
       "path": "rms_update/core.py",
-      "bytes": 23356,
-      "sha256": "edf1f8d22fdefeb7337d0117128dc7aced60cfd7795d37cdf3aeb0fbeab86629"
+      "bytes": 24558,
+      "sha256": "7e25020b33fbfb14b32f4e7f44b95a1010ddd713bd729ddd6e7ebee1f4d88e6f"
     },
     {
       "path": "rms_update/credentials.py",
@@ -563,8 +572,8 @@
     },
     {
       "path": "rms_update/git_install.py",
-      "bytes": 9085,
-      "sha256": "51e4776bdc4d681dcaf124edd6f7fa2e7b35325954537a5e58b3e789e7cae57b"
+      "bytes": 9414,
+      "sha256": "18ffeed2052e6fe6e0ef3a8d9fa17e4cde2326a81002116d4ece3dd72cc88558"
     },
     {
       "path": "rms_update/launch.py",
@@ -583,18 +592,18 @@
     },
     {
       "path": "rms_update/service.py",
-      "bytes": 14983,
-      "sha256": "7119a77fc32353f4192054f3995b9e1e43c82c4b75254fe0833da4cb38155af6"
+      "bytes": 15381,
+      "sha256": "a18effb6f361810f7d8545e0dcd7b542307494f91a3d1a19f2cffbe04406fd91"
     },
     {
       "path": "rms_update/worker.py",
-      "bytes": 17296,
-      "sha256": "541c1bf37a2ea257ed09a646e25ecb4132e00820ef25461158195ca97bfc2d6c"
+      "bytes": 17914,
+      "sha256": "55fa161d6000f8a033693fd45b5a7627fedfafe713bae0e36c53ed66b608697f"
     },
     {
       "path": "rms_update/workflows.py",
-      "bytes": 2725,
-      "sha256": "c0af84ae215f182fb89f3dbd2d42871b4e6809c22d1fe6175a914cbcb6d3d843"
+      "bytes": 3444,
+      "sha256": "e86502b87d250aaa10239f61af68a74dd11a6cb24d690544f765c2b065a8d154"
     },
     {
       "path": "startup_banner.py",
@@ -602,14 +611,14 @@
       "sha256": "a67c5e5aef750bdeb90002f331da681b7daa1b70c4ef1f9883b30f408dc8d64d"
     },
     {
-      "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 8198,
-      "sha256": "7d2b603bbedf2405f25e4779d8eaff1d438c9e61cc975ba64f1dda8878ce1e54"
-    },
-    {
       "path": "web/entry/bootstrap.js",
       "bytes": 477,
       "sha256": "86229acd7e71629a846e27f01edc44ad11912febda7279b30cb080aad45c4687"
+    },
+    {
+      "path": "web/multinode.js",
+      "bytes": 667747,
+      "sha256": "50eab91f82dfab3344a0425cca60c19325421bf485b1fb7237389f58190c9564"
     },
     {
       "path": "web/multinode/brand/multinode-mark.svg",
@@ -1318,8 +1327,8 @@
     },
     {
       "path": "web/multinode/model_settings.js",
-      "bytes": 12150,
-      "sha256": "2e31fe03018afa68bd2bb55955a2e51f4107262ad1c6b1c8493d16f072546d31"
+      "bytes": 13750,
+      "sha256": "7f249f37dc5754a9835990e93a369d3e6e1f61337310e6a05931b94ec9e92604"
     },
     {
       "path": "web/multinode/native_brush_cursor.js",
@@ -1362,6 +1371,16 @@
       "sha256": "14bafa573816b04c3aa7940b898b1d794dc05da676391cda4a863d52caa20a40"
     },
     {
+      "path": "web/multinode/preset_cards/i2i/Show front.jpg",
+      "bytes": 16214,
+      "sha256": "b836a955c84293761161f58f0d318efaf994773992e79713af08f926fe42c262"
+    },
+    {
+      "path": "web/multinode/preset_cards/i2i/Sketch.jpg",
+      "bytes": 26329,
+      "sha256": "7457c5360573f8ab7600aa1e50e1bf21667ba7df26c9dbec40c65ecd358ae4bb"
+    },
+    {
       "path": "web/multinode/preset_cards/i2i/anime.jpg",
       "bytes": 20809,
       "sha256": "99d0b6a18f837984e05adc591a10e8b763b18b90dbdccdedda4982e05c91695f"
@@ -1400,16 +1419,6 @@
       "path": "web/multinode/preset_cards/i2i/replace_clothes.jpg",
       "bytes": 21144,
       "sha256": "cff84b4ba8b498960e678b97309160aab6d68129c47480a9799e975313c6d82f"
-    },
-    {
-      "path": "web/multinode/preset_cards/i2i/Show front.jpg",
-      "bytes": 16214,
-      "sha256": "b836a955c84293761161f58f0d318efaf994773992e79713af08f926fe42c262"
-    },
-    {
-      "path": "web/multinode/preset_cards/i2i/Sketch.jpg",
-      "bytes": 26329,
-      "sha256": "7457c5360573f8ab7600aa1e50e1bf21667ba7df26c9dbec40c65ecd358ae4bb"
     },
     {
       "path": "web/multinode/preset_cards/i2i/stylization.jpg",
@@ -1763,8 +1772,8 @@
     },
     {
       "path": "web/multinode/update_client.js",
-      "bytes": 22206,
-      "sha256": "ab8f3db20544136b4912cec9763b14b5ad43b402dfa0bdedf788db409febf5d5"
+      "bytes": 22951,
+      "sha256": "e3757890bc0a79bcab2807a95d0548f3cfaa72a1eddb1fc0a10198cdeaba1654"
     },
     {
       "path": "web/multinode/upscale_folder.js",
@@ -1850,11 +1859,6 @@
       "path": "web/multinode/vendor/three/three.mjs",
       "bytes": 688047,
       "sha256": "7e0e0f4bef894bfc18b28318af1b73a823e4ce142350814415864441a7ba53a0"
-    },
-    {
-      "path": "web/multinode.js",
-      "bytes": 667449,
-      "sha256": "7be89006f3d4f86d04572010893d10136eae78653968534e05686e384a041574"
     },
     {
       "path": "web/multinode_inpaint.js",
@@ -2026,9 +2030,5 @@
       "bytes": 21603,
       "sha256": "a04375b7d8c12f0b8b03977a2069a35d2f9f76e2a1f4101746b587395c2c6bdf"
     }
-  ],
-  "product": "RMS_Multinode",
-  "update_protocol": 1,
-  "version": "1.0.0",
-  "repository": "rmstools/Multinode-Flux2-Klein-for-ComfyUI"
+  ]
 }

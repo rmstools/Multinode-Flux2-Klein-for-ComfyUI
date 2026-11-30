@@ -83,11 +83,20 @@ def version(value):
     return tuple(map(int, value.split('.')))
 
 
-def plain(path):
-    path = Path(path).absolute()
+def plain(path, *, base=None):
+    path = Path(os.path.abspath(path))
+    base = Path(os.path.abspath(base)) if base is not None else None
+    if base is not None and not path.is_relative_to(base):
+        raise ValueError('Update path is outside its installation or profile.')
     for part in (path, *path.parents):
-        if part.is_symlink() or (part.exists() and getattr(part.lstat(), 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+        try:
+            info = part.lstat()
+        except FileNotFoundError:
+            info = None
+        if info and (stat.S_ISLNK(info.st_mode) or getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
             raise ValueError('Update paths must not contain links or junctions.')
+        if part == base:
+            break  # The caller owns this root; its parent can be a mounted disk.
     return path
 
 
@@ -108,8 +117,8 @@ def safe_name(name):
     return name
 
 
-def target(root, name):
-    return plain(Path(root) / safe_name(name))
+def target(root, name, *, base=None):
+    return plain(Path(root) / safe_name(name), base=base)
 
 
 def manifest(data):
@@ -144,25 +153,25 @@ def manifest(data):
     return data
 
 
-def installation(node):
-    node = plain(node)
+def installation(node, *, base=None):
+    node = plain(node, base=base)
     if (node / '.rms-local-deploy.json').exists():
         raise ValueError('This development runtime is managed by RMS Local Deploy. Apply local changes through that tool; test release updates on a separate installation.')
     if any((node / name).exists() for name in ('.tracking', 'pyproject.toml')):
         raise ValueError('This copy is managed by Registry. Use its installation manager to update.')
     data = manifest(read(node / MANIFEST))
     if (node / '.git').exists():
-        git_install.inspect(node, data['repository'])
+        git_install.inspect(node, data['repository'], base=base)
     return data
 
 
-def verify_tree(root, data):
+def verify_tree(root, data, *, base=None):
     manifest(data)
     if (Path(root) / '.git').exists():
-        git_install.verify(root, data)
+        git_install.verify(root, data, base=base)
         return
     for entry in data['files']:
-        path = target(root, entry['path'])
+        path = target(root, entry['path'], base=base)
         if not path.is_file() or path.stat().st_size != entry['bytes'] or digest(path) != entry['sha256']:
             raise ValueError('Local file changed or missing: ' + entry['path'] + '. Nothing will be overwritten.')
 
@@ -300,8 +309,8 @@ class Feed:
             raise ValueError('Incomplete or damaged download; installed files were not changed.')
 
 
-def unpack(archive, stage, release, repository):
-    stage = plain(stage)
+def unpack(archive, stage, release, repository, *, base=None):
+    stage = plain(stage, base=base)
     stage.mkdir()
     with zipfile.ZipFile(archive) as z:
         infos = z.infolist()
@@ -327,19 +336,19 @@ def unpack(archive, stage, release, repository):
         for key, info in names.items():
             if key in expected and (info.filename != PRODUCT + '/' + expected[key]['path'] or info.file_size != expected[key]['bytes']):
                 raise ValueError('Archive path/size differs from manifest.')
-            path = target(stage, info.filename[len(PRODUCT) + 1:])
+            path = target(stage, info.filename[len(PRODUCT) + 1:], base=base)
             path.parent.mkdir(parents=True, exist_ok=True)
             with z.open(info) as source, path.open('xb') as output:
                 shutil.copyfileobj(source, output)
-    verify_tree(stage, data)
+    verify_tree(stage, data, base=base)
     return data
 
 
 @contextmanager
-def lock(home):
-    home = plain(home)
+def lock(home, *, base=None):
+    home = plain(home, base=base)
     home.mkdir(parents=True, exist_ok=True)
-    path = plain(home / 'operation.lock')
+    path = plain(home / 'operation.lock', base=base)
     with path.open('a+b') as stream:
         if path.stat().st_size == 0:
             stream.write(b'0'); stream.flush()
@@ -362,8 +371,8 @@ def lock(home):
                 fcntl.flock(stream, fcntl.LOCK_UN)
 
 
-def copy_atomic(source, destination):
-    destination = plain(destination)
+def copy_atomic(source, destination, *, base=None):
+    destination = plain(destination, base=base)
     destination.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix='.rms-', dir=destination.parent)
     try:
@@ -377,18 +386,19 @@ def copy_atomic(source, destination):
 
 
 class Transaction:
-    def __init__(self, node, point):
-        self.node, self.point = plain(node), plain(point)
+    def __init__(self, node, point, *, base=None):
+        self.base = base
+        self.node, self.point = plain(node, base=self.base), plain(point, base=self.base)
         self.journal = self.point / 'transaction.json'
 
     def prepare(self, stage):
         if (self.node / '.git').exists():
-            return git_install.prepare(self.node, self.point, plain(stage))
-        old, new = installation(self.node), manifest(read(Path(stage) / MANIFEST))
+            return git_install.prepare(self.node, self.point, plain(stage, base=self.base), base=self.base)
+        old, new = installation(self.node, base=self.base), manifest(read(Path(stage) / MANIFEST))
         if old['repository'] != new['repository'] or version(new['version']) <= version(old['version']):
             raise ValueError('Wrong repository or non-increasing update version.')
-        verify_tree(self.node, old)
-        verify_tree(stage, new)
+        verify_tree(self.node, old, base=self.base)
+        verify_tree(stage, new, base=self.base)
         if read(self.journal):
             raise ValueError('Restore point already exists.')
         old_files = {e['path']: e for e in old['files']}
@@ -397,7 +407,7 @@ class Transaction:
         if any(n.casefold() in old_case and old_case[n.casefold()] != n for n in new_files):
             raise ValueError('Case-only release renames are not supported.')
         for name in new_files.keys() - old_files.keys():
-            if target(self.node, name).exists():
+            if target(self.node, name, base=self.base).exists():
                 raise ValueError('New release would overwrite a user file: ' + name)
         changes = sorted(n for n in old_files.keys() | new_files.keys() if old_files.get(n) != new_files.get(n))
         changes.append(MANIFEST)
@@ -407,12 +417,12 @@ class Transaction:
         backup = self.point / 'previous'
         backup.mkdir(parents=True)
         for name in changes:
-            source = target(self.node, name)
+            source = target(self.node, name, base=self.base)
             if source.exists():
-                copy_atomic(source, target(backup, name))
-        records = [{'path': n, 'before': digest(target(backup, n)) if target(backup, n).exists() else None,
-                    'after': digest(target(stage, n)) if target(stage, n).exists() else None} for n in changes]
-        data = {'node': str(self.node), 'stage': str(plain(stage)), 'old': old, 'new': new,
+                copy_atomic(source, target(backup, name, base=self.base), base=self.base)
+        records = [{'path': n, 'before': digest(target(backup, n, base=self.base)) if target(backup, n, base=self.base).exists() else None,
+                    'after': digest(target(stage, n, base=self.base)) if target(stage, n, base=self.base).exists() else None} for n in changes]
+        data = {'node': str(self.node), 'stage': str(plain(stage, base=self.base)), 'old': old, 'new': new,
                 'files': records, 'phase': 'prepared'}
         write(self.journal, data)
         return data
@@ -422,14 +432,14 @@ class Transaction:
         if not data or data['node'] != str(self.node):
             raise ValueError('Restore point belongs to another installation.')
         manifest(data['old']); manifest(data['new'])
-        stage = plain(data['stage'])
+        stage = plain(data['stage'], base=self.base)
         if not stage.is_relative_to(self.point):
             raise ValueError('Invalid staged update path.')
         if 'git' in data:
             git_install.validate_saved(self.node, data)
         for record in data['files']:
             safe_name(record['path'])
-            if record['before'] and digest(target(self.point / 'previous', record['path'])) != record['before']:
+            if record['before'] and digest(target(self.point / 'previous', record['path'], base=self.base)) != record['before']:
                 raise ValueError('Damaged restore point; recovery stopped.')
         return data
 
@@ -438,21 +448,21 @@ class Transaction:
         if data['phase'] != 'prepared':
             raise ValueError('Update transaction is not prepared.')
         if 'git' in data:
-            git_install.apply(self.node, self.point, data, fault)
+            git_install.apply(self.node, self.point, data, fault, base=self.base)
             return
-        verify_tree(self.node, data['old'])
-        verify_tree(data['stage'], data['new'])
+        verify_tree(self.node, data['old'], base=self.base)
+        verify_tree(data['stage'], data['new'], base=self.base)
         data['phase'] = 'applying'; write(self.journal, data)
         try:
             for index, record in enumerate(data['files']):
-                path = target(self.node, record['path'])
+                path = target(self.node, record['path'], base=self.base)
                 if record['after']:
-                    copy_atomic(target(data['stage'], record['path']), path)
+                    copy_atomic(target(data['stage'], record['path'], base=self.base), path, base=self.base)
                 elif path.exists():
                     path.unlink()
                 if fault:
                     fault(index)
-            verify_tree(self.node, data['new'])
+            verify_tree(self.node, data['new'], base=self.base)
             data['phase'] = 'installed'; write(self.journal, data)
         except Exception:
             self.restore()
@@ -461,11 +471,11 @@ class Transaction:
     def check_restore(self):
         data = self.load()
         if 'git' in data:
-            git_install.check_restore(self.node, data)
+            git_install.check_restore(self.node, data, base=self.base)
             return data
         # Reject edits made after installation; recovery never silently destroys user changes.
         for record in data['files']:
-            path = target(self.node, record['path'])
+            path = target(self.node, record['path'], base=self.base)
             actual = digest(path) if path.is_file() else None
             if actual not in {record['before'], record['after']}:
                 raise ValueError('File changed after update: ' + record['path'])
@@ -474,19 +484,19 @@ class Transaction:
     def restore(self):
         data = self.check_restore()
         if 'git' in data:
-            git_install.restore(self.node, self.point, data)
+            git_install.restore(self.node, self.point, data, base=self.base)
             return
         data['phase'] = 'restoring'; write(self.journal, data)
         for record in reversed(data['files']):
-            path = target(self.node, record['path'])
+            path = target(self.node, record['path'], base=self.base)
             if record['before']:
-                copy_atomic(target(self.point / 'previous', record['path']), path)
+                copy_atomic(target(self.point / 'previous', record['path'], base=self.base), path, base=self.base)
             elif path.exists():
                 path.unlink()
-        verify_tree(self.node, data['old'])
+        verify_tree(self.node, data['old'], base=self.base)
         data['phase'] = 'restored'; write(self.journal, data)
 
     def commit(self):
         data = self.load()
-        verify_tree(self.node, data['new'])
+        verify_tree(self.node, data['new'], base=self.base)
         data['phase'] = 'complete'; write(self.journal, data)

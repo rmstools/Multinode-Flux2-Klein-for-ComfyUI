@@ -78,10 +78,11 @@ def stop(job, recovery=False):
 
 
 def validate(job):
-    node, comfy = core.plain(job['node']), core.plain(job['comfy'])
+    base = Path(job['comfy']).absolute().parent
+    node, comfy = core.plain(job['node'], base=base), core.plain(job['comfy'], base=base)
     if node.parent != comfy / 'custom_nodes' or node.name != core.PRODUCT:
         raise ValueError('Update target must be this installation\'s RMS_Multinode folder.')
-    core.plain(job['home'])
+    core.plain(job['home'], base=base)
     if Path(job['home']) != comfy.parent / 'RMS-Updates/Multinode':
         raise ValueError('Invalid update workspace.')
     if type(job.get('use_bundled_workflows', False)) is not bool:
@@ -89,7 +90,7 @@ def validate(job):
     if job.get('use_bundled_workflows'):
         if not Path(job['user_root']).is_absolute():
             raise ValueError('Invalid workflow profile.')
-        core.plain(job['user_root'])
+        core.plain(job['user_root'], base=workflows.profile_base(job['user_root'], base))
     from urllib.parse import urlsplit
     url = urlsplit(job['origin'])
     if url.scheme != 'http' or url.hostname != '127.0.0.1' or not url.port or url.path or url.query:
@@ -122,20 +123,20 @@ def ready(job, expected, timeout=180):
     return False
 
 
-def clean_bytecode(node, data):
+def clean_bytecode(node, data, *, base=None):
     for record in data['files']:
-        path = core.target(node, record['path'])
+        path = core.target(node, record['path'], base=base)
         if path.suffix == '.py':
-            cache = core.plain(path.parent / '__pycache__')
+            cache = core.plain(path.parent / '__pycache__', base=base)
             if cache.is_dir():
                 for file in cache.glob(path.stem + '.*.pyc'):
-                    core.plain(file).unlink()
+                    core.plain(file, base=base).unlink()
 
 
-def remove_point_path(path, points):
+def remove_point_path(path, points, *, base=None):
     """Delete only within the verified points directory, never through links."""
-    points = core.plain(points).resolve(strict=True)
-    path = core.plain(path).resolve(strict=True)
+    points = core.plain(points, base=base).resolve(strict=True)
+    path = core.plain(path, base=base).resolve(strict=True)
     if path == points or not path.is_relative_to(points):
         raise ValueError('Cleanup target is outside restore points.')
 
@@ -170,7 +171,7 @@ def remove_point_path(path, points):
         path.unlink()
 
 
-def cleanup_points(node, home):
+def cleanup_points(node, home, *, base=None):
     """Keep one verified rollback point after a successful update, under both locks.
 
     Housekeeping failures must not roll back an otherwise healthy installation.
@@ -178,37 +179,37 @@ def cleanup_points(node, home):
     """
     result = {'kept': None, 'removed': [], 'trimmed': [], 'warnings': []}
     try:
-        node, home = core.plain(node).resolve(), core.plain(home).resolve()
+        node, home = core.plain(node, base=base).resolve(), core.plain(home, base=base).resolve()
         if node.name != core.PRODUCT or home != node.parent.parent.parent / 'RMS-Updates/Multinode':
             raise ValueError('Invalid cleanup workspace.')
-        points = core.plain(home / 'points').resolve(strict=True)
+        points = core.plain(home / 'points', base=base).resolve(strict=True)
         if (home / 'pending.json').exists():
             raise ValueError('Unfinished recovery: restore points were preserved.')
         name = core.read(home / 'last-good.json', {}).get('point')
         if not isinstance(name, str) or not re.fullmatch(r'\d{8}-\d{6}-[0-9a-f]{8}', name):
             raise ValueError('No recognized last-good restore point.')
-        keep = core.plain(points / name)
-        data = core.Transaction(node, keep).load()
+        keep = core.plain(points / name, base=base)
+        data = core.Transaction(node, keep, base=base).load()
         if data['phase'] != 'complete':
             raise ValueError('The latest update is not committed.')
-        core.verify_tree(node, data['new'])
+        core.verify_tree(node, data['new'], base=base)
         # Check the material needed for rollback before removing any older point.
         packages.verify(keep / 'dependencies', core.read(keep / 'packages.json'), restore=True)
-        workflows.load(keep)
+        workflows.load(keep, base=base)
         result['kept'] = name
         for point in sorted(points.iterdir()):
             if point == keep or not re.fullmatch(r'\d{8}-\d{6}-[0-9a-f]{8}', point.name):
                 continue
             try:
-                core.plain(point)
-                owner = core.read(core.plain(point / 'point.json'))
+                core.plain(point, base=base)
+                owner = core.read(core.plain(point / 'point.json', base=base))
                 if owner != {'format': 'rms-multinode-point-v1', 'node': str(node)}:
                     # Backward compatibility with points made before retention.
-                    old = core.read(core.plain(point / 'transaction.json'))
+                    old = core.read(core.plain(point / 'transaction.json', base=base))
                     if not isinstance(old, dict) or old.get('node') != str(node):
                         raise ValueError('Unrecognized restore point; preserved.')
                     core.manifest(old['old']); core.manifest(old['new'])
-                remove_point_path(point, points)
+                remove_point_path(point, points, base=base)
                 result['removed'].append(point.name)
             except Exception as error:
                 result['warnings'].append(point.name + ': ' + str(error))
@@ -217,7 +218,7 @@ def cleanup_points(node, home):
             path = keep / name
             try:
                 if path.exists() or path.is_symlink():
-                    remove_point_path(path, points)
+                    remove_point_path(path, points, base=base)
                     result['trimmed'].append(name)
             except Exception as error:
                 result['warnings'].append(name + ': ' + str(error))
@@ -229,24 +230,24 @@ def cleanup_points(node, home):
 def execute(job, report):
     validate(job)
     node, home, portable = Path(job['node']), Path(job['home']), Path(job['comfy']).parent
-    with core.lock(home.parent), core.lock(home):
+    with core.lock(home.parent, base=portable), core.lock(home, base=portable):
         if job['action'] == 'restore':
-            point = core.plain(home / 'points' / job['point'])
+            point = core.plain(home / 'points' / job['point'], base=portable)
             if point.parent != home / 'points':
                 raise ValueError('Invalid restore point.')
-            tx = core.Transaction(node, point)
+            tx = core.Transaction(node, point, base=portable)
             data = tx.check_restore()
             deps = core.read(point / 'packages.json', {'old': [], 'new': [], 'added': []})
             packages.verify(point / 'dependencies', deps, restore=True)
-            workflows.load(point)
+            workflows.load(point, base=portable)
             core.write(home / 'pending.json', {'point': point.name})
             report('stopping')
             if matches(Path(job['comfy'])):
                 stop(job, recovery=job.get('manual', False))
             tx.restore()
-            workflows.restore(point)
+            workflows.restore(point, base=portable)
             packages.apply(portable, point / 'dependencies', deps, restore=True)
-            clean_bytecode(node, data)
+            clean_bytecode(node, data, base=portable)
             report('starting')
             restart(job)
             if not ready(job, data['old']['version']):
@@ -256,7 +257,7 @@ def execute(job, report):
                 (home / 'last-good.json').unlink(missing_ok=True)
             report('restored', version=data['old']['version'])
             return
-        current = core.installation(node)
+        current = core.installation(node, base=portable)
         if core.read(home / 'pending.json'):
             raise ValueError('An interrupted update requires recovery first.')
         feed = core.Feed(current['repository'], job.get('test_origin'))
@@ -273,9 +274,9 @@ def execute(job, report):
         archive = point / 'package.zip'
         feed.download(release, archive)
         stage = point / 'staged'
-        new = core.unpack(archive, stage, release, current['repository'])
+        new = core.unpack(archive, stage, release, current['repository'], base=portable)
         report('verifying')
-        tx = core.Transaction(node, point)
+        tx = core.Transaction(node, point, base=portable)
         data = tx.prepare(stage)
         deps = {'old': [], 'new': [], 'added': []}
         if (stage / 'requirements.txt').read_bytes() != (node / 'requirements.txt').read_bytes():
@@ -288,7 +289,7 @@ def execute(job, report):
         state = get(job['origin'] + '/multinode/update/state')
         if not state.get('canStop') or state.get('pid') != job['pid']:
             raise ValueError('ComfyUI is busy; nothing was stopped or replaced.')
-        core.verify_tree(node, current)
+        core.verify_tree(node, current, base=portable)
         # Downloads can take minutes; do not stop ComfyUI if its BAT changed meanwhile.
         validate(job)
         core.write(point / 'job.json', job)
@@ -299,12 +300,12 @@ def execute(job, report):
             stop(job)
             stopped = True
             if job.get('use_bundled_workflows'):
-                workflows.prepare(job['user_root'], point, new)
+                workflows.prepare(job['user_root'], point, new, base=portable)
             report('installing')
             tx.apply()
             packages.apply(portable, point / 'dependencies', deps)
-            workflows.apply(point)
-            clean_bytecode(node, data)
+            workflows.apply(point, base=portable)
+            clean_bytecode(node, data, base=portable)
             report('starting')
             restart(job)
             if not ready(job, new['version']):
@@ -320,9 +321,9 @@ def execute(job, report):
             try:
                 stop(job, recovery=True)
                 tx.restore()
-                workflows.restore(point)
+                workflows.restore(point, base=portable)
                 packages.apply(portable, point / 'dependencies', deps, restore=True)
-                clean_bytecode(node, data)
+                clean_bytecode(node, data, base=portable)
                 restart(job)
                 if not ready(job, current['version']):
                     raise RuntimeError('Previous files restored; startup verification failed.')
@@ -333,7 +334,7 @@ def execute(job, report):
             return
         # Only a healthy, committed update can retire older recovery material.
         # Keep this outside the install/rollback exception boundary.
-        cleanup = cleanup_points(node, home)
+        cleanup = cleanup_points(node, home, base=portable)
         report('complete', version=new['version'], cleanup=cleanup)
 
 

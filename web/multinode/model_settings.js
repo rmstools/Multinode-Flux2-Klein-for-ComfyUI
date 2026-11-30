@@ -1,14 +1,44 @@
 import { el } from "./dom.js";
 
+export function resolveDefaultModel(current, fallback, options) {
+  const normalize = (name) => String(name || "").replace(/\\/g, "/").toLowerCase();
+  if (!fallback || (current && normalize(current) !== normalize(fallback))) return current;
+  if (options.includes(current)) return current;
+  const matches = options.filter((name) => normalize(name).split("/").pop() === normalize(fallback).split("/").pop());
+  return matches.length === 1 ? matches[0] : current;
+}
+
 export function createModelSettings({ api, onChange, onCompositorChange }) {
   const MODELS = { loaded: false, diffusion_models: [], text_encoders: [], vae: [], loras: [], upscale_models: [], seedvr2_native_dit: [], seedvr2_native_vae: [] };
-  async function ensureModels() {
-    if (MODELS.loaded) return MODELS;
-    try {
-      const r = await api.fetchApi("/multinode/models"); const d = await r.json();
-      if (d && d.ok) for (const key of Object.keys(MODELS)) if (key !== "loaded" && Array.isArray(d[key])) MODELS[key] = d[key];
-    } catch {}
-    MODELS.loaded = true; return MODELS;
+  let modelLoad = null;
+  async function ensureModels(refresh = false) {
+    if (MODELS.loaded && !refresh) return MODELS;
+    if (!modelLoad) modelLoad = (async () => {
+      try {
+        const r = await api.fetchApi(`/multinode/models${refresh ? "?refresh=1" : ""}`); const d = await r.json();
+        if (d?.ok) {
+          for (const key of Object.keys(MODELS)) if (key !== "loaded" && Array.isArray(d[key])) MODELS[key] = d[key];
+          MODELS.loaded = true;
+        }
+      } catch {}
+      return MODELS;
+    })().finally(() => { modelLoad = null; });
+    return modelLoad;
+  }
+  async function resolveBaseModels(manifest, get, set) {
+    const base = manifest.models?.base || [];
+    let models = await ensureModels();
+    if (base.some((spec) => {
+      const current = get(spec.key), fallback = manifest.defaults?.[spec.key], options = models[spec.source] || [];
+      return spec.source && current === fallback && !options.includes(current)
+        && resolveDefaultModel(current, fallback, options) === current;
+    })) models = await ensureModels(true);
+    for (const spec of base) {
+      if (!spec.source) continue;
+      const current = get(spec.key);
+      const selected = resolveDefaultModel(current, manifest.defaults?.[spec.key], models[spec.source] || []);
+      if (selected !== current) set(spec.key, selected);
+    }
   }
   const externalOptionCache = new Map();
   async function modelOptions(spec) {
@@ -104,13 +134,14 @@ export function createModelSettings({ api, onChange, onCompositorChange }) {
       row.appendChild(select); group.appendChild(row);
       modelOptions(spec).then((options) => {
         const currentValue = get(spec.key);
+        const resolved = base.includes(spec) ? resolveDefaultModel(currentValue, manifest.defaults?.[spec.key], options) : currentValue;
         const dynamicAvailability = Boolean(spec.availability);
-        const selectedValue = !showMissing && !options.includes(currentValue)
+        const selectedValue = !showMissing && !options.includes(resolved)
           ? (options[0] || "")
-          : currentValue;
+          : resolved;
         fillModelSelect(select, options, selectedValue, false, showMissing && !dynamicAvailability);
         select.disabled = !showMissing && options.length === 0;
-        if (!showMissing && selectedValue !== currentValue) set(spec.key, selectedValue);
+        if (selectedValue !== currentValue) set(spec.key, selectedValue);
       });
     };
 
@@ -229,5 +260,5 @@ export function createModelSettings({ api, onChange, onCompositorChange }) {
       render();
     }
   }
-  return buildModelsSection;
+  return { buildModelsSection, resolveBaseModels };
 }

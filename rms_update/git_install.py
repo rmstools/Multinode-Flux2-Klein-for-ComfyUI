@@ -35,9 +35,9 @@ def run(node, *args, accepted=(0,)):
     return result.stdout.decode('utf-8').strip()
 
 
-def inspect(node, repository):
-    node = core.plain(node)
-    if repository != REPOSITORY or not core.plain(node / '.git').is_dir():
+def inspect(node, repository, *, base=None):
+    node = core.plain(node, base=base)
+    if repository != REPOSITORY or not core.plain(node / '.git', base=base).is_dir():
         raise ValueError('Internal Git updates require a regular clone of the official Multinode repository.')
     if Path(run(node, 'rev-parse', '--show-toplevel')).resolve() != node.resolve():
         raise ValueError('This Git repository does not belong to the Multinode folder.')
@@ -69,8 +69,8 @@ def clean(node):
     run(node, 'update-index', '--refresh')
 
 
-def verify(node, data):
-    inspect(node, data['repository'])
+def verify(node, data, *, base=None):
+    inspect(node, data['repository'], base=base)
     clean(node)
     committed = json.loads(run(node, 'show', 'HEAD:' + core.MANIFEST))
     if committed != data:
@@ -91,22 +91,22 @@ def tree(node, commit):
     return result
 
 
-def check_collisions(node, before, after):
+def check_collisions(node, before, after, *, base=None):
     for name in after.keys() - before.keys():
-        if core.target(node, name).exists():
+        if core.target(node, name, base=base).exists():
             raise ValueError('Git update would overwrite a user file: ' + name)
 
 
-def prepare(node, point, stage):
-    old = core.installation(node)
+def prepare(node, point, stage, *, base=None):
+    old = core.installation(node, base=base)
     new = core.manifest(core.read(stage / core.MANIFEST))
     if old['repository'] != new['repository'] or core.version(new['version']) <= core.version(old['version']):
         raise ValueError('Wrong repository or non-increasing update version.')
-    verify(node, old)
-    core.verify_tree(stage, new)
+    verify(node, old, base=base)
+    core.verify_tree(stage, new, base=base)
     if core.read(point / 'transaction.json'):
         raise ValueError('Restore point already exists.')
-    before = inspect(node, old['repository'])
+    before = inspect(node, old['repository'], base=base)
     run(node, 'fetch', '--no-tags', '--no-recurse-submodules', URL, 'refs/tags/v' + new['version'])
     head = run(node, 'rev-parse', 'FETCH_HEAD^{commit}')
     if not re.fullmatch('[0-9a-f]{40}', head):
@@ -118,21 +118,21 @@ def prepare(node, point, stage):
     if set(after_tree) != expected:
         raise ValueError('The Git release and verified ZIP contain different files.')
     for name, sha in after_tree.items():
-        body = core.target(stage, name).read_bytes()
+        body = core.target(stage, name, base=base).read_bytes()
         if hashlib.sha1(b'blob ' + str(len(body)).encode() + b'\0' + body).hexdigest() != sha:
             raise ValueError('The Git release differs from the verified ZIP: ' + name)
     before_tree = tree(node, before['head'])
     old_case = {name.casefold(): name for name in before_tree}
     if any(name.casefold() in old_case and old_case[name.casefold()] != name for name in after_tree):
         raise ValueError('Case-only release renames are not supported.')
-    check_collisions(node, before_tree, after_tree)
+    check_collisions(node, before_tree, after_tree, base=base)
     need = sum(row['bytes'] for row in new['files']) + 128 * 1024**2
     if shutil.disk_usage(node).free < need:
         raise OSError('Not enough free disk space for the Git update.')
-    if inspect(node, old['repository']) != before:
+    if inspect(node, old['repository'], base=base) != before:
         raise ValueError('The Git branch changed while preparing the update.')
     clean(node)
-    data = {'node': str(node), 'stage': str(core.plain(stage)), 'old': old, 'new': new,
+    data = {'node': str(node), 'stage': str(core.plain(stage, base=base)), 'old': old, 'new': new,
             'files': [], 'phase': 'prepared',
             'git': {'branch': before['branch'], 'before': before['head'], 'after': head}}
     core.write(point / 'transaction.json', data)
@@ -151,32 +151,32 @@ def validate_saved(node, data):
             raise ValueError('The saved Git release does not match its restore point.')
 
 
-def apply(node, point, data, fault=None):
-    current = inspect(node, data['old']['repository'])
+def apply(node, point, data, fault=None, *, base=None):
+    current = inspect(node, data['old']['repository'], base=base)
     if current != {'branch': data['git']['branch'], 'head': data['git']['before']}:
         raise ValueError('The Git branch changed after preparing this update.')
-    verify(node, data['old'])
-    check_collisions(node, tree(node, data['git']['before']), tree(node, data['git']['after']))
-    core.verify_tree(Path(data['stage']), data['new'])
+    verify(node, data['old'], base=base)
+    check_collisions(node, tree(node, data['git']['before']), tree(node, data['git']['after']), base=base)
+    core.verify_tree(Path(data['stage']), data['new'], base=base)
     data['phase'] = 'applying'; core.write(point / 'transaction.json', data)
     run(node, 'merge', '--ff-only', '--no-edit', data['git']['after'])
     if fault:
         fault(0)
-    verify(node, data['new'])
+    verify(node, data['new'], base=base)
     data['phase'] = 'installed'; core.write(point / 'transaction.json', data)
 
 
-def check_restore(node, data):
-    current = inspect(node, data['old']['repository'])
+def check_restore(node, data, *, base=None):
+    current = inspect(node, data['old']['repository'], base=base)
     if current['branch'] != data['git']['branch'] or current['head'] not in {data['git']['before'], data['git']['after']}:
         raise ValueError('The Git branch changed after this update. Restore manually to preserve your work.')
     clean(node)
-    check_collisions(node, tree(node, current['head']), tree(node, data['git']['before']))
+    check_collisions(node, tree(node, current['head']), tree(node, data['git']['before']), base=base)
 
 
-def restore(node, point, data):
-    check_restore(node, data)
+def restore(node, point, data, *, base=None):
+    check_restore(node, data, base=base)
     data['phase'] = 'restoring'; core.write(point / 'transaction.json', data)
     run(node, 'reset', '--keep', data['git']['before'])
-    verify(node, data['old'])
+    verify(node, data['old'], base=base)
     data['phase'] = 'restored'; core.write(point / 'transaction.json', data)

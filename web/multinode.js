@@ -6000,7 +6000,7 @@ function buildUI(node) {
   const panelRefreshers = [];
 
   /* ---- settings panel ---- */
-  const buildModelsSection = createModelSettings({
+  const { buildModelsSection, resolveBaseModels } = createModelSettings({
     api,
     onChange(manifest) {
       if (current?.mode === "controlnet") applyControlModelsToEditor(modeParams(state, "controlnet", manifest));
@@ -11105,6 +11105,11 @@ const OUTPAINT_MASK_AUTO_FEATHER = 256;
       const prompt = JSON.parse(JSON.stringify(data.workflow));
       const manifest = resolveAutoBridgeManifest(data.manifest, prompt, runMode);
       const params = options.folderBatch ? options.params : modeParams(state, runMode, manifest);
+      await resolveBaseModels(manifest, (key) => params[key], (key, value) => {
+        params[key] = value;
+        if (runMode !== "upscale" && SHARED_BASE_MODEL_KEYS.includes(key)) sharedBaseModels(state)[key] = value;
+      });
+      if (!options.folderBatch) persist();
       pending.plannedSize = options.folderBatch ? "" : formatImageDimensions(plannedOutputDimensions(runMode, { includeResult: false }));
       if (runMode === "controlnet") {
         const reference = runRuntime.image;

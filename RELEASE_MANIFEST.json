@@ -2,7 +2,7 @@
   "format": "rms-multinode-release-v1",
   "product": "RMS_Multinode",
   "update_protocol": 1,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "repository": "rmstools/Multinode-Flux2-Klein-for-ComfyUI",
   "files": [
     {
@@ -482,8 +482,8 @@
     },
     {
       "path": "rms_launch/comfy_update/update_service.py",
-      "bytes": 22242,
-      "sha256": "08b1386f562c6c4b3e536eee3f9cdb2e8cee10eec17b8915edc9a741a3b4060a"
+      "bytes": 23568,
+      "sha256": "bc8ebccd6c9c166e67e25ecb75a6bb5946303afb3a61bdcd5f24a0ea7f5a222a"
     },
     {
       "path": "rms_launch/comfy_update/update_worker.py",

@@ -1,5 +1,7 @@
 """Local UI boundary. Internet access and installation changes belong to the worker."""
 import asyncio
+import ctypes
+from ctypes import wintypes
 from datetime import datetime, timezone
 import hashlib
 from importlib import metadata
@@ -190,16 +192,37 @@ class UpdateService:
                                            stderr=subprocess.STDOUT, close_fds=True, creationflags=subprocess.CREATE_NO_WINDOW)
 
     def process_records(self):
+        # psutil can lose the mount path for a volume without a drive letter.
+        kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+        kernel.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+        kernel.OpenProcess.restype = wintypes.HANDLE
+        kernel.QueryFullProcessImageNameW.argtypes = (wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR, ctypes.POINTER(wintypes.DWORD))
+        kernel.QueryFullProcessImageNameW.restype = wintypes.BOOL
+        kernel.CloseHandle.argtypes = (wintypes.HANDLE,)
+        kernel.CloseHandle.restype = wintypes.BOOL
         python = (self.root / 'python_embeded').resolve()
         records = []
         recovery = self.recovery['process']
         recovery_pid = recovery.pid if recovery is not None and recovery.poll() is None else None
         for process in psutil.process_iter(['name']):
             try:
-                if (process.info['name'].casefold() not in {'python.exe', 'pythonw.exe'}
-                        or Path(process.exe()).resolve().parent != python):
+                if process.info['name'].casefold() not in {'python.exe', 'pythonw.exe'}:
                     continue
-                records.append({'pid': process.pid, 'created': process.create_time()})
+                handle = kernel.OpenProcess(0x1000, False, process.pid)
+                if not handle:
+                    error = ctypes.get_last_error()
+                    if error == 87:  # The process exited after enumeration.
+                        continue
+                    raise ctypes.WinError(error)
+                try:
+                    name = ctypes.create_unicode_buffer(32768)
+                    size = wintypes.DWORD(len(name))
+                    if not kernel.QueryFullProcessImageNameW(handle, 0, name, ctypes.byref(size)):
+                        raise ctypes.WinError(ctypes.get_last_error())
+                    if Path(name.value).resolve().parent == python:
+                        records.append({'pid': process.pid, 'created': process.create_time()})
+                finally:
+                    kernel.CloseHandle(handle)
             except psutil.NoSuchProcess:
                 continue
         records.sort(key=lambda record: record['pid'] != recovery_pid)

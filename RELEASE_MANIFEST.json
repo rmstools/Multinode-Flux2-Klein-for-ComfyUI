@@ -2,7 +2,7 @@
   "format": "rms-multinode-release-v1",
   "product": "RMS_Multinode",
   "update_protocol": 1,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "repository": "rmstools/Multinode-Flux2-Klein-for-ComfyUI",
   "files": [
     {
@@ -482,13 +482,13 @@
     },
     {
       "path": "rms_launch/comfy_update/update_service.py",
-      "bytes": 21632,
-      "sha256": "90f5bfb33d427995c0a187032a859b802cbc697e95419f2d4e2d8d6ebd14c63c"
+      "bytes": 22242,
+      "sha256": "08b1386f562c6c4b3e536eee3f9cdb2e8cee10eec17b8915edc9a741a3b4060a"
     },
     {
       "path": "rms_launch/comfy_update/update_worker.py",
-      "bytes": 30367,
-      "sha256": "71e800819c5de0b404bca5931af5901340b5841555c82d01078951453d6f652d"
+      "bytes": 30479,
+      "sha256": "d8c47dc154d87570fcc87bcd457c289cf3ad9ccb4f0d58f5f2a36073a06e571c"
     },
     {
       "path": "rms_launch/comfy_update/windows-git.cfg",
@@ -592,8 +592,8 @@
     },
     {
       "path": "rms_update/service.py",
-      "bytes": 15381,
-      "sha256": "a18effb6f361810f7d8545e0dcd7b542307494f91a3d1a19f2cffbe04406fd91"
+      "bytes": 15726,
+      "sha256": "2576b7d19db5b0fce5f57e8edd5a45d6658c3f339176747957bac576d3763d0f"
     },
     {
       "path": "rms_update/worker.py",
@@ -617,8 +617,8 @@
     },
     {
       "path": "web/multinode.js",
-      "bytes": 667747,
-      "sha256": "50eab91f82dfab3344a0425cca60c19325421bf485b1fb7237389f58190c9564"
+      "bytes": 667916,
+      "sha256": "c9aca628674d9de7a9a545c654415fb5e7b0f16d6a066042451fe9e4ea9dea80"
     },
     {
       "path": "web/multinode/brand/multinode-mark.svg",
@@ -1327,8 +1327,8 @@
     },
     {
       "path": "web/multinode/model_settings.js",
-      "bytes": 13750,
-      "sha256": "7f249f37dc5754a9835990e93a369d3e6e1f61337310e6a05931b94ec9e92604"
+      "bytes": 16299,
+      "sha256": "a7cdab2554c5f1fb4b2a17b5a9d24d75e213e11a1286cc6d4d4eabe2cac769ae"
     },
     {
       "path": "web/multinode/native_brush_cursor.js",
@@ -1697,8 +1697,8 @@
     },
     {
       "path": "web/multinode/studio_001_settings.js",
-      "bytes": 20102,
-      "sha256": "3309c4dee4d38198086d2371a7701941ce1567c6ef5799961fca1f84e64f5728"
+      "bytes": 20147,
+      "sha256": "d2d3bc40496687867adfc605e56e1bdefb7727085de85e558f968c79815b09c9"
     },
     {
       "path": "web/multinode/studio_brand.js",
@@ -1772,8 +1772,8 @@
     },
     {
       "path": "web/multinode/update_client.js",
-      "bytes": 22951,
-      "sha256": "e3757890bc0a79bcab2807a95d0548f3cfaa72a1eddb1fc0a10198cdeaba1654"
+      "bytes": 23143,
+      "sha256": "e83f96506c0218a6795ee6b4b79a28725a5c97eb0bc151d0db85d43adb75f668"
     },
     {
       "path": "web/multinode/upscale_folder.js",

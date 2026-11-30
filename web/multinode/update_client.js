@@ -77,6 +77,10 @@ function sharedClient(api, target) {
       // Otherwise its late response could briefly re-enable another node's button.
       if (flight) await flight;
       state = {...state, busy:!['check','preferences','open-folder','open-logs','open-manual-update'].includes(body.action), checking:body.action === 'check'};
+      if (body.action === 'check' && !state.recoveryRequired) {
+        state = {...state, operation:{}, error:'', log:'',
+          release:state.release ? {...state.release, error:'', checkIssue:''} : null};
+      }
       error = ''; notify();
       try {
         state = await request('action', body);
@@ -206,7 +210,7 @@ export function mountUpdateControl({root, button, api, saveWorkflow}) {
     if (comfy) actions.classList.add('ro-update-comfy-actions');
     const add = (action, text, fn, disabled=false) => { const b=make('button','ro-btn',text); b.type='button'; b.disabled=disabled || otherBusy; b.onclick=fn; b.dataset.updateAction=action; actions.append(b); return b; };
     if (!current) add('retry',say('Retry','Повторить'),()=>client.refresh(),!failure || saving);
-    else if (!available || !comfy) add('check',current?.checking ? say('Checking…','Проверка…') : say('Check for updates','Проверить обновления'),()=>client.action({action:'check'}),!current?.supported || current?.busy || current?.checking || saving);
+    else add('check',current?.checking ? say('Checking…','Проверка…') : say('Check for updates','Проверить обновления'),()=>client.action({action:'check'}),!current?.supported || current?.busy || current?.checking || saving);
     if (available && !current?.recoveryRequired) add('update',saving ? say('Saving…','Сохранение…') : say('Update','Обновить'),()=>run('update'),current?.busy || current?.checking || saving).classList.add('ro-update-install');
     if (current?.canRestore && !current?.busy) add('restore',say('Restore previous version','Вернуть предыдущую версию'),()=>{restorePending=true;render();},saving);
     if (comfy && current?.supported) {

@@ -224,7 +224,7 @@ def inspect_installation(root):
 
 
 
-def check(root, home):
+def check(root, home, force=False):
     current = inspect_installation(root)
     cached = read_json(home / 'release.json', {})
     if cached.get('source') != 'git-stable-tags':
@@ -243,7 +243,7 @@ def check(root, home):
         result['checkError'] = result['error']
         result['checkIssue'] = 'unavailable'
     next_check = max(cached.get('nextCheckAt', 0), checked + CHECK_INTERVAL if usable else 0)
-    if timestamp >= next_check:
+    if force or timestamp >= next_check:
         result['attempted'] = now()
         try:
             latest = release_info()
@@ -543,6 +543,7 @@ def main():
     parser.add_argument('action', choices=['check', 'update', 'restore', 'recover'])
     parser.add_argument('--root', required=True)
     parser.add_argument('--job')
+    parser.add_argument('--force-check', action='store_true')
     options = parser.parse_args()
     if os.name != 'nt':
         raise ValueError('The updater supports Windows portable installations only.')
@@ -572,7 +573,7 @@ def main():
         try:
             if options.action == 'check':
                 report('checking')
-                result = check(root, home)
+                result = check(root, home, force=options.force_check)
                 report('failed' if result['error'] else 'checked', result['error'])
             elif options.action == 'recover':
                 if portable_processes(root):

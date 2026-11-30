@@ -1,5 +1,11 @@
 import { el } from "./dom.js";
 
+function workflowLoras(prompt) {
+  return Object.values(prompt).filter((node) =>
+    ["LoraLoader", "LoraLoaderModelOnly", "RMSOptionalLoraLoaderModelOnly"].includes(node.class_type)
+    && typeof node.inputs?.lora_name === "string" && node.inputs.lora_name);
+}
+
 export function resolveDefaultModel(current, fallback, options) {
   const normalize = (name) => String(name || "").replace(/\\/g, "/").toLowerCase();
   if (!fallback || (current && normalize(current) !== normalize(fallback))) return current;
@@ -38,6 +44,28 @@ export function createModelSettings({ api, onChange, onCompositorChange }) {
       const current = get(spec.key);
       const selected = resolveDefaultModel(current, manifest.defaults?.[spec.key], models[spec.source] || []);
       if (selected !== current) set(spec.key, selected);
+    }
+  }
+  async function resolveWorkflowLoras(manifest, prompt, get, set) {
+    const keys = [1, 2, 3].map((slot) => `lora_${slot}`).filter((key) => manifest.defaults?.[key]);
+    const loaders = workflowLoras(prompt).filter((node) => !/[\\/]/.test(node.inputs.lora_name));
+    if (!keys.length && !loaders.length) return;
+    let models = await ensureModels();
+    const unresolved = (current, fallback) => current === fallback && !models.loras.includes(current)
+      && resolveDefaultModel(current, fallback, models.loras) === current;
+    if (keys.some((key) => unresolved(get(key), manifest.defaults[key]))
+      || loaders.some((node) => unresolved(node.inputs.lora_name, node.inputs.lora_name))) {
+      models = await ensureModels(true);
+    }
+    for (const key of keys) {
+      const current = get(key);
+      const selected = current ? resolveDefaultModel(current, manifest.defaults[key], models.loras) : current;
+      if (selected !== current) set(key, selected);
+    }
+    // Pixa and user workflow loaders can have a literal filename instead of a bridge slot.
+    for (const node of loaders) {
+      const name = node.inputs.lora_name;
+      node.inputs.lora_name = resolveDefaultModel(name, name, models.loras);
     }
   }
   const externalOptionCache = new Map();
@@ -104,7 +132,7 @@ export function createModelSettings({ api, onChange, onCompositorChange }) {
     }
     select.value = current || "";
   }
-  function buildModelsSection(parent, manifest, get, set) {
+  function buildModelsSection(parent, manifest, get, set, workflow = {}) {
     const schema = manifest.models || {};
     const base = Array.isArray(schema.base) ? schema.base : [];
     const external = Array.isArray(schema.external) ? schema.external : [];
@@ -134,7 +162,8 @@ export function createModelSettings({ api, onChange, onCompositorChange }) {
       row.appendChild(select); group.appendChild(row);
       modelOptions(spec).then((options) => {
         const currentValue = get(spec.key);
-        const resolved = base.includes(spec) ? resolveDefaultModel(currentValue, manifest.defaults?.[spec.key], options) : currentValue;
+        const resolved = base.includes(spec) || (spec.source === "loras" && currentValue)
+          ? resolveDefaultModel(currentValue, manifest.defaults?.[spec.key], options) : currentValue;
         const dynamicAvailability = Boolean(spec.availability);
         const selectedValue = !showMissing && !options.includes(resolved)
           ? (options[0] || "")
@@ -216,6 +245,19 @@ export function createModelSettings({ api, onChange, onCompositorChange }) {
       });
       loraBody.before(toggle);
       refreshToggle();
+      for (const node of workflowLoras(workflow)) {
+        const name = node.inputs.lora_name;
+        const row = el("div", "ro-model-field");
+        row.appendChild(el("label", null, { text: node._meta?.title || "LoRA", "data-i18n-user": "" }));
+        const value = el("div", "ro-input ro-workflow-lora", { text: name, title: name, "data-i18n-user": "" });
+        value.style.cssText = "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+        row.appendChild(value); group.appendChild(row);
+        ensureModels().then((models) => {
+          const resolved = /[\\/]/.test(name) ? name : resolveDefaultModel(name, name, models.loras);
+          value.textContent = resolved;
+          value.title = resolved;
+        });
+      }
       const fixed = schema.fixed_loras || [];
       for (const spec of fixed) addSelect(group, {
         key: `lora_${spec.slot}`, label: spec.label, source: "loras",
@@ -232,7 +274,10 @@ export function createModelSettings({ api, onChange, onCompositorChange }) {
         for (let index = first; index <= count; index++) {
           const row = el("div", "ro-lora-field");
           const select = el("select", "ro-select");
-          fillModelSelect(select, options, get(`lora_${index}`), true);
+          const key = `lora_${index}`, current = get(key);
+          const selected = current ? resolveDefaultModel(current, manifest.defaults?.[key], options) : current;
+          if (selected !== current) set(key, selected);
+          fillModelSelect(select, options, selected, true);
           select.title = `LoRA ${index}`;
           select.dataset.settingHelp = 'LoRA model';
           select.addEventListener("change", () => set(`lora_${index}`, select.value));
@@ -260,5 +305,5 @@ export function createModelSettings({ api, onChange, onCompositorChange }) {
       render();
     }
   }
-  return { buildModelsSection, resolveBaseModels };
+  return { buildModelsSection, resolveBaseModels, resolveWorkflowLoras };
 }

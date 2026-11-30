@@ -45,6 +45,8 @@ class Service:
         self.prompts = 0
         self.maintenance = False
         self.checking = False
+        self.first_check = True
+        self.operation_since = time.time()
         if not hasattr(server, '_rms_update_gate'):
             server._rms_update_gate = asyncio.Lock()
         self.gate = server._rms_update_gate
@@ -79,8 +81,11 @@ class Service:
         if self.supported:
             self.release = cached_release(self.home / 'release.json') or self.release
         pending = self.supported and (self.home / 'pending.json').exists()
-        operation = cache(self.home / 'status.json', {}) if self.supported else {}
+        status_path = self.home / 'status.json'
+        operation = cache(status_path, {}) if self.supported else {}
         running = self.busy()
+        if operation and not running and not pending and status_path.stat().st_mtime < self.operation_since:
+            operation = {}
         version = self.current['version'] if self.current else None
         available = bool(self.release and version and core.version(self.release['version']) > core.version(version))
         return {'supported': self.supported, 'reason': self.reason, 'current': version, 'pid': os.getpid(),
@@ -105,13 +110,15 @@ class Service:
     async def check(self, force=False):
         if not self.supported or self.checking or self.busy():
             return
-        # Failed requests also back off. Offline/rate-limited checks never disable the node.
+        # Background retries back off; a new session or manual check asks for fresh data.
         stamp = cache(self.home / 'check.json', {}).get('at', 0)
         if not isinstance(stamp, (int, float)) or stamp > time.time():
             stamp = 0
-        if time.time() - stamp < (60 if force else AUTO_CHECK_INTERVAL):
+        if not self.first_check and not force and time.time() - stamp < AUTO_CHECK_INTERVAL:
             return
         self.checking = True
+        self.first_check = False
+        self.operation_since = time.time()
         try:
             core.write(core.plain(self.home / 'check.json', base=self.comfy.parent), {'at': time.time()})
             self.release = await asyncio.to_thread(core.Feed(self.current['repository'], self.test_origin).latest, self.current['version'])

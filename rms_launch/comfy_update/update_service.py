@@ -67,6 +67,7 @@ class UpdateService:
         self.maintenance = False
         self.preparing = False
         self.prompts = 0
+        self.operation_since = time.time()
         if not hasattr(server, '_rms_update_gate'):
             server._rms_update_gate = asyncio.Lock()
         self.gate = server._rms_update_gate
@@ -133,9 +134,11 @@ class UpdateService:
     def state(self):
         text = (self.comfy / 'comfyui_version.py').read_text(encoding='utf-8')
         match = re.search(r'__version__\s*=\s*[\'"]([^\'"]+)', text)
-        operation = read(self.home / 'status.json', {})
+        status_path = self.home / 'status.json'
+        operation = read(status_path, {})
         busy = self.busy()
-        if not busy and operation.get('phase') == 'checked':
+        recovery_required = (self.home / 'transaction.json').exists()
+        if not busy and recovery_required and operation.get('phase') == 'checked':
             operation = read(self.home / 'last-operation.json', operation)
         if not busy and operation.get('phase') not in {None, 'checked', 'failed', 'restarted', 'attention'}:
             operation = {**operation, 'phase': 'interrupted', 'error': 'The updater stopped unexpectedly. Open the recovery folder.'}
@@ -146,7 +149,6 @@ class UpdateService:
         current = match[1] if match else '?'
         release = read(self.home / 'release.json', {})
         backup = read(self.home / 'last-backup.json')
-        recovery_required = (self.home / 'transaction.json').exists()
         failed_version = operation.get('installedVersion')
         if (not failed_version and backup and operation.get('action') == 'update'
                 and operation.get('started') and operation.get('updated') and backup.get('created')
@@ -157,6 +159,11 @@ class UpdateService:
             # A manual version switch makes the old failure historical; keep
             # its log, but do not present it as this installation's state.
             operation = {**operation, 'phase': 'checked', 'error': '', 'detail': ''}
+        if not busy and not recovery_required and operation and status_path.stat().st_mtime < self.operation_since:
+            operation = {}
+        release_path = self.home / 'release.json'
+        if release and release_path.stat().st_mtime < self.operation_since:
+            release = {**release, 'error': '', 'checkError': '', 'checkIssue': ''}
         if release.get('latest') and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', current) and tuple(map(int, current.split('.'))) >= tuple(map(int, release['latest'].split('.'))):
             release = {**release, 'available': False}
         return {'supported': self.supported, 'mode': 'native-batch', 'current': current,
@@ -172,6 +179,8 @@ class UpdateService:
             write(self.home / 'workflow-before-comfy-update.json', workflow)
         (self.home / 'progress.json').unlink(missing_ok=True)
         command = [str(self.runtime / 'python.exe'), '-I', str(self.runtime / 'update_worker.py'), action, '--root', str(self.root)]
+        if action == 'check':
+            command.append('--force-check')
         if job:
             write(self.home / 'job.json', job)
             write(self.home / 'launch.json', job['launch'])
@@ -288,6 +297,8 @@ class UpdateService:
                 return
             if action not in {'check', 'update', 'restore'}:
                 raise ValueError('Unknown update action.')
+            if action == 'check':
+                self.operation_since = time.time()
             job = None
             workflow = data.get('workflow')
             if workflow is not None and (not isinstance(workflow, dict) or not isinstance(workflow.get('nodes'), list)):

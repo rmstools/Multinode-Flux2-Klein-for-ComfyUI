@@ -6000,7 +6000,7 @@ function buildUI(node) {
   const panelRefreshers = [];
 
   /* ---- settings panel ---- */
-  const { buildModelsSection, resolveBaseModels } = createModelSettings({
+  const { buildModelsSection, resolveBaseModels, resolveWorkflowLoras } = createModelSettings({
     api,
     onChange(manifest) {
       if (current?.mode === "controlnet") applyControlModelsToEditor(modeParams(state, "controlnet", manifest));
@@ -6714,7 +6714,7 @@ function buildUI(node) {
       uploads.appendChild(makeSlot("Source", () => modeRt().image, (file, context) => loadSourceImage(file, { mode: context.mode }), () => clearSourceImage()));
       uploads.appendChild(outpaintSizeSlot.wrap);
       parent.appendChild(uploads);
-      buildModelsSection(parent, manifest, get, set);
+      buildModelsSection(parent, manifest, get, set, REG.workflows[mode]?.workflow);
       buildOutpaintControls(parent, get, set, {
         hideSnap: false,
         previewSlot: outpaintSizeSlot.slot,
@@ -11109,6 +11109,7 @@ const OUTPAINT_MASK_AUTO_FEATHER = 256;
         params[key] = value;
         if (runMode !== "upscale" && SHARED_BASE_MODEL_KEYS.includes(key)) sharedBaseModels(state)[key] = value;
       });
+      await resolveWorkflowLoras(manifest, prompt, (key) => params[key], (key, value) => { params[key] = value; });
       if (!options.folderBatch) persist();
       pending.plannedSize = options.folderBatch ? "" : formatImageDimensions(plannedOutputDimensions(runMode, { includeResult: false }));
       if (runMode === "controlnet") {

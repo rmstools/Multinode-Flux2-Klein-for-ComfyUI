@@ -318,7 +318,7 @@ export function install001Settings(settings, guidance) {
       let summary = button.querySelector('.ro-generation-model-value');
       if (!summary) { summary = span('ro-generation-model-value'); summary.dataset.i18nUser = ''; button.append(summary); }
       const enabled = models.querySelector('.ro-lora-enabled');
-      const selected = models.querySelector('.ro-models-body select')?.selectedOptions[0];
+      const selected = models.querySelector('.ro-workflow-lora') || models.querySelector('.ro-models-body select')?.selectedOptions[0];
       text(summary, enabled?.value === 'false' ? translate('Off') : sourceText(selected));
     }
     syncToggleStates();

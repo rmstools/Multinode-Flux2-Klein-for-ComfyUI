@@ -2,7 +2,7 @@
   "format": "rms-multinode-release-v1",
   "product": "RMS_Multinode",
   "update_protocol": 1,
-  "version": "1.0.4",
+  "version": "1.0.5",
   "repository": "rmstools/Multinode-Flux2-Klein-for-ComfyUI",
   "files": [
     {
@@ -617,8 +617,8 @@
     },
     {
       "path": "web/multinode.js",
-      "bytes": 667916,
-      "sha256": "c9aca628674d9de7a9a545c654415fb5e7b0f16d6a066042451fe9e4ea9dea80"
+      "bytes": 669889,
+      "sha256": "b504e968872a3e2946e3fc998042edab18a9ef5d572c3fc856b4a79f5c43ee73"
     },
     {
       "path": "web/multinode/brand/multinode-mark.svg",
@@ -1152,8 +1152,8 @@
     },
     {
       "path": "web/multinode/info_content.js",
-      "bytes": 18389,
-      "sha256": "0768c63804c00fd78d5213502acda583d494ab4b3dbd29412b9c89a49437fcd3"
+      "bytes": 18448,
+      "sha256": "64b55949c60cabe2ff33e42c427089594de61e161928e050ea820e29cbacf7da"
     },
     {
       "path": "web/multinode/info_dependencies.js",
@@ -1397,8 +1397,8 @@
     },
     {
       "path": "web/multinode/preset_cards/i2i/prompts.json",
-      "bytes": 6323,
-      "sha256": "fa314a13d6ae7ff6b4fbca3eff06cd2fc3eae728c796aa58e511a18a34a10619"
+      "bytes": 5990,
+      "sha256": "6891132453d146cddd6a5d44497118cb1b6d41aff94d646371d4ef4a03caa626"
     },
     {
       "path": "web/multinode/preset_cards/i2i/relight_day.jpg",
@@ -1562,8 +1562,8 @@
     },
     {
       "path": "web/multinode/rms_image_compositor.js",
-      "bytes": 620539,
-      "sha256": "15b3c345aab09bb9512453049bc845939ebafb9d6cba99d137322b3b133b97a4"
+      "bytes": 621525,
+      "sha256": "355198d812d7bfb2d87d95ca92c116141c427aac8edc5c76dedd3f7d140f7204"
     },
     {
       "path": "web/multinode/rms_inline_text.js",

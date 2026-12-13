@@ -3273,7 +3273,7 @@ function buildUI(node) {
   });
   const viewportLayoutBtn = el("button", "ro-viewport-action ro-viewport-layout", {
     type: "button", html: IC_VIEWPORT_LAYOUT,
-    title: "Switch to 1 viewport", "aria-label": "Switch to 1 viewport", "aria-pressed": "false",
+    title: "Switch to 1 viewport (1)", "aria-label": "Switch to 1 viewport", "aria-pressed": "false", "aria-keyshortcuts": "1 2",
   });
   const viewportClearRoomBtn = el("button", "ro-viewport-action ro-viewport-clear-room", {
     type: "button", html: `${studioIcon('delete-one-outline')}<span>Clear</span>`, title: "Clear scene", "aria-label": "Clear scene", "aria-expanded": "false",
@@ -4937,8 +4937,9 @@ function buildUI(node) {
     }
     viewportLayoutBtn.classList.toggle("is-active", state.singleViewport);
     viewportLayoutBtn.setAttribute("aria-pressed", String(state.singleViewport));
-    viewportLayoutBtn.title = `Switch to ${nextViewportCount} viewport${nextViewportCount === 1 ? "" : "s"}`;
-    viewportLayoutBtn.setAttribute("aria-label", viewportLayoutBtn.title);
+    const layoutLabel = `Switch to ${nextViewportCount} viewport${nextViewportCount === 1 ? "" : "s"}`;
+    viewportLayoutBtn.title = `${layoutLabel} (${nextViewportCount})`;
+    viewportLayoutBtn.setAttribute("aria-label", layoutLabel);
 
     viewportActions.classList.add("show");
   }
@@ -5008,10 +5009,12 @@ function buildUI(node) {
   }
   window.addEventListener("keydown", onEditorHistoryKey, true);
   function onActionKey(event) {
-    if (!["KeyE", "KeyG", "KeyF", "KeyC", "KeyK"].includes(event.code) || event.repeat || event.defaultPrevented || event.isComposing
+    if (!["KeyE", "KeyG", "KeyF", "KeyC", "KeyK", "Digit1", "Digit2", "Numpad1", "Numpad2"].includes(event.code) || event.repeat || event.defaultPrevented || event.isComposing
       || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || !root.isConnected) return;
     const target = event.composedPath?.()[0] || event.target;
-    if (target !== clipboardProxy && (target?.isContentEditable
+    const editorControl = event.code === "KeyE" && target?.tagName === "INPUT"
+      && ["range", "color", "button", "checkbox", "radio"].includes(target.type);
+    if (!editorControl && target !== clipboardProxy && (target?.isContentEditable
       || target?.closest?.('input, textarea, select, [contenteditable="true"], [contenteditable=""]'))) return;
     if (target?.closest?.('dialog, [role="dialog"], .cs-font-picker') || infoGuide.isOpen
       || root.querySelector('.ro-overlay.show, .ro-lightbox.show') || ACTIVE_RECENT_VIEWER === recentViewerToken) return;
@@ -5019,6 +5022,14 @@ function buildUI(node) {
     const owner = document.querySelector('.rms-one:hover') || event.target?.closest?.('.rms-one');
     const selected = Object.values(app.canvas?.selected_nodes || {});
     if (owner ? owner !== root : selected.length !== 1 || selected[0] !== node || node.graph !== app.graph) return;
+    if (/^(Digit|Numpad)[12]$/.test(event.code)) {
+      if (!SINGLE_VIEW_MODES.has(current?.mode) || modeParams(state, current.mode)._editorOpen
+        || (event.code.startsWith("Numpad") && event.key !== event.code.slice(-1))) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (state.singleViewport !== event.code.endsWith("1")) viewportLayoutBtn.click();
+      return;
+    }
     if (event.code === "KeyF") {
       if (!current || modeParams(state, current.mode)._editorOpen) return;
       event.preventDefault();
@@ -7058,13 +7069,18 @@ function buildUI(node) {
       const dropContext = { mode: modeKey(), dropRole, composeRole: current?.mode === "compose" ? dropRole : null };
       event.preventDefault();
       event.stopPropagation();
-      const imagePromise = file
-        ? Promise.resolve(file)
+      const files = file && ["compose", "paint"].includes(dropContext.mode)
+        ? Array.from(event.dataTransfer.files).filter((image) => String(image.type || "").startsWith("image/"))
+        : file ? [file] : null;
+      const imagePromise = files
+        ? Promise.resolve(files)
         : reference
-          ? droppedImageFile(reference)
+          ? droppedImageFile(reference).then((image) => [image])
           : null;
       if (!imagePromise) return;
-      void imagePromise.then((image) => onFile(image, dropContext)).catch((error) => {
+      void imagePromise.then(async (images) => {
+        for (const image of images) await onFile(image, dropContext);
+      }).catch((error) => {
         setStatus("err", "Could not load dropped image: " + (error.message || error));
       });
     });
@@ -7355,7 +7371,7 @@ function buildUI(node) {
   }
   function activeModeAcceptsSourceDrop() {
     if (!current) return false;
-    if (current.mode === "room_3d") return false;
+    if (current.mode === "room_3d") return !bridgeHost.classList.contains("show");
     if (current.mode === "compose" || current.mode === "paint") return true;
     if (!current._manifest?.needs?.image) return false;
     if (bridgeHost.classList.contains("show")) return false;
@@ -7427,6 +7443,27 @@ function buildUI(node) {
       }
       await addGalleryFileToCompositor(file, loadMode, false, opts.composeRole === "context", opts.composeRole === "reference");
       setStatus("ok", `Image added as top ${loadMode === "compose" ? "Compose" : "Paint"} layer`);
+      return;
+    }
+    if (loadMode === "room_3d") {
+      if (current?.mode !== loadMode) throw new Error("Room 3D drop target is no longer active");
+      const params = modeParams(state, loadMode, current._manifest);
+      if (!params._editorOpen || rt().bridge?.kind !== "room_planner" || !rt().bridge.handle) {
+        params._editorOpen = true;
+        persist();
+        refreshGenerateState();
+        const opening = mountBridge("room_planner", current._manifest, params);
+        const mountVersion = bridgeMountVersion;
+        await opening;
+        if (mountVersion !== bridgeMountVersion) return;
+      }
+      if (current?.mode !== loadMode || !params._editorOpen) return;
+      const editor = rt().bridge?.handle?.editor;
+      if (!editor?.overlay?.isConnected) return;
+      editor._loadPlanFile(file);
+      clearModeResult(loadMode);
+      panelRefreshers.forEach(refresh => refresh());
+      syncViewportActions();
       return;
     }
     if (opts.dropRole === "reference") await loadReferenceImage(file, null, { mode: loadMode });
@@ -8045,7 +8082,7 @@ function buildUI(node) {
         const attachRoomActions = (roomRoot) => {
           roomRoot?.querySelector(".rp-room-actions-slot")?.appendChild(roomActions);
           roomRoot?.querySelector(".rp-room-history-slot")?.appendChild(roomHistoryActions);
-          installImageDropTarget(roomRoot?.querySelector("#rp-p2d"), (file) => {
+          installImageDropTarget(roomRoot, (file) => {
             if (current?.mode === "room_3d" && handle.editor.overlay?.isConnected) handle.editor._loadPlanFile(file);
           }, { allowed: () => current?.mode === "room_3d" && params._editorOpen });
         };

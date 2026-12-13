@@ -4432,9 +4432,8 @@ class RMSImageCompositorEditor {
       this.viewportDropDepth = Math.max(0, this.viewportDropDepth - 1);
       if (this.viewportDropDepth === 0) { this.viewport.classList.remove("is-drop-target"); composeDropZones.clear(); }
     });
-    this.viewport.addEventListener("drop", async (event) => {
+    const importImageDrop = async (event, role) => {
       stopViewportDrop(event);
-      const role = composeDropZones.role(event);
       composeDropZones.clear();
       const drop = snapshotImageDrop(event.dataTransfer);
       const lifecycleVersion = this.lifecycleVersion;
@@ -4455,7 +4454,23 @@ class RMSImageCompositorEditor {
       } finally {
         if (this.isAlive(lifecycleVersion)) this.viewport.classList.remove("is-drop-busy");
       }
-    });
+    };
+    this.viewport.addEventListener("drop", event => importImageDrop(event, composeDropZones.role(event)));
+    const externalImageDrop = event => !this.dragLayerId
+      && !Array.from(event.dataTransfer?.types || []).includes("application/x-rms-layer-id") && hasImageDrop(event);
+    this.layerStack.addEventListener("dragover", event => {
+      if (!externalImageDrop(event)) return;
+      stopViewportDrop(event);
+      event.dataTransfer.dropEffect = "copy";
+    }, true);
+    this.layerStack.addEventListener("drop", event => {
+      if (!externalImageDrop(event)) return;
+      const row = event.target.closest(".rms-ic-layer-row");
+      const side = event.target.closest("[data-context-side]")?.dataset.contextSide;
+      const index = this.layers.findIndex(layer => layer.id === row?.dataset.layerId);
+      const context = side === "context" || (index >= 0 && index < this.currentMaskBoundary());
+      void importImageDrop(event, this.contextBoundaryEnabled ? (context ? "context" : "reference") : null);
+    }, true);
     this.keyHandler = (e) => this.onKey(e);
     window.addEventListener("keydown", this.keyHandler, { capture: true });
     this.resizeObserver = new ResizeObserver(() => this.fit(false));

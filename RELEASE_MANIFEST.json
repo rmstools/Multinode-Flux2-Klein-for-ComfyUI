@@ -2,7 +2,7 @@
   "format": "rms-multinode-release-v1",
   "product": "RMS_Multinode",
   "update_protocol": 1,
-  "version": "1.0.3",
+  "version": "1.0.4",
   "repository": "rmstools/Multinode-Flux2-Klein-for-ComfyUI",
   "files": [
     {

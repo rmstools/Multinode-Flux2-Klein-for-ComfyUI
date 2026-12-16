@@ -2,7 +2,7 @@
   "format": "rms-multinode-release-v1",
   "product": "RMS_Multinode",
   "update_protocol": 1,
-  "version": "1.0.5",
+  "version": "1.0.6",
   "repository": "rmstools/Multinode-Flux2-Klein-for-ComfyUI",
   "files": [
     {
@@ -617,8 +617,8 @@
     },
     {
       "path": "web/multinode.js",
-      "bytes": 669889,
-      "sha256": "b504e968872a3e2946e3fc998042edab18a9ef5d572c3fc856b4a79f5c43ee73"
+      "bytes": 669923,
+      "sha256": "708a354c4ad4c45701fc4ba1a6926e8cfe259d58ca4585ff8fa05d44955dc081"
     },
     {
       "path": "web/multinode/brand/multinode-mark.svg",

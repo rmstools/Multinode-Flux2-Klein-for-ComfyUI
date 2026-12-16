@@ -300,10 +300,10 @@ function injectStyle() {
 /* Nodes 2.0 puts source badges below widgets and adds a second outer gutter. */
 .lg-node:has(.rms-multinode-widget) [data-testid^="node-body-"] { padding:0; row-gap:0!important; }
 .lg-node:has(.rms-multinode-widget) .lg-node-widgets { padding-right:0; }
-.lg-node [data-widget-name="RMSMultinodeUI"] { display:flex; }
+.lg-node [data-widget-name="RMSMultinodeUI"] { display:flex; margin-right:0; }
 .lg-node [data-widget-name="RMSMultinodeUI"] > .w-3 { display:none; }
-.lg-node [data-widget-name="RMSMultinodeUI"] > .col-span-2 { display:flex; flex-direction:column; flex:1; min-width:0; }
-.lg-node [data-widget-name="RMSMultinodeUI"] > .col-span-2 > .col-span-2 { flex:1; min-height:0; }
+.lg-node [data-widget-name="RMSMultinodeUI"] > :has(.rms-multinode-widget) { display:flex; flex-direction:column; flex:1; min-width:0; }
+.lg-node [data-widget-name="RMSMultinodeUI"] :has(> .rms-multinode-widget) { flex:1; min-height:0; }
 .lg-node:has(.rms-multinode-widget) [data-testid^="node-body-"] > .mt-auto {
   position:absolute; right:0; bottom:100%; width:auto; height:auto; margin:0; padding:0 0 6px;
 }
